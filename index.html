@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melbourne to Ningaloo – 30-day trip</title>
+<meta name="claude:search" content="A family road-trip planner app for a 4WD loop from Melbourne across the Nullarbor to Ningaloo Reef and back through Perth and the South West. An editable map with a pin for every night where you can add, move or remove days, a day-by-day plan with swim, walk and explore days, where each night is spent, diesel stops, and tick-off lists for bookings and packing that you can add to. Like a road atlas crossed with a trip logbook.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#17657f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ningaloo trip">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, practical family trip logbook
+   IDEA: a road atlas page with a logbook beside it – day by day, tick as you go, pencil in changes
+   PICTURE: the hand-drawn map of Australia, pins coloured by where you sleep
+   COLOUR+TYPE: their own map palette – ochre land, sea teal, dark earth ink; Barlow Semi Condensed like road signs
+   LAYOUT: tabs; map + day card side by side, stacking on phones */
+:root{color-scheme:light dark;
+--sea:light-dark(#cfe3e6,#0f2830);--land:light-dark(#e9c58f,#5b4429);--edge:light-dark(#b98a4e,#8a6a40);
+--ink:light-dark(#2a1f14,#f3e6d3);--paper:light-dark(#fffaf2,#1d1710);--card:light-dark(#ffffff,#271f16);
+--line:light-dark(#e8d8c1,#3d3123);--muted:light-dark(#6f5a45,#c2ab90);--out:light-dark(#17657f,#5fb6d3);--ret:light-dark(#b0412a,#f0826a);
+--town:light-dark(#17657f,#5fb6d3);--paid:light-dark(#c9701c,#f0a04b);--np:light-dark(#3f7d3a,#86c77c);--station:light-dark(#8a4b2a,#d99a6c);--free:light-dark(#2a1f14,#f3e6d3);
+--t-drive:light-dark(#9b8a74,#8c7b66);--t-swim:light-dark(#1f8fb0,#5fb6d3);--t-walk:light-dark(#3f7d3a,#86c77c);--t-explore:light-dark(#c9701c,#f0a04b);--t-wild:light-dark(#7b5ea7,#b49be0);--t-easy:light-dark(#c2a12a,#e3c75a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--out);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sea);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-end;justify-content:space-between;padding-top:18px;padding-bottom:14px}
+h1{font-size:clamp(28px,4.5vw,42px);line-height:1.05;margin:0;font-weight:700;text-wrap:balance}
+.sub{margin:4px 0 0;color:var(--muted);font-size:16px}
+.start{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px}
+.start input{min-height:44px;padding:6px 10px;border:1.5px solid var(--ink);border-radius:10px;background:var(--card);font-size:16px}
+.count{font-family:"Barlow Semi Condensed";font-weight:700;font-size:20px}
+.nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto}
+.nav a{flex:none;padding:12px 14px;min-height:44px;text-decoration:none;color:var(--muted);font-family:"Barlow Semi Condensed";font-weight:600;font-size:17px;border-bottom:3px solid transparent}
+.nav a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+.view{display:none;padding:18px 0 48px}.view.on{display:block}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--ink);background:var(--paper);cursor:pointer;font-weight:600}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.warnb{border-color:var(--ret);color:var(--ret)}
+.btn:disabled{opacity:.35;cursor:default}
+.x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:20px;line-height:1;min-width:36px;min-height:36px;border-radius:8px}
+.x:hover{background:var(--line);color:var(--ink)}
+.field{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+.tip{color:var(--muted);font-size:15px;max-width:70ch}
+h2.h{font-size:26px;margin:28px 0 8px}
+</style>
+<header class="top"><div class="wrap">
+ <div>
+  <h1>Melbourne to Ningaloo, May 2027</h1>
+  <p class="sub" id="sum">30 days · 29 nights</p>
+ </div>
+ <div class="start">
+  <label for="sd">Leaving on</label><input type="date" id="sd" min="2027-04-01" max="2027-07-31">
+  <span class="count" id="cd"></span>
+ </div>
+</div></header>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+ <a href="#map">Map and days</a><a href="#plan">Day by day</a><a href="#stays">Where we sleep</a><a href="#fuel">Diesel</a><a href="#book">Bookings</a><a href="#pack">Checklist</a>
+</div></nav>
+
+<style>
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start}
+.mapbox{position:relative;height:min(72vh,640px);min-height:380px;background:var(--sea);border-radius:14px;overflow:hidden;touch-action:none;border:1px solid var(--line)}
+#mapsvg{width:100%;height:100%;display:block;cursor:grab}
+.mapbox.placing #mapsvg{cursor:crosshair}
+.land{fill:var(--land);stroke:var(--edge);stroke-width:.4}
+.route{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pin{cursor:pointer;stroke:var(--paper)}
+.wp{fill:var(--paper);stroke:var(--ink)}
+#mapsvg text{fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:.25em;font-weight:600;font-family:"Barlow Semi Condensed";cursor:pointer}
+.mtools{position:absolute;left:10px;top:10px;right:10px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;pointer-events:none}
+.mtools>*{pointer-events:auto}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper)}
+.seg button{background:none;border:0;padding:8px 12px;min-height:40px;cursor:pointer;font-weight:500;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.zoom{display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--ink);background:var(--paper);font-size:20px;cursor:pointer}
+.legend{position:absolute;left:10px;bottom:10px;background:var(--paper);border-radius:10px;padding:6px 10px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 12px;max-width:calc(100% - 20px)}
+.legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.placebar{position:absolute;left:50%;top:62px;transform:translateX(-50%);background:var(--ink);color:var(--paper);border-radius:999px;padding:8px 8px 8px 16px;display:none;align-items:center;gap:10px;font-weight:600;max-width:calc(100% - 20px)}
+.mapbox.placing .placebar{display:flex}
+.placebar button{background:var(--paper);color:var(--ink);border:0;border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-weight:600}
+.mnote{font-size:13px;color:var(--muted);margin:8px 2px 0}
+.daycard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.dhead{display:flex;gap:14px;align-items:flex-start}
+.dnum{font-family:"Barlow Semi Condensed";font-weight:700;font-size:48px;line-height:.9;min-width:1.4em}
+.dhead h2{font-size:24px;line-height:1.1;margin:0}
+.dmeta{color:var(--muted);font-size:15px;margin-top:4px}
+.th{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;color:#fff;margin-top:6px}
+.sec{margin-top:12px}
+.sec h3{font-size:14px;margin:0 0 4px;color:var(--muted);font-weight:600}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.items li .txt{flex:1}
+.tg{font-size:11px;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--line);white-space:nowrap;margin-top:2px;min-width:4.6em;text-align:center}
+.tg.swim{background:light-dark(#d6eef5,#14404d)}.tg.walk{background:light-dark(#dcebd8,#22401f)}.tg.cave{background:light-dark(#e5ddd3,#3d3326)}.tg.cult{background:light-dark(#f3dfcf,#4a2c1c)}.tg.kids{background:light-dark(#efe2f6,#3b2a4a)}
+.more summary{cursor:pointer;font-weight:600;min-height:36px;color:var(--muted)}
+.must{background:light-dark(#e3f1f4,#143640);border-radius:10px;padding:10px 12px;margin-top:12px}
+.must b{font-family:"Barlow Semi Condensed";font-size:18px}
+.stay{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.warn{margin-top:10px;font-size:15px;padding:8px 10px;border-left:3px solid var(--ret);background:light-dark(#fbeee8,#3a1f17);border-radius:0 8px 8px 0}
+.calm{border-left-color:var(--t-easy);background:light-dark(#fbf5e0,#3a3217)}
+.opts{margin-top:8px;font-size:15px}.opts summary{cursor:pointer;font-weight:600;min-height:32px}.opts ul{padding-left:4px;list-style:none;margin:6px 0 0}.opts li{margin:4px 0}
+.fuel{background:light-dark(#f6efe3,#2b2219);border-radius:10px;padding:10px 12px}
+.pn{display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}
+.ed label{display:block;font-size:13px;color:var(--muted);font-weight:600;margin:10px 0 4px}
+.ed .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.ed .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.addrow{display:flex;gap:6px;margin-top:8px}
+.addrow select{width:auto;flex:none}
+.addrow input{flex:1}
+@media(max-width:820px){.mapgrid{grid-template-columns:1fr}.mapbox{height:58vh;min-height:340px}}
+</style>
+<main>
+<section class="view wrap" id="v-map">
+ <div class="mapgrid">
+  <div>
+   <div class="mapbox" id="mapbox">
+    <svg id="mapsvg" preserveAspectRatio="xMidYMid meet" aria-label="Trip map"><g id="g"></g></svg>
+    <div class="mtools">
+     <div class="seg" role="group" aria-label="Route"><button data-v="out" aria-pressed="false">Going</button><button data-v="ret" aria-pressed="false">Coming back</button><button data-v="both" aria-pressed="true">Both</button></div>
+     <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Reset view">⟲</button></div>
+    </div>
+    <div class="placebar"><span id="placetxt">Tap the map to place this stop</span><button id="placecancel">Cancel</button></div>
+    <div class="legend" id="legend"></div>
+   </div>
+   <p class="mnote">Tap a pin for that night. Pinch or scroll to zoom, drag to move. Lines join stops directly, not along the roads. Tap <b>Edit this day</b> to change, move, add or remove days.</p>
+  </div>
+  <article class="daycard" id="daycard" aria-live="polite"></article>
+ </div>
+</section>
+
+<style>
+.rhythm{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:4px;margin:4px 0 8px;max-width:900px}
+.rhythm button{aspect-ratio:1;border:0;border-radius:6px;color:#fff;font-weight:700;font-family:"Barlow Semi Condensed";font-size:15px;cursor:pointer;min-height:34px}
+.optbox{background:light-dark(#e3f1f4,#143640);border-radius:12px;padding:10px 14px;margin:6px 0 14px;max-width:900px}
+.optbox .tick{border:0;padding:4px 0}
+.rlegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-bottom:14px}
+.rlegend span{display:inline-flex;gap:6px;align-items:center}
+.rlegend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.filters button{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:500}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.reg{font-size:22px;margin:22px 0 8px}
+.row{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:12px 4px;border:0;border-top:1px solid var(--line);cursor:pointer;background:none;width:100%;text-align:left}
+.row:hover{background:var(--card)}
+.row .n{font-family:"Barlow Semi Condensed";font-weight:700;font-size:30px;line-height:1}
+.row .t{font-weight:600;font-size:17px}
+.row .m{color:var(--muted);font-size:14px}
+.row .hl{font-size:14px;margin-top:3px}
+.row .s{font-size:14px;text-align:right;color:var(--muted);max-width:14em}
+@media(max-width:600px){.row{grid-template-columns:2.4em minmax(0,1fr)}.row .s{grid-column:2;text-align:left;max-width:none}}
+</style>
+<section class="view wrap" id="v-plan">
+ <h2 class="h" style="margin-top:4px">The rhythm of the trip</h2>
+ <p class="tip">One main focus per day, with swim, walk and explore days spread out between the driving. Tap a square to open that day.</p>
+ <div class="optbox" id="optbox"></div>
+ <div class="rhythm" id="rhythm"></div>
+ <div class="rlegend" id="rlegend"></div>
+ <div class="filters" id="filters" role="group" aria-label="Show days"></div>
+ <div id="plan"></div>
+</section>
+
+<style>
+.bars{display:grid;gap:8px;margin:6px 0 22px;max-width:640px}
+.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:16px;border-radius:4px}
+.bar b{text-align:right}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--muted);font-size:12px}.stack td:empty{display:none}}
+</style>
+<section class="view wrap" id="v-stays">
+ <h2 class="h" style="margin-top:4px" id="stayh">Where we sleep</h2>
+ <p class="tip">Check-ins are in the bigger towns for showers, laundry and restocking. Everywhere else is a caravan park, national park or station camp, with free camps as backups. Setting up and packing the tent takes time, so on camp nights aim to arrive by 3:30–4 pm. Roos, emus and cattle are out from dusk. These aren’t every option, so check WikiCamps for more.</p>
+ <div class="bars" id="bars"></div>
+ <table class="stack"><thead><tr><th>Night</th><th>Place</th><th>Plan</th><th>Other options</th></tr></thead><tbody id="staytb"></tbody></table>
+ <h2 class="h">Camping rules</h2>
+ <ul class="tip"><li>WA Main Roads 24-hour rest areas allow an overnight stop of up to 24 hours. SA rest areas are similar.</li><li>No camping in national parks without a booked site.</li><li>Station camps are mostly self-sufficient: bring water, a toilet and enough fuel, plus cash for honesty boxes.</li></ul>
+</section>
+
+<section class="view wrap" id="v-fuel">
+ <h2 class="h" style="margin-top:4px">Diesel stops, day by day</h2>
+ <ul class="tip">
+  <li>Caltex stations are now Ampol. BP and Ampol are in every big town. On the Nullarbor most roadhouses are independent; Madura is a Shell and Balladonia is a BP.</li>
+  <li>Biggest gaps: Balladonia → Norseman 190 km, Nullarbor Roadhouse → Border Village 184 km, Caiguna → Balladonia 164 km, and Carnarvon → Coral Bay by the station tracks (no fuel at all).</li>
+  <li>Fill up at the cheaper ends: Ceduna, Eucla (cheaper than Border Village) and Norseman. Plan as if one roadhouse might be out of fuel.</li>
+  <li>Carry a full jerry can for Peron, the stations and Cape Range, since sand driving uses more fuel. Check live WA prices on FuelWatch.</li>
+ </ul>
+ <table class="stack"><thead><tr><th>Day</th><th>Route</th><th>Where to fill up</th></tr></thead><tbody id="fueltb"></tbody></table>
+</section>
+
+<style>
+.prog{display:flex;align-items:center;gap:12px;margin:4px 0 18px;font-weight:600;flex-wrap:wrap}
+.prog .track{flex:1;max-width:360px;min-width:120px;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.prog .track i{display:block;height:100%;background:var(--np)}
+.tick{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-top:1px solid var(--line)}
+.tick label{display:flex;gap:12px;align-items:flex-start;flex:1;cursor:pointer}
+.tick input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--np);cursor:pointer}
+.tick .w{color:var(--muted);font-size:14px}
+.tick.done .l{text-decoration:line-through;color:var(--muted)}
+.mustgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-bottom:8px}
+.mcard{background:light-dark(#e3f1f4,#143640);border-radius:14px;padding:14px 16px}
+.mcard h3{font-size:22px;margin:0 0 4px}
+.mcard .tick{border:0;padding:8px 0 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px 32px}
+.sync{font-size:13px;color:var(--muted)}
+.hidden-note{font-size:14px;color:var(--muted);margin-top:10px}
+.hidden-note button{background:none;border:0;color:var(--out);text-decoration:underline;cursor:pointer;font-size:14px;padding:4px}
+</style>
+<section class="view wrap" id="v-book">
+ <div class="prog"><span id="bkp"></span><span class="track"><i id="bkb"></i></span><span class="sync" id="sync1"></span></div>
+ <div class="mustgrid" id="mustgrid"></div>
+ <h2 class="h">Camps and stays to book</h2>
+ <p class="tip">Parks and Wildlife WA campsites go fast, so book Cape Range the moment bookings open. Night numbers update when you change the trip.</p>
+ <div id="booklist"></div>
+ <h2 class="h">Changed from the PDF plan</h2>
+ <ul class="tip" id="dropped"></ul>
+</section>
+
+<section class="view wrap" id="v-pack">
+ <div class="prog"><span id="ckp"></span><span class="track"><i id="ckb"></i></span><span class="sync" id="sync2"></span></div>
+ <h2 class="h" style="margin-top:4px">Add your own</h2>
+ <form class="addrow" id="packadd" style="max-width:640px"><select class="field" id="packgrp" aria-label="List"></select><input class="field" id="packtxt" placeholder="e.g. Spare charger for the fridge" aria-label="New item"><button class="btn solid" type="submit">Add</button></form>
+ <div class="cols" id="packlist"></div>
+ <div class="hidden-note" id="packhidden"></div>
+ <h2 class="h">On the road</h2>
+ <ul class="tip" id="roadtips"></ul>
+ <h2 class="h">Share changes between our phones</h2>
+ <p class="tip">Each phone keeps its own ticks and edits. To copy yours across: tap <b>Copy our plan</b>, send the text to the other phone (message or email), then paste it below on that phone and tap <b>Load this plan</b>. It replaces what’s on that phone.</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button class="btn solid" id="cpy">Copy our plan</button><span class="tip" id="cpymsg"></span></div>
+ <textarea class="field" id="imp" rows="3" placeholder="Paste a plan here" style="max-width:640px"></textarea>
+ <div style="margin-top:8px"><button class="btn" id="impb">Load this plan</button> <span class="tip" id="impmsg"></span></div>
+</section>
+</main>
+
+<script>
+{
+const REG=["SA and the Nullarbor","Wheatbelt to Shark Bay","Coral Coast and Ningaloo","Perth and the South West","South coast and home"];
+const TYPES={town:["Town check-in","var(--town)"],paid:["Paid camp or caravan park","var(--paid)"],np:["National park camp","var(--np)"],station:["Station camp","var(--station)"],free:["Free camp","var(--free)"]};
+const THEMES={drive:["Drive day","var(--t-drive)"],swim:["Swim day","var(--t-swim)"],walk:["Walk day","var(--t-walk)"],explore:["Explore day","var(--t-explore)"],wild:["Wildlife day","var(--t-wild)"],easy:["Easy day","var(--t-easy)"]};
+const TAGS={swim:"Swim",walk:"Walk",cave:"Cave",cult:"Culture",see:"See",kids:"Kids"};
+/* hi = main highlights, ex = if you have time. Each item is [tag, text]. */
+const BASE=[
+{id:"d1",th:"drive",r:0,t:"Melbourne → Adelaide",km:730,h:"8 hrs",n:"Adelaide",p:[138.6,-34.93],st:"town",sn:"Town check-in",hi:[],ex:[],
+ f:"Easy: BP, Shell and Ampol all along the Western Highway (Ballarat, Horsham, Bordertown)."},
+{id:"d2",th:"drive",r:0,t:"Adelaide → Streaky Bay",km:740,h:"8 hrs",n:"Streaky Bay",p:[134.21,-32.8],st:"paid",sn:"Perlubie Beach camp (book; $30 a night, bring a toilet) or a Streaky Bay caravan park",
+ hi:[["see","Lunch with our friend in Port Augusta"]],ex:[["kids","The Big Galah at Kimba, right on the highway"]],bk:"Pildappa Park campground near Minnipa (private, from $20; no camping at the rock itself since 2024)",
+ o:[["Perlubie Beach camp","paid","Beachfront sites, 20 min north of town. $30 a night, bookings essential, bring your own toilet"],["Perlubie Park","paid","Private campground near Perlubie Beach, family-friendly"],["Discovery Parks Streaky Bay Foreshore","paid","Caravan park in town with full facilities"],["Streaky Bay Islands Caravan Park","paid","Just out of town"],["Streaky Bay RV site, Alec Baldock Drive","paid","$20 honesty box, self-contained rigs only"],["Tractor Beach or Speeds Point (Westall Way)","paid","Council bush camps, $15 honesty box, no facilities"]],
+ f:"Fill in Port Augusta (all the big brands). Streaky Bay has a Mobil."},
+{id:"d3",th:"explore",r:0,t:"Streaky Bay → Nullarbor Roadhouse",km:400,h:"4.5 hrs",n:"Nullarbor Roadhouse",p:[130.9,-31.45],st:"paid",sn:"Roadhouse campground",
+ hi:[["cult","Ceduna Aboriginal Arts and Culture Centre"],["cave","Murrawijinie Caves: free, a rough but signposted track about 10 km north of the roadhouse. Ochre hand stencils just inside the furthest cave, so bring a torch"]],
+ ex:[["see","Cape Bauer loop early, before leaving Streaky Bay: the Whistling Rocks and Blowholes boardwalk, best at high tide"],["see","Ceduna oysters and Lake MacDonnell pink lake"],["kids","Pick up a Nullarbor Links golf scorecard in Ceduna and play a hole at each roadhouse"]],
+ warn:"No camping along the Bunda Cliffs: it’s banned in the Wilderness Protection Area because the cliff edge keeps collapsing. Use the three official lookouts only.",
+ o:[["Nullarbor Roadhouse campground","paid","Showers, fuel, meals"],["Koonalda Homestead (Nullarbor WPA)","np","The only bush camp in the park. Book online with SA Parks, and check first: access was restricted after storm damage"]],
+ f:"Fill in Ceduna (BP), much cheaper than the Nullarbor. Then Penong and Nundroo, then 142 km to the Nullarbor Roadhouse (24-hr diesel)."},
+{id:"d4",th:"drive",r:0,t:"Nullarbor Roadhouse → Eyre Bird Observatory",km:490,h:"6.5 hrs",n:"Eyre Bird Observatory",p:[126.3,-32.25],st:"paid",sn:"Observatory camp (book ahead and check it’s open)",
+ hi:[["see","Bunda Cliffs lookouts"],["see","Eucla telegraph station ruins half-buried in the dunes"]],ex:[["see","Walk on to the old Eucla jetty"]],
+ warn:"WA quarantine at Border Village: no fresh fruit, veg or honey. Clocks change at the border. The last ~50 km from Cocklebiddy is 4WD sand down the escarpment.",bk:"Cocklebiddy roadhouse campground",
+ o:[["Eyre Bird Observatory","paid","Book ahead. 4WD sand access"],["Eucla caravan park","paid","Often called the best stop on the Nullarbor"],["Cocklebiddy roadhouse","paid","Fallback if the Observatory is closed"]],
+ f:"Nullarbor Roadhouse → Border Village is 184 km. Eucla is usually cheaper than Border Village. Mundrabilla and Madura (Shell) are on the way. Fill up completely in Cocklebiddy before the sand track."},
+{id:"d5",th:"drive",r:0,t:"Eyre Bird Observatory → Fraser Range",km:400,h:"6 hrs",n:"Fraser Range Station",p:[122.8,-32.04],st:"station",sn:"Fraser Range Station camp",
+ hi:[["see","Caiguna Blowhole and the 90 Mile Straight, the longest straight road in Australia"]],ex:[["walk","Dawn bird walk around the Observatory"],["kids","Balladonia: the Skylab space station crashed near here in 1979"]],bk:"Newman Rock free rest area",
+ o:[["Fraser Range Station","station","Station camp with facilities"],["Balladonia caravan park","paid","At the BP roadhouse"],["Newman Rock rest area","free","If you don’t reach Fraser Range"]],
+ f:"Cocklebiddy → Caiguna is 83 km, then 164 km to Balladonia (BP). Fill at Balladonia."},
+{id:"d6",th:"walk",r:1,t:"Fraser Range → Hyden",km:400,h:"4.5 hrs via Norseman",n:"Wave Rock (Hyden)",p:[118.9,-32.44],st:"paid",sn:"Wave Rock caravan park",
+ hi:[["walk","Wave Rock walk over the top of the rock to Hippo’s Yawn, about 1 hr and fine for kids"]],ex:[],
+ o:[["Wave Rock caravan park","paid","Right beside the rock"]],
+ f:"Norseman has BP (24 hrs) and Ampol. Fill up completely, services are sparse on the back roads to Hyden."},
+{id:"d7",th:"explore",r:1,t:"Hyden → Cervantes",km:500,h:"5.5 hrs, bypassing Perth",n:"Cervantes",p:[115.06,-30.5],st:"paid",sn:"Cervantes caravan park",
+ hi:[["cave","Mulka’s Cave first thing: free, about 18 km north of Wave Rock, a short walk from the carpark. Hundreds of Aboriginal hand stencils"],["see","Pinnacles Desert at sunset: drive the loop and let the kids run between the pillars"]],ex:[],
+ o:[["Cervantes caravan park","paid","In town, walk to the beach"],["Sandy Cape Recreation Park (near Jurien Bay)","paid","Low-cost beach camp with big dunes for sandboarding"]],
+ f:"Top up in a big town on the way. Cervantes has fuel in town."},
+{id:"d8",th:"drive",r:1,t:"Cervantes → Kalbarri",km:420,h:"5 hrs",n:"Kalbarri",p:[114.16,-27.71],st:"paid",sn:"Kalbarri caravan park",
+ hi:[["see","Hutt Lagoon pink lake"]],ex:[["cave","Stockyard Gully cave detour from Green Head: a 300 m walk-through cave with a sandy floor. Free, bring torches, 4WD sand track, adds about 2 hrs"],["cult","Yamaji Art centre, Geraldton"],["see","Lake Thetis stromatolites"]],
+ o:[["Kalbarri town caravan parks","paid","Several in town. The foreshore park is opposite the pelican feeding"]],
+ f:"Geraldton has all the big brands. Kalbarri has a BP."},
+{id:"d9",th:"walk",r:1,t:"Kalbarri National Park",km:null,h:"short drives",n:"Kalbarri",p:[114.16,-27.71],st:"paid",sn:"Kalbarri caravan park",
+ hi:[["kids","Pelican feeding on the foreshore at 8:45 am. Volunteers often let kids help"],["walk","Nature’s Window, the rock-arch photo: 800 m return, 30–45 min"],["see","Kalbarri Skywalk: two platforms hanging out over the gorge"]],
+ ex:[["walk","Z Bend Lookout: 1.2 km return, about 1 hr"],["see","Coastal cliffs: Island Rock and the boardwalk to Natural Bridge"],["swim","Blue Holes on a hot afternoon: shallow rock pools in town, an easy first snorkel"],["kids","Big nature playground on the foreshore"]],
+ o:[["Kalbarri town caravan parks","paid","Second night"]]},
+{id:"d10",th:"swim",r:1,t:"Kalbarri → Monkey Mia via Shell Beach",km:380,h:"~4.5 hrs (estimate)",n:"Monkey Mia",p:[113.72,-25.79],st:"paid",sn:"RAC Monkey Mia Dolphin Resort campground (book)",
+ hi:[["swim","Shell Beach: a beach of tiny white shells, knee-deep and extra salty, so everyone floats. Allow about an hour"],["see","Hamelin Pool stromatolites boardwalk"]],
+ ex:[["see","Eagle Bluff boardwalk: look down on rays and turtles"],["kids","Shark Bay Discovery Centre in Denham: interactive displays and a Lego hunt"]],bk:"Galena Bridge free 24-hr rest area on the Murchison River",
+ o:[["RAC Monkey Mia Dolphin Resort","paid","On the dolphin beach, best for the early feeding"],["Denham caravan parks","paid","Blue Dolphin, Shark Bay and Denham Seaside, about 25 min away"]],
+ f:"Fill in Kalbarri (BP). Billabong and Overlander roadhouses on the highway. Denham has fuel."},
+{id:"d11",th:"wild",r:1,t:"Dolphins, then Francois Peron NP",km:null,h:"4WD inside the park",n:"Francois Peron NP",p:[113.55,-25.55],st:"np",sn:"Big Lagoon or Bottle Bay campground (book through Parks WA)",
+ must:["Monkey Mia dolphin feeding","dol"],
+ hi:[["see","4WD up the peninsula to the Cape Peron lookouts (drop tyre pressures)"]],ex:[["swim","Lunch at Big Lagoon, paddle or kayak if it’s warm"]],
+ o:[["Big Lagoon","np","Best facilities in the park. High-clearance 4WD only, bookings essential"],["Bottle Bay","np","Beach camp at the top of the park"],["Herald Bight","np","Long sheltered beach"],["Gregories / South Gregories","np","Small beach camps"]],
+ f:"No fuel in the park, and sand uses extra. Start full from Denham."},
+{id:"d12",th:"explore",r:2,t:"Shark Bay → Red Bluff",km:430,h:"6 hrs",n:"Red Bluff",p:[113.42,-24.02],st:"station",sn:"Quobba Station beachfront camp",
+ hi:[["kids","Carnarvon Space and Technology Museum: try landing the space shuttle"],["see","Quobba Blowholes"]],ex:[["see","Cape Cuvier cliffs"]],
+ o:[["Red Bluff, Quobba Station","station","Beachfront camping"],["Quobba Station homestead area","station","Closer to the blowholes"]],
+ f:"Carnarvon has BP and Ampol. Fill up completely and fill jerry cans: no fuel on the station tracks until Coral Bay."},
+{id:"d13",th:"drive",r:2,t:"Red Bluff → Warroora Station",km:null,h:"most of the day on gravel and sand",n:"Warroora Station",p:[113.78,-23.45],st:"station",sn:"Coastal camp such as 14 Mile (4WD, self-sufficient)",
+ hi:[["see","Station 4WD tracks along the coast. Stretch your legs on the beach at Gnaraloo Bay"]],ex:[],bk:"Minilya Bridge highway rest area",
+ o:[["Warroora 14 Mile and other coastal camps","station","Self-sufficient: bring water and a toilet"],["Minilya Bridge rest area","free","On the highway if the tracks are too slow"]],
+ f:"No fuel. Low tyre pressures on sand use more, so carry spare."},
+{id:"d14",th:"swim",r:2,t:"Warroora → Coral Bay",km:null,h:"~1 hr",n:"Coral Bay",p:[113.77,-23.14],st:"paid",sn:"Coral Bay caravan park (book)",
+ must:["Manta ray swim","mt"],hi:[["swim","Bills Bay: coral and fish straight off the beach in calm, shallow water"]],ex:[],
+ o:[["Coral Bay Peoples Park","paid","Caravan park in the village"],["Ningaloo Coral Bay – Bayview","paid","Caravan park and cabins in the village"]],
+ f:"Coral Bay has an Ampol, open 24 hrs. Diesel was about $3.12/L in Oct 2026."},
+{id:"d15",th:"explore",r:2,t:"Coral Bay → Exmouth",km:150,h:"1.5 hrs",n:"Exmouth",p:[114.12,-21.93],st:"town",sn:"Town check-in",
+ hi:[["see","Drive up to the Charles Knife Canyon lookouts"],["see","Sunset at Vlamingh Head Lighthouse"]],ex:[],
+ o:[["Exmouth caravan and holiday parks","paid","RAC Exmouth Cape Holiday Park, Ningaloo Caravan and Holiday Resort, Lighthouse Caravan Park"],["Bullara Station Stay","station","Between Coral Bay and Exmouth, a family favourite"]],
+ f:"Ampol Foodary and others in Exmouth."},
+{id:"d16",th:"easy",r:2,t:"Whale sharks, or an easy beach day",km:0,h:"no driving",n:"Exmouth",p:[114.12,-21.93],st:"town",sn:"Town check-in",
+ must:["Whale shark swim (maybe)","ws2"],hi:[["swim","Turquoise Bay: swim and snorkel in the calm bay area, not the drift"]],ex:[],
+ warn:"Children under 6 usually can’t swim with whale sharks. If weather cancels the tour, ask about tomorrow morning."},
+{id:"d17",th:"swim",r:2,t:"Cape Range National Park",km:null,h:"short drives in the park",n:"Cape Range NP",p:[113.84,-22.24],st:"np",sn:"Osprey Bay campground (book the moment it opens)",
+ hi:[["swim","Lakeside or Osprey Bay: calm and easy snorkelling for all three"],["cult","Milyering Discovery Centre: local Aboriginal culture and reef displays"],["walk","Yardie Creek short walk (rock wallabies early in the day)"]],
+ ex:[["swim","Oyster Stacks at high tide for the 11-year-old with an adult (sharp shells)"],["walk","Mandu Mandu Gorge (~3 km, rocky)"],["see","Mangrove Bay bird hide"]],
+ o:[["Osprey Bay","np","Small sheltered beach, good with kids"],["Neds","np","Small sheltered beach"],["Mesa","np","Small sheltered beach"],["Tulki Beach","np","Closest camp to Turquoise Bay"],["Kurrajong","np","Past Yardie Creek, only crossable at low tide"]],
+ f:"No fuel in the park. Start full from Exmouth; Osprey Bay is about 80 km away."},
+{id:"d18",th:"drive",r:3,t:"Exmouth → Coronation Beach",km:870,h:"9.5 hrs",n:"Coronation Beach",p:[114.57,-28.56],st:"paid",sn:"Coronation Beach camp, north of Geraldton",hi:[],ex:[],
+ warn:"Longest day of the trip. Split it at Carnarvon if you need to.",bk:"Barradale or Minilya Bridge rest areas, or Galena Bridge",
+ o:[["Coronation Beach","paid","Low-cost beach camp north of Geraldton"],["Carnarvon caravan parks","paid","If you split the day"],["Minilya Bridge Roadhouse","paid","Powered caravan park"],["Barradale, Minilya River or Galena Bridge","free","Free Main Roads rest areas, 24-hr limit. Popular, so arrive early"]],
+ f:"Fill in Exmouth. Minilya Bridge Roadhouse, Carnarvon (BP, Ampol), the Wooramel and Billabong roadhouses, then Geraldton."},
+{id:"d19",th:"explore",r:3,t:"Coronation Beach → Fremantle",km:480,h:"6 hrs via Indian Ocean Drive",n:"Fremantle",p:[115.74,-32.06],st:"town",sn:"Town check-in (2 nights)",
+ hi:[["kids","Lancelin sand dunes: bring boogie boards and slide down"],["see","Cottesloe Beach at sunset"]],ex:[],
+ o:[["Fremantle or Perth","town","Fremantle is handy for the Rottnest ferry"]],
+ f:"Geraldton or Jurien Bay, then plenty in Perth."},
+{id:"d20",th:"swim",r:3,t:"Rottnest Island",km:0,h:"ferry from Fremantle, no car",n:"Fremantle",p:[115.74,-32.06],st:"town",sn:"Town check-in",
+ hi:[["kids","Hire bikes (kids’ bikes and trailers available) and meet the quokkas"],["swim","Swim and snorkel the calm bays on the sheltered side"]],ex:[],warn:"Book the ferry ahead. Cars can’t go on the island."},
+{id:"d21",th:"explore",r:3,t:"Perth → Busselton → Yallingup",km:260,h:"3 hrs",n:"Yallingup",p:[115.03,-33.65],st:"paid",sn:"Yallingup or Dunsborough caravan park",
+ hi:[["cult","WA Museum Boola Bardip Aboriginal galleries (morning in Perth)"],["kids","Busselton Jetty: 1.8 km long, kids walk free. Ride the little train out and back (about 1 hr)"]],
+ ex:[["see","Busselton Underwater Observatory, 8 m down (book ahead, sells out)"],["walk","Kings Park bushland walks"],["see","Bunbury Dolphin Discovery Centre beach zone (free, 8 am–noon; fewer dolphins in the cooler months)"]],
+ o:[["Yallingup and Dunsborough caravan parks","paid","Several to choose from"]],
+ f:"Big brands everywhere from here: Bunbury, Busselton, Dunsborough."},
+{id:"d22",th:"walk",r:3,t:"Margaret River north",km:null,h:"short drives",n:"Contos (Margaret River)",p:[115.0,-34.08],st:"np",sn:"Contos campground, Leeuwin-Naturaliste NP",
+ hi:[["cave","Ngilgi Cave: a short intro talk, then explore at your own pace. In the Wardandi story, the good spirit Ngilgi defeated an evil spirit here. Last entry around 4 pm"],["walk","Canal Rocks boardwalk and Sugarloaf Rock lookout (both short)"]],
+ ex:[["kids","Margaret River chocolate and cheese stops"]],
+ o:[["Contos","np","Big national park campground near the beach"],["Margaret River caravan parks","paid","In town"]],
+ f:"No long gaps. Fill in Margaret River."},
+{id:"d23",th:"explore",r:3,t:"Margaret River south → Walpole",km:300,h:"~4 hrs (estimate)",n:"Walpole",p:[116.73,-34.98],st:"np",sn:"Crystal Springs campground, Walpole-Nornalup NP",
+ hi:[["see","Boranup Drive through the karri forest"],["swim","Hamelin Bay: paddle in the shallows while the stingrays cruise past"]],
+ ex:[["see","Cape Leeuwin Lighthouse"],["kids","Gloucester Tree in Pemberton: a 53 m climb for the older ones only"]],
+ o:[["Crystal Springs","np","Near Mandalay Beach"],["Walpole caravan parks","paid","In or near town"]],
+ f:"Fill in Margaret River or Pemberton."},
+{id:"d24",th:"walk",r:4,t:"Walpole → Albany",km:120,h:"1.5 hrs",n:"Albany",p:[117.88,-35.02],st:"town",sn:"Town check-in",
+ hi:[["walk","Valley of the Giants Tree Top Walk: short, easy loop up in the treetops"],["swim","Greens Pool and Elephant Rocks: sheltered and crystal clear, a quick dip if sunny"]],
+ ex:[["see","Mandalay Beach shipwreck (morning, near Walpole)"],["see","Torndirrup NP: The Gap and Natural Bridge lookouts"]],
+ o:[["Albany","town","Town check-in"]],f:"All the big brands in Albany."},
+{id:"d25",th:"drive",r:4,t:"Albany → Lucky Bay",km:530,h:"~6 hrs",n:"Lucky Bay",p:[122.23,-33.99],st:"np",sn:"Lucky Bay campground, Cape Le Grand NP (book)",hi:[],
+ ex:[["see","Little Beach at Two Peoples Bay, 45 min east of Albany: turquoise water and granite boulders. A Noongar gathering place. Early detour only"],["see","Stokes Inlet"]],bk:"Quagi Beach shire camp ($20 cash, first come)",
+ o:[["Lucky Bay","np","Kangaroos on the beach. Book ahead"],["Le Grand Beach campground","np","Second campground in Cape Le Grand NP"],["Quagi Beach","paid","Shire bush camp 80 km west of Esperance. $20 cash per site, honesty box, no bookings, arrive early"]],
+ f:"Fill in Albany, then Ravensthorpe about halfway, then Esperance. No fuel at Cape Le Grand."},
+{id:"d26",th:"walk",r:4,t:"Cape Le Grand and Esperance",km:60,h:"short drives",n:"Esperance",p:[121.89,-33.86],st:"town",sn:"Town check-in",
+ hi:[["see","Lucky Bay with the kangaroos, on the whitest sand in Australia"],["walk","Lucky Bay to Thistle Cove: short coastal walk"]],
+ ex:[["walk","Frenchman Peak (3 km, steep): the 11-year-old with a parent"],["kids","Esperance Museum: pieces of Skylab (open 1:30–4:30 pm)"]],
+ o:[["Esperance","town","Town check-in"]],f:"Fill up in Esperance tonight. Tomorrow is a long, remote day."},
+{id:"d27",th:"drive",r:4,t:"Esperance → Cocklebiddy",km:640,h:"7 hrs",n:"Cocklebiddy",p:[126.1,-32.04],st:"paid",sn:"Roadhouse campground",hi:[],ex:[],bk:"Newman Rock (informal free camp near Balladonia), or Main Roads 24-hr rest areas",
+ o:[["Cocklebiddy roadhouse","paid","Caravan park behind the roadhouse"],["Caiguna roadhouse","paid","83 km earlier"],["Newman Rock","free","Informal free camp about 50 km west of Balladonia, 1 km off the highway"]],
+ f:"Norseman (BP or Ampol), then 190 km to Balladonia (BP), 164 km to Caiguna, 83 km to Cocklebiddy."},
+{id:"d28",th:"drive",r:4,t:"Cocklebiddy → Ceduna",km:740,h:"8 hrs",n:"Ceduna",p:[133.68,-32.13],st:"paid",sn:"Ceduna caravan park",
+ hi:[["cult","Head of Bight, on Yalata Aboriginal land: southern right whales start arriving late May to June"]],ex:[["swim","Optional next stop: a Whyalla night to snorkel with giant cuttlefish. Switch it on in the Day by day tab"]],warn:"SA quarantine at Ceduna: eat up fruit and veg first. Clocks change again.",bk:"Nullarbor Roadhouse or Eucla, if you’re tired",
+ o:[["Ceduna caravan parks","paid","In town"],["Eucla caravan park","paid","Earlier in the day if you’re tired"],["Nullarbor Roadhouse campground","paid","Earlier in the day if you’re tired"]],
+ f:"Madura (Shell), Mundrabilla, Eucla (usually cheaper than Border Village), Nullarbor Roadhouse, Nundroo, Penong, then Ceduna (BP)."},
+{id:"dW",opt:1,after:"d28",th:"swim",r:4,t:"Ceduna → Whyalla: giant cuttlefish",km:440,h:"~5 hrs (estimate)",n:"Whyalla",p:[137.58,-33.03],st:"paid",sn:"Whyalla caravan park, e.g. Discovery Parks Whyalla Foreshore",
+ hi:[["swim","Giant cuttlefish at Stony Point, about 20 km northeast of Whyalla. A boardwalk and a chain rail lead into shallow water, and the cuttlefish are often in 1–2 m within 100 m of shore"],["kids","Hire wetsuits in Whyalla: 5–7 mm, with hoods and gloves. The water can be 12°C"]],
+ ex:[["swim","Mornings are often best, so go back in before you leave tomorrow if you’re keen"]],
+ warn:"Optional night. The cuttlefish start arriving mid-May and peak in June and July, so late May is early in the season. Ask the Whyalla Visitor Centre how many are in before you commit. Only snorkel inside the Stony Point safety zone.",
+ o:[["Discovery Parks Whyalla Foreshore","paid","Beachfront, about 20 min from Stony Point"],["Whyalla caravan parks and motels","paid","Several in town"]],
+ f:"Ceduna (BP), then Kimba and Iron Knob. Whyalla has the big brands."},
+{id:"d29",th:"drive",r:4,t:"Ceduna → Adelaide",km:780,h:"8.5 hrs",n:"Adelaide",p:[138.6,-34.93],st:"town",sn:"Town check-in",
+ hi:[],ex:[["see","Another catch-up with our friend in Port Augusta on the way"]],f:"Ceduna (BP), then Port Augusta (big brands).",
+ alt:{t:"Whyalla → Adelaide",km:385,h:"4.5 hrs",f:"Whyalla, then Port Augusta (big brands)."}},
+{id:"d30",th:"drive",r:4,t:"Adelaide → Melbourne",km:730,h:"8 hrs",n:"Home",p:[144.96,-37.81],st:null,sn:"Home",hi:[],ex:[],f:"Easy: BP, Shell and Ampol all the way."}
+];
+const WP=[["Port Augusta",137.76,-32.49],["Rottnest Island",115.52,-32.0]];
+const BOOK=[
+ ["bk-eyre","Eyre Bird Observatory",["d4"],"Book and check it’s open"],
+ ["bk-mm","Monkey Mia resort campground",["d10"],""],
+ ["bk-peron","Francois Peron camp: Big Lagoon or Bottle Bay",["d11"],"Parks and Wildlife WA"],
+ ["bk-coral","Coral Bay caravan park",["d14"],""],
+ ["bk-exm","Exmouth accommodation",["d15","d16"],""],
+ ["bk-cape","Cape Range NP: Osprey Bay",["d17"],"Book the moment it opens"],
+ ["bk-frem","Fremantle accommodation",["d19","d20"],""],
+ ["bk-rott","Rottnest ferry and bike hire",["d20"],"Day trip"],
+ ["bk-contos","Contos campground",["d22"],"Parks and Wildlife WA"],
+ ["bk-crystal","Crystal Springs campground",["d23"],"Parks and Wildlife WA"],
+ ["bk-alb","Albany accommodation",["d24"],""],
+ ["bk-lucky","Lucky Bay campground",["d25"],""],
+ ["bk-esp","Esperance accommodation",["d26"],""],
+ ["bk-why","Whyalla caravan park and wetsuit hire",["dW"],"Only if you add the cuttlefish night"],
+ ["bk-adl","Adelaide accommodation, out and back",["d1","d29"],""],
+ ["bk-pass","WA national park Holiday Pass",[],"Covers park entry fees"]
+];
+const MUST=[["mt","Manta ray swim","d14","The main tour. Full-day manta tours cost about $200–$260 per adult. Some operators take kids from age 4, but snorkellers must be able to swim on their own. If the 5-year-old can’t go in, one of you stays ashore with them and you take turns."],["ws2","Whale shark swim (maybe)","d16","Expensive: one operator charges $615 per adult and $565 per child (6–16). Under-6s can’t swim but can ride along as an observer for about $50. With one parent ashore with the 5-year-old, that’s about $1,750 for 1 adult and 2 kids. If you skip it, that day becomes an easy beach day."]];
+const DROPPED=["Cut Steep Point, Hopetoun, the Port Augusta night and the Pemberton night to fit 30 days.","Added a Rottnest day in Perth: 2 nights in Fremantle.","Dropped the guided tours. The manta swim stays, the whale shark swim is a maybe, and free Monkey Mia dolphin feeding is added.","Each day has one main focus and 2–3 highlights, with extras under “If you have time”, so there’s room to set up and pack the tent without rushing.","Swapped long hikes for short walks the 5-year-old can manage, and cut swims down to the best, calmest spots.","Added for the kids: Kalbarri pelican feeding, the Carnarvon space museum, the Busselton Jetty train, Lancelin dunes, Esperance Museum’s Skylab and the Big Galah."];
+const PACK=[
+ ["Vehicle and safety",["Full service before leaving","Two spare tyres if possible, plus a tyre repair kit","PLB or satellite messenger","UHF radio (truckies use channel 40)","Roadside assist that covers remote areas","Insurance covers beach and sand driving (Peron, Wedge Island)","Water: about 7 litres per person per day, plus extra for remote camps","Recovery gear: tracks, snatch strap, compressor, tyre deflator, pressure gauge","Portable toilet for station camps"]],
+ ["Rules and paperwork",["WA national park Holiday Pass","Book national park camps, the manta tour and the Eyre Bird Observatory","Eat up fruit and veg before Border Village (WA) and Ceduna (SA)","Check Ningaloo sanctuary zones and WA fishing licence rules if fishing","Check fire bans and firewood rules for each park"]],
+ ["Small things",["Pool noodles or kickboards for the 5-year-old to rest on while snorkelling","Kids’ wetsuits or rash vests, and reef shoes for everyone","Boogie boards for the Lancelin dunes","Reef-safe sunscreen (none in the water at the Monkey Mia dolphin beach)","Cash for station camps and honesty boxes","Prescription medication for 5+ weeks","First aid kit with a snake bandage","A good torch for Murrawijinie Caves","Download offline maps, WikiCamps and this itinerary","Pick up a Nullarbor Links golf scorecard in Ceduna"]]
+];
+const TIPS=["Setting up and packing the tent takes about an hour each way. On camp nights aim to arrive by 3:30–4 pm, and treat “If you have time” items as truly optional.","Water is warm up north (~25°C) and cool in the south by late May (~18–19°C).","Avoid driving at dawn and dusk. Sunset is around 5:30 pm in May.","Fill up whenever you can on the Nullarbor and station tracks. See the Diesel tab.","Check track conditions after rain. Some close when wet.","Watch for clock changes at the SA border, Eucla and the WA border.","Drive times are approximate and don’t include stops."];
+
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const uid=()=>"u"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+/* ---------- state: shared via db when available, else this browser ---------- */
+const KEY="ningaloo30-v1";let S={},DB=null;
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+if(S["want-mt"]===undefined)S["want-mt"]=true;if(S["want-ws2"]===undefined)S["want-ws2"]=false;
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function setSync(t){["sync1","sync2"].forEach(i=>{const e=$(i);if(e)e.textContent=t})}
+setSync("Saved in this browser");
+function setS(k,v){S[k]=v;saveLocal();if(DB){try{DB.collection("trip").doc(k).set({v}).catch(()=>setSync("Couldn’t sync, saved in this browser"))}catch(e){}}renderAll()}
+(async()=>{try{if(!window.claude||!window.claude.use)return;const db=await window.claude.use("db");if(!db)return;DB=db;
+ db.collection("trip").onSnapshot(snap=>{(snap.docs||[]).forEach(d=>{const id=d.id;const x=d.data&&d.data();if(id&&x&&"v" in x)S[id]=x.v});saveLocal();setSync("Synced: shared with anyone you share this page with");renderAll()},()=>setSync("Saved in this browser"))}catch(e){}})();
+const jget=(k,def)=>{try{const v=S[k];return v?JSON.parse(v):def}catch(e){return def}};
+
+/* ---------- itinerary (editable copy of BASE) ---------- */
+let IT=BASE;
+function loadIt(){const v=jget("itin",null);const arr=Array.isArray(v)&&v.length?v:clone(BASE.filter(x=>!x.opt));
+ BASE.filter(x=>x.opt).forEach(o=>{const on=!!S["opt-"+o.id];const i=arr.findIndex(x=>x.id===o.id);
+  if(on&&i<0){const a=arr.findIndex(x=>x.id===o.after);arr.splice(a>=0?a+1:Math.max(0,arr.length-1),0,clone(o))}
+  if(!on&&i>=0)arr.splice(i,1)});
+ const b=BASE.find(x=>x.id==="d29"),k=arr.findIndex(x=>x.id==="d29"),onW=arr.some(x=>x.id==="dW");
+ if(b&&k>=0){if(onW&&arr[k].t===b.t)Object.assign(arr[k],b.alt);else if(!onW&&arr[k].t===b.alt.t)Object.assign(arr[k],{t:b.t,km:b.km,h:b.h,f:b.f})}
+ IT=arr}
+function saveIt(arr){setS("itin",JSON.stringify(arr))}
+const idxOf=id=>IT.findIndex(x=>x.id===id);
+const nights=()=>IT.filter(x=>x.st).length;
+
+/* ---------- dates ---------- */
+function dateFor(n){if(!S.start)return "";const [y,m,dd]=S.start.split("-").map(Number);if(!y)return "";return new Date(y,m-1,dd+n-1).toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short"})}
+function renderTop(){
+ $("sd").value=S.start||"";
+ const km=IT.reduce((a,x)=>a+(+x.km||0),0);
+ $("sum").textContent=`${IT.length} days · ${nights()} nights · about ${km.toLocaleString("en-AU")} km of driving`;
+ let c="";if(S.start){const [y,m,d]=S.start.split("-").map(Number);const t=new Date();t.setHours(0,0,0,0);const n=Math.round((new Date(y,m-1,d)-t)/864e5);c=n>1?`${n} days to go`:n===1?"Tomorrow!":n===0?"Today!":n>-IT.length?`On the road: day ${1-n}`:""}else c="Pick a date to see each day’s date";
+ $("cd").textContent=c}
+$("sd").addEventListener("change",e=>setS("start",e.target.value||""));
+
+/* ---------- map ---------- */
+const P=(lo,la)=>[(lo-112)*8.8,(-la-10)*10];
+const unP=(x,y)=>[+(x/8.8+112).toFixed(3),+(-(y/10+10)).toFixed(3)];
+const coast=[[142.5,-10.7],[145.3,-15.5],[145.8,-16.9],[146.8,-19.3],[149.2,-21.1],[150.8,-23.4],[152.4,-24.9],[153.1,-27.5],[153.6,-28.6],[153.1,-30.3],[151.8,-32.9],[151.3,-33.9],[150.7,-35.1],[149.9,-37.1],[149.98,-37.5],[148,-37.9],[146.4,-39.1],[144.6,-38.3],[143.5,-38.85],[141.6,-38.35],[139.8,-37],[139.2,-35.8],[138.6,-35.6],[138.1,-35.6],[138.5,-34.9],[138.15,-34.2],[137.77,-32.5],[137.6,-33],[136.1,-34.4],[135.85,-34.75],[134.9,-33.65],[134.2,-32.8],[133.7,-32.1],[132.4,-31.98],[131.1,-31.5],[128.9,-31.7],[126,-32.3],[123.9,-33.6],[121.9,-33.9],[120.1,-33.95],[119.4,-34.4],[117.9,-35.05],[116.7,-35],[115.1,-34.4],[115,-33.5],[115.6,-33.3],[115.7,-32.5],[115.75,-32],[115.3,-31],[115,-30.3],[114.9,-29.25],[114.6,-28.8],[114.15,-27.7],[113.15,-26.15],[113.8,-26.3],[113.5,-25.5],[113.65,-24.9],[113.4,-24.4],[113.6,-23.5],[113.75,-23.1],[114.15,-21.8],[114.3,-22.3],[115.1,-21.6],[116.7,-20.6],[118.6,-20.3],[121,-19.5],[122.2,-18],[122.9,-16.4],[123.6,-17.3],[125,-15],[128.1,-15],[129.6,-14.9],[130.8,-12.4],[132.5,-11.3],[135,-12],[136.8,-12.2],[135.7,-14],[135.4,-15],[140.8,-17.5],[141.5,-15],[141.8,-12.6]];
+const tas=[[144.6,-40.7],[148.3,-40.9],[148.3,-42.2],[147,-43.6],[145.2,-42.2]];
+const NS="http://www.w3.org/2000/svg",svg=$("mapsvg"),g=$("g");
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const poly=c=>c.map(p=>P(...p).join(",")).join(" ");
+g.append(el("polygon",{class:"land",points:poly(coast)}),el("polygon",{class:"land",points:poly(tas)}));
+const MEL=[144.96,-37.81];
+const routeLayer=el("g",{}),pinLayer=el("g",{});g.append(routeLayer,pinLayer);
+const layers={out:el("g",{}),ret:el("g",{})};routeLayer.append(layers.out,layers.ret);
+let routeView="both";
+const BIG=["Melbourne","Adelaide","Exmouth","Fremantle","Albany","Esperance","Kalbarri","Ceduna","Coral Bay","Streaky Bay"];
+function runs(ns){const r=[];ns.forEach(d=>{const l=r[r.length-1];if(l&&d===l[1]+1)l[1]=d;else r.push([d,d])});return r.map(a=>a[0]===a[1]?a[0]:`${a[0]}–${a[1]}`).join(", ")}
+function buildMap(){
+ layers.out.innerHTML="";layers.ret.innerHTML="";pinLayer.innerHTML="";
+ let ti=0;IT.forEach((x,i)=>{if(x.p[1]>IT[ti].p[1])ti=i});
+ const out=[MEL,...IT.slice(0,ti+1).map(x=>x.p)],ret=IT.slice(ti).map(x=>x.p);
+ layers.out.append(el("polyline",{class:"route",points:out.map(p=>P(...p).join(",")).join(" "),stroke:"var(--out)"}));
+ layers.ret.append(el("polyline",{class:"route",points:ret.map(p=>P(...p).join(",")).join(" "),stroke:"var(--ret)","stroke-dasharray":"2 1.5"}));
+ layers.out.style.display=routeView==="ret"?"none":"";layers.ret.style.display=routeView==="out"?"none":"";
+ const places=[];IT.forEach((x,i)=>{const key=x.n==="Home"?"Melbourne":x.n;let pl=places.find(q=>q.n===key&&Math.abs(q.p[0]-x.p[0])<.05&&Math.abs(q.p[1]-x.p[1])<.05);if(!pl){pl={n:key,p:x.p,idx:[],st:x.st};places.push(pl)}pl.idx.push(i)});
+ if(!places.some(q=>q.n==="Melbourne"))places.push({n:"Melbourne",p:MEL,idx:[],st:null});
+ WP.forEach(([n,lo,la])=>pinLayer.append(el("circle",{class:"wp",cx:P(lo,la)[0],cy:P(lo,la)[1],"data-wp":1})));
+ places.forEach(pl=>{const [x,y]=P(...pl.p);const col=pl.st?TYPES[pl.st][1]:"var(--ink)";const first=pl.idx[0]??0;
+  const ns=pl.idx.filter(i=>IT[i].st).map(i=>i+1);
+  const c=el("circle",{class:"pin",cx:x,cy:y,fill:col,"data-i":first,"data-idx":pl.idx.join(",")});
+  const t=el("text",{x,y,"data-i":first,"data-big":BIG.includes(pl.n)?1:0,"data-idx":pl.idx.join(",")});
+  t.textContent=pl.n+(ns.length?" · "+runs(ns):"");pinLayer.append(c,t)});
+ draw()}
+const home={x:-6,y:82,w:308,h:218};let vb={...home};
+function draw(){svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+ const r=svg.getBoundingClientRect();if(!r.width)return;const s=Math.max(vb.w/r.width,vb.h/r.height);const zoomed=vb.w<130;
+ g.querySelectorAll(".route").forEach(p=>p.setAttribute("stroke-width",2.5*s));
+ g.querySelectorAll("circle").forEach(c=>{const sel=(c.dataset.idx||"").split(",").map(Number).includes(cur)&&c.dataset.idx!=="";c.setAttribute("r",(c.dataset.wp?4:sel?9:6)*s);c.setAttribute("stroke-width",(sel?2.5:1.5)*s);c.style.stroke=sel?"var(--ink)":""});
+ g.querySelectorAll("text").forEach(t=>{const sel=(t.dataset.idx||"").split(",").map(Number).includes(cur)&&t.dataset.idx!=="";t.style.display=(zoomed||sel||t.dataset.big==="1")?"":"none";t.setAttribute("font-size",(sel?15:13)*s);t.setAttribute("dx",10*s);t.setAttribute("dy",4*s)})}
+function toSvg(cx,cy){const pt=svg.createSVGPoint();pt.x=cx;pt.y=cy;return pt.matrixTransform(svg.getScreenCTM().inverse())}
+function zoom(f,cx,cy){const r=svg.getBoundingClientRect();if(cx==null){cx=r.left+r.width/2;cy=r.top+r.height/2}
+ const p=toSvg(cx,cy),nw=Math.min(Math.max(vb.w*f,6),420),k=nw/vb.w;vb={x:p.x-(p.x-vb.x)*k,y:p.y-(p.y-vb.y)*k,w:nw,h:vb.h*k};draw()}
+$("zi").onclick=()=>zoom(.6);$("zo").onclick=()=>zoom(1/.6);$("zr").onclick=()=>{vb={...home};draw()};
+svg.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY>0?1.15:1/1.15,e.clientX,e.clientY)},{passive:false});
+const pts=new Map();let last=null,down=null,moved=false,placing=null;
+svg.addEventListener("pointerdown",e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});last=null;if(pts.size===1){down={x:e.clientX,y:e.clientY,t:e.target.closest("[data-i]")};moved=false}else moved=true});
+svg.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId);
+ if(!moved&&down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>5){moved=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}}
+ pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(!moved)return;
+ if(pts.size===1){const a=toSvg(prev.x,prev.y),b=toSvg(e.clientX,e.clientY);vb.x-=b.x-a.x;vb.y-=b.y-a.y;draw()}
+ else if(pts.size===2){const [p1,p2]=[...pts.values()],d=Math.hypot(p1.x-p2.x,p1.y-p2.y);if(last)zoom(last/d,(p1.x+p2.x)/2,(p1.y+p2.y)/2);last=d}});
+svg.addEventListener("pointerup",e=>{
+ if(!moved&&down&&pts.size===1){
+  if(placing!=null){const q=toSvg(e.clientX,e.clientY);const arr=clone(IT);const i=idxOf(placing);if(i>=0){arr[i].p=unP(q.x,q.y);stopPlacing();saveIt(arr)}}
+  else if(down.t)select(+down.t.dataset.i,false)}
+ pts.delete(e.pointerId);last=null;if(!pts.size)down=null});
+svg.addEventListener("pointercancel",e=>{pts.delete(e.pointerId);last=null;down=null});
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));routeView=b.dataset.v;layers.out.style.display=routeView==="ret"?"none":"";layers.ret.style.display=routeView==="out"?"none":""});
+$("legend").innerHTML=Object.values(TYPES).filter(t=>t[0]!=="Free camp").map(([n,c])=>`<span><i class="dot" style="background:${c}"></i>${n}</span>`).join("");
+function startPlacing(id){placing=id;$("mapbox").classList.add("placing");$("placetxt").textContent=`Tap the map to place Day ${idxOf(id)+1}`;if(innerWidth<820)$("mapbox").scrollIntoView({behavior:"smooth",block:"center"})}
+function stopPlacing(){placing=null;$("mapbox").classList.remove("placing")}
+$("placecancel").onclick=stopPlacing;
+
+/* ---------- day card (view + edit) ---------- */
+let cur=0,editing=false;try{cur=+sessionStorage.getItem("trip-idx")||0}catch(e){}
+const confirmBtn=(btn,fn)=>{if(btn.dataset.arm){fn();return}btn.dataset.arm=1;const o=btn.textContent;btn.textContent="Tap again to confirm";setTimeout(()=>{if(btn.isConnected){btn.textContent=o;delete btn.dataset.arm}},3000)};
+function itemList(arr,key,edit){return `<ul class="items">${arr.map(([t,txt],k)=>`<li><span class="tg ${t}">${TAGS[t]||"Note"}</span><span class="txt">${esc(txt)}</span>${edit?`<button class="x" data-del="${key}:${k}" aria-label="Remove">×</button>`:""}</li>`).join("")}</ul>`}
+function renderDay(){
+ if(cur>=IT.length)cur=IT.length-1;if(cur<0)cur=0;
+ const x=IT[cur],n=cur+1,dt=dateFor(n),th=THEMES[x.th]||THEMES.explore;
+ if(editing)return renderEdit();
+ let mustH="";
+ if(x.must&&x.must[1]==="dol")mustH=`<div class="must"><b>Must-do: Monkey Mia dolphin feeding</b><div style="font-size:15px">Free with the Monkey Mia entry fee, nothing to book. Be on the beach by 7:45 am. Rangers feed the dolphins up to three times before noon and pick people from the crowd to help. No sunscreen in the water there.</div></div>`;
+ else if(x.must){const [nm,k]=x.must;const want=S["want-"+k]!==false;const done=!!S["bk-"+k];mustH=`<div class="must"><b>${want?"Must-do":"Not decided / skipped"}: ${esc(nm)}</b><div style="font-size:15px">${want?(done?"Booked ✓":"Not booked yet. See Bookings."):"Switch it on in Bookings if you decide to go."}</div></div>`}
+ const camp=x.st&&x.st!=="town";const longCamp=camp&&(+x.km||0)>=450;
+ const ty=x.st?TYPES[x.st]:null;const hi=x.hi||[],ex=x.ex||[];
+ $("daycard").innerHTML=`<div class="dhead"><div class="dnum">${n}</div><div><h2>${esc(x.t)}</h2><div class="dmeta">${dt?esc(dt)+" · ":""}${x.km?"~"+esc(x.km)+" km, ":""}${esc(x.h||"")} · ${REG[x.r]||""}</div><span class="th" style="background:${th[1]}">${th[0]}</span></div></div>
+ ${x.opt?`<div class="warn calm">Optional day. Switch it off in the Day by day tab.</div>`:""}${mustH}${x.warn?`<div class="warn">${esc(x.warn)}</div>`:""}${longCamp?`<div class="warn calm">Long drive and a tent to set up tonight. Skip the extras if you’re running late.</div>`:""}
+ ${hi.length?`<div class="sec"><h3>Highlights</h3>${itemList(hi,"hi",false)}</div>`:(x.must?"":`<div class="sec tip">Mostly driving today. Take breaks and stop early.</div>`)}
+ ${ex.length?`<details class="sec more"><summary>If you have time (${ex.length})</summary>${itemList(ex,"ex",false)}</details>`:""}
+ <div class="stay">${ty?`<span class="chip" style="color:${ty[1]}"><i class="dot" style="background:${ty[1]}"></i>${ty[0]}</span>`:""}
+ <div style="margin-top:6px"><b>${x.st?"Night "+n+": ":""}${esc(x.n)}</b>${x.st&&x.sn?" – "+esc(x.sn):""}</div>
+ ${x.bk?`<div class="dmeta">Free backup: ${esc(x.bk)}</div>`:""}
+ ${x.o&&x.o.length>1?`<details class="opts"><summary>${x.o.length} places to stay here</summary><ul>${x.o.map(([nm,t,w])=>`<li><i class="dot" style="background:${(TYPES[t]||TYPES.paid)[1]}"></i> <b>${esc(nm)}</b> – ${esc(w)}</li>`).join("")}</ul></details>`:""}</div>
+ ${x.f?`<div class="sec fuel"><h3>Diesel</h3><div>${esc(x.f)}</div></div>`:""}
+ <div class="pn"><button class="btn" id="pv" ${cur===0?"disabled":""}>← Day ${cur||""}</button><button class="btn solid" id="edb">Edit this day</button><button class="btn" id="nx" ${cur===IT.length-1?"disabled":""}>Day ${cur<IT.length-1?n+1:""} →</button></div>`;
+ $("pv").onclick=()=>select(cur-1,true);$("nx").onclick=()=>select(cur+1,true);$("edb").onclick=()=>{editing=true;renderDay()}}
+function renderEdit(){
+ const x=IT[cur],n=cur+1;
+ const opt=(o,v)=>Object.entries(o).map(([k,[l]])=>`<option value="${k}" ${k===v?"selected":""}>${l}</option>`).join("");
+ $("daycard").innerHTML=`<div class="ed"><div class="dhead"><div class="dnum">${n}</div><div><h2>Editing day ${n}</h2><div class="dmeta">Changes save straight away. Day numbers and dates update across the app.</div></div></div>
+ <label for="e-t">Title</label><input class="field" id="e-t" value="${esc(x.t)}">
+ <div class="row2"><div><label for="e-th">Main focus</label><select class="field" id="e-th">${opt(THEMES,x.th)}</select></div><div><label for="e-h">Drive</label><input class="field" id="e-h" value="${esc(x.h||"")}" placeholder="e.g. 3 hrs"></div></div>
+ <div class="row2"><div><label for="e-n">Overnight place</label><input class="field" id="e-n" value="${esc(x.n)}"></div><div><label for="e-km">Km</label><input class="field" id="e-km" inputmode="numeric" value="${esc(x.km??"")}"></div></div>
+ <div class="row2"><div><label for="e-st">Sleeping</label><select class="field" id="e-st"><option value="">Home / none</option>${opt(TYPES,x.st)}</select></div><div><label for="e-sn">Where exactly</label><input class="field" id="e-sn" value="${esc(x.sn||"")}"></div></div>
+ <div class="acts"><button class="btn" id="e-pin">Move pin on map</button></div>
+ <div class="sec"><h3>Highlights</h3>${itemList(x.hi||[],"hi",true)}</div>
+ <div class="sec"><h3>If you have time</h3>${itemList(x.ex||[],"ex",true)}</div>
+ <form class="addrow" id="e-add"><select class="field" id="e-tag" aria-label="Type">${Object.entries(TAGS).map(([k,l])=>`<option value="${k}">${l}</option>`).join("")}</select><input class="field" id="e-txt" placeholder="Add something to do" aria-label="New item"><select class="field" id="e-where" aria-label="Where"><option value="hi">Highlight</option><option value="ex">If time</option></select><button class="btn solid" type="submit">Add</button></form>
+ <div class="acts"><button class="btn" id="e-up" ${cur===0?"disabled":""}>Move earlier</button><button class="btn" id="e-down" ${cur===IT.length-1?"disabled":""}>Move later</button><button class="btn" id="e-dup">Add a night here</button><button class="btn" id="e-new">Add a new stop after</button><button class="btn warnb" id="e-del" ${IT.length<2?"disabled":""}>Remove this day</button></div>
+ <div class="acts" style="justify-content:space-between"><button class="btn warnb" id="e-reset">Reset whole trip to the original plan</button><button class="btn solid" id="e-done">Done</button></div></div>`;
+ const save=(fn)=>{const arr=clone(IT);fn(arr,arr[cur]);saveIt(arr)};
+ const bind=(id,key,num)=>{$(id).addEventListener("change",e=>save((a,d)=>{d[key]=num?(e.target.value===""?null:+e.target.value):e.target.value}))};
+ bind("e-t","t");bind("e-th","th");bind("e-h","h");bind("e-n","n");bind("e-km","km",true);bind("e-sn","sn");
+ $("e-st").addEventListener("change",e=>save((a,d)=>{d.st=e.target.value||null}));
+ $("e-pin").onclick=()=>startPlacing(x.id);
+ $("e-add").addEventListener("submit",e=>{e.preventDefault();const t=$("e-txt").value.trim();if(!t)return;const w=$("e-where").value,tag=$("e-tag").value;save((a,d)=>{(d[w]=d[w]||[]).push([tag,t])})});
+ $("daycard").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const [w,k]=b.dataset.del.split(":");save((a,d)=>{d[w].splice(+k,1)})});
+ $("e-up").onclick=()=>{save(a=>{const [d]=a.splice(cur,1);a.splice(cur-1,0,d)});cur--;keep()};
+ $("e-down").onclick=()=>{save(a=>{const [d]=a.splice(cur,1);a.splice(cur+1,0,d)});cur++;keep()};
+ $("e-dup").onclick=()=>{save(a=>{const d=a[cur];a.splice(cur+1,0,{id:uid(),th:"easy",r:d.r,t:"Extra day at "+(d.n==="Home"?"home":d.n),km:0,h:"no driving",n:d.n,p:d.p.slice(),st:d.st,sn:d.sn,hi:[],ex:[],o:d.o,f:""})});cur++;keep()};
+ $("e-new").onclick=()=>{const nid=uid();save(a=>{const d=a[cur];a.splice(cur+1,0,{id:nid,th:"explore",r:d.r,t:"New stop",km:null,h:"",n:"New stop",p:[d.p[0]+.4,d.p[1]+.3],st:"paid",sn:"",hi:[],ex:[],f:""})});cur++;keep();startPlacing(nid)};
+ $("e-del").onclick=e=>confirmBtn(e.target,()=>{save(a=>{a.splice(cur,1)});if(cur>=IT.length)cur=IT.length-1;keep()});
+ $("e-reset").onclick=e=>confirmBtn(e.target,()=>{setS("itin","");cur=0;editing=false;keep()});
+ $("e-done").onclick=()=>{editing=false;stopPlacing();renderDay()}}
+function keep(){try{sessionStorage.setItem("trip-idx",cur)}catch(e){}renderAll()}
+function select(i,pan){stopPlacing();cur=Math.min(IT.length-1,Math.max(0,i));try{sessionStorage.setItem("trip-idx",cur)}catch(e){}
+ if(pan){const [x,y]=P(...IT[cur].p);if(x<vb.x||x>vb.x+vb.w||y<vb.y||y>vb.y+vb.h){vb.x=x-vb.w/2;vb.y=y-vb.h/2}}
+ renderDay();draw()}
+document.addEventListener("keydown",e=>{if(location.hash&&location.hash!=="#map")return;if(e.target.closest("input,select,textarea"))return;if(e.key==="ArrowLeft")select(cur-1,true);if(e.key==="ArrowRight")select(cur+1,true)});
+
+/* ---------- day by day ---------- */
+const FIL=[["all","All days"],["swim","Swim days"],["walk","Walk days"],["explore","Explore and wildlife"],["cul","Caves and culture"],["drive","Drive days"]];let fil="all";
+$("filters").innerHTML=FIL.map(([k,n])=>`<button data-f="${k}" aria-pressed="${k==="all"}">${n}</button>`).join("");
+$("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fil=b.dataset.f;$("filters").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderPlan()});
+$("rlegend").innerHTML=Object.values(THEMES).map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join("");
+const hasTag=(x,t)=>[...(x.hi||[]),...(x.ex||[])].some(i=>t.includes(i[0]));
+function renderPlan(){
+ $("optbox").innerHTML=`<b>Optional extra</b>`+tickH("opt-dW","Whyalla giant cuttlefish night on the way home (+1 day)","Snorkel with giant cuttlefish at Stony Point. Early season in late May, so check numbers before you go");
+ $("rhythm").innerHTML=IT.map((x,i)=>`<button data-i="${i}" style="background:${(THEMES[x.th]||THEMES.explore)[1]}" title="Day ${i+1}: ${esc(x.t)}" aria-label="Day ${i+1}: ${esc(x.t)}">${i+1}</button>`).join("");
+ let h="",lastR=-1;
+ IT.forEach((x,i)=>{
+  const ok=fil==="all"||(fil==="swim"&&x.th==="swim")||(fil==="walk"&&x.th==="walk")||(fil==="explore"&&["explore","wild","easy"].includes(x.th))||(fil==="drive"&&x.th==="drive")||(fil==="cul"&&hasTag(x,["cave","cult"]));
+  if(!ok)return;
+  if(x.r!==lastR){h+=`<h2 class="reg">${REG[x.r]||""}</h2>`;lastR=x.r}
+  const th=THEMES[x.th]||THEMES.explore,ty=x.st?TYPES[x.st]:null,dt=dateFor(i+1);
+  const hl=(x.hi||[]).map(it=>it[1].split(/[:.(]/)[0]).slice(0,3).join(" · ");
+  h+=`<button class="row" data-i="${i}"><span class="n">${i+1}</span><span><span class="t">${esc(x.t)}</span><br><span class="m">${dt?esc(dt)+" · ":""}${x.km?"~"+esc(x.km)+" km, ":""}${esc(x.h||"")}</span><br><span class="th" style="background:${th[1]}">${th[0]}</span>${hl?`<div class="hl">${esc(hl)}</div>`:""}</span><span class="s">${ty?`<i class="dot" style="background:${ty[1]}"></i> `:""}${esc(x.n)}</span></button>`});
+ $("plan").innerHTML=h||"<p class='tip'>No days match.</p>"}
+const openDay=e=>{const b=e.target.closest("[data-i]");if(!b)return;editing=false;select(+b.dataset.i,true);location.hash="map"};
+$("plan").addEventListener("click",openDay);$("rhythm").addEventListener("click",openDay);
+
+/* ---------- stays + fuel ---------- */
+function renderStays(){const ns=IT.map((x,i)=>[x,i]).filter(([x])=>x.st);const cnt={};ns.forEach(([x])=>cnt[x.st]=(cnt[x.st]||0)+1);
+ $("stayh").textContent=`${ns.length} nights: ${cnt.town||0} in towns, the rest camping`;
+ const mx=Math.max(1,...Object.values(cnt));
+ $("bars").innerHTML=Object.entries(TYPES).filter(([k])=>cnt[k]).map(([k,[n,c]])=>`<div class="bar"><span>${n}</span><i style="width:${cnt[k]/mx*100}%;background:${c}"></i><b>${cnt[k]}</b></div>`).join("");
+ $("staytb").innerHTML=ns.map(([x,i])=>{const [n,c]=TYPES[x.st];const d=dateFor(i+1);return `<tr><td data-l="Night">${i+1}${d?"<br><span class='tip' style='font-size:12px'>"+esc(d)+"</span>":""}</td><td data-l="Place"><b>${esc(x.n)}</b></td><td data-l="Plan"><i class="dot" style="background:${c}"></i> ${esc(x.sn||n)}</td><td data-l="Other options">${(x.o&&x.o.length>1?x.o.slice(1):[]).map(([nm,t,w])=>`<div style="margin-bottom:4px"><i class="dot" style="background:${(TYPES[t]||TYPES.paid)[1]}"></i> ${esc(nm)} <span class="tip" style="font-size:13px">– ${esc(w)}</span></div>`).join("")||(x.bk?`<i class="dot" style="background:var(--free)"></i> ${esc(x.bk)}`:"")}</td></tr>`}).join("")}
+function renderFuel(){$("fueltb").innerHTML=IT.map((x,i)=>x.f?`<tr><td data-l="Day">${i+1}</td><td data-l="Route"><b>${esc(x.t)}</b>${x.km?`<br><span class="tip" style="font-size:13px">~${esc(x.km)} km</span>`:""}</td><td data-l="Fill up">${esc(x.f)}</td></tr>`:"").join("")}
+
+/* ---------- bookings + checklist ---------- */
+function tickH(id,label,why,del){const on=!!S[id];return `<div class="tick${on?" done":""}"><label><input type="checkbox" data-k="${id}" ${on?"checked":""}><span><span class="l">${esc(label)}</span>${why?`<br><span class="w">${esc(why)}</span>`:""}</span></label>${del?`<button class="x" data-rm="${del}" aria-label="Remove ${esc(label)}">×</button>`:""}</div>`}
+function nightsFor(ids){const ns=ids.map(idxOf).filter(i=>i>=0).map(i=>i+1).sort((a,b)=>a-b);return ns.length?(ns.length===1?"Night "+ns[0]:"Nights "+runs(ns).replace(/, /g," and ")):""}
+function renderBook(){
+ $("mustgrid").innerHTML=MUST.map(([k,n,did,w])=>{const want=S["want-"+k]!==false;const i=idxOf(did);return `<div class="mcard"><h3>${esc(n)}</h3><div class="tip" style="color:inherit">${i>=0?`Day ${i+1}. `:""}${esc(w)}</div>
+  ${tickH("want-"+k,"We’re doing this","")}${want?tickH("bk-"+k,"Booked",""):""}</div>`}).join("");
+ $("booklist").innerHTML=BOOK.map(([k,l,ids,w])=>{if(ids.length&&!ids.some(id=>idxOf(id)>=0))return "";const nf=nightsFor(ids);return tickH(k,l,[nf,w].filter(Boolean).join(". "))}).join("");
+ const ids=[...MUST.filter(([k])=>S["want-"+k]!==false).map(([k])=>"bk-"+k),...BOOK.filter(([k,l,ids])=>!ids.length||ids.some(id=>idxOf(id)>=0)).map(b=>b[0])];const done=ids.filter(i=>S[i]).length;
+ $("bkp").textContent=`${done} of ${ids.length} booked`;$("bkb").style.width=(ids.length?done/ids.length*100:0)+"%";
+ $("dropped").innerHTML=DROPPED.map(x=>`<li>${esc(x)}</li>`).join("")}
+const GROUPS=[...PACK.map(p=>p[0]),"Our own list"];
+$("packgrp").innerHTML=GROUPS.map((g,i)=>`<option value="${i}" ${i===GROUPS.length-1?"selected":""}>${g}</option>`).join("");
+function renderPack(){
+ const own=jget("packx",[]),hid=jget("packhide",[]);let all=0,done=0;
+ const groups=GROUPS.map((g,gi)=>{const base=(PACK[gi]?PACK[gi][1]:[]).map((t,i)=>({id:`ck-${gi}-${i}`,t,b:1})).filter(o=>!hid.includes(o.id));const mine=own.filter(o=>+o.g===gi).map(o=>({id:"ck-"+o.id,t:o.t,u:o.id}));return [g,[...base,...mine]]}).filter(([g,items])=>items.length);
+ $("packlist").innerHTML=groups.map(([g,items])=>`<div><h2 class="h" style="font-size:22px;margin-top:8px">${esc(g)}</h2>${items.map(o=>{all++;if(S[o.id])done++;return tickH(o.id,o.t,"",o.u?"u:"+o.u:"b:"+o.id)}).join("")}</div>`).join("");
+ $("ckp").textContent=`${done} of ${all} done`;$("ckb").style.width=(all?done/all*100:0)+"%";
+ $("packhidden").innerHTML=hid.length?`${hid.length} built-in item${hid.length>1?"s":""} removed. <button id="unhide">Bring them back</button>`:"";
+ const u=$("unhide");if(u)u.onclick=()=>setS("packhide","");
+ $("roadtips").innerHTML=TIPS.map(x=>`<li>${esc(x)}</li>`).join("")}
+$("packadd").addEventListener("submit",e=>{e.preventDefault();const t=$("packtxt").value.trim();if(!t)return;const own=jget("packx",[]);own.push({id:uid(),t,g:+$("packgrp").value});$("packtxt").value="";setS("packx",JSON.stringify(own))});
+$("packlist").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;const [kind,id]=b.dataset.rm.split(/:(.+)/);
+ if(kind==="u"){setS("packx",JSON.stringify(jget("packx",[]).filter(o=>o.id!==id)))}else{const h=jget("packhide",[]);h.push(id);setS("packhide",JSON.stringify(h))}});
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)setS(k,e.target.checked)});
+
+/* ---------- views ---------- */
+const VIEWS=["map","plan","stays","fuel","book","pack"];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"map";
+ VIEWS.forEach(n=>$("v-"+n).classList.toggle("on",n===v));
+ document.querySelectorAll(".nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ if(v==="map")requestAnimationFrame(draw)}
+window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});
+function renderAll(){loadIt();renderTop();buildMap();renderDay();renderPlan();renderStays();renderFuel();renderBook();renderPack()}
+const ro=new ResizeObserver(()=>draw());ro.observe($("mapbox"));
+$("cpy").onclick=async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);$("cpymsg").textContent="Copied. Paste it into a message to the other phone."}catch(e){$("imp").value=t;$("imp").select();$("cpymsg").textContent="Couldn’t copy automatically: the text is in the box below, copy it from there."}};
+$("impb").onclick=()=>{try{const o=JSON.parse($("imp").value);if(!o||typeof o!=="object")throw 0;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,o);saveLocal();$("imp").value="";$("impmsg").textContent="Loaded.";renderAll()}catch(e){$("impmsg").textContent="That doesn’t look like a copied plan."}};
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+route();renderAll();
+}
+</script>
+</body>
+</html>
