@@ -71,7 +71,7 @@ h2.h{font-size:26px;margin:28px 0 8px}
  </div>
 </div></header>
 <nav class="nav" aria-label="Sections"><div class="wrap">
- <a href="#map">Map and days</a><a href="#plan">Day by day</a><a href="#stays">Where we sleep</a><a href="#fuel">Diesel</a><a href="#book">Bookings</a><a href="#pack">Checklist</a>
+ <a href="#map">Map and days</a><a href="#plan">Day by day</a><a href="#stays">Where we sleep</a><a href="#extras">Extras</a><a href="#fuel">Diesel</a><a href="#book">Bookings</a><a href="#pack">Checklist</a>
 </div></nav>
 
 <style>
@@ -109,7 +109,7 @@ h2.h{font-size:26px;margin:28px 0 8px}
 .items li{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
 .items li .txt{flex:1}
 .tg{font-size:11px;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--line);white-space:nowrap;margin-top:2px;min-width:4.6em;text-align:center}
-.tg.swim{background:light-dark(#d6eef5,#14404d)}.tg.walk{background:light-dark(#dcebd8,#22401f)}.tg.cave{background:light-dark(#e5ddd3,#3d3326)}.tg.cult{background:light-dark(#f3dfcf,#4a2c1c)}.tg.kids{background:light-dark(#efe2f6,#3b2a4a)}
+.tg.swim{background:light-dark(#d6eef5,#14404d)}.tg.walk{background:light-dark(#dcebd8,#22401f)}.tg.cave{background:light-dark(#e5ddd3,#3d3326)}.tg.cult{background:light-dark(#f3dfcf,#4a2c1c)}.tg.sup{background:light-dark(#d9e6fb,#1e2f4d)}.tg.kids{background:light-dark(#efe2f6,#3b2a4a)}
 .more summary{cursor:pointer;font-weight:600;min-height:36px;color:var(--muted)}
 .must{background:light-dark(#e3f1f4,#143640);border-radius:10px;padding:10px 12px;margin-top:12px}
 .must b{font-family:"Barlow Semi Condensed";font-size:18px}
@@ -196,6 +196,20 @@ th{font-size:13px;color:var(--muted);font-weight:600}
  <ul class="tip"><li>WA Main Roads 24-hour rest areas allow an overnight stop of up to 24 hours. SA rest areas are similar.</li><li>No camping in national parks without a booked site.</li><li>Station camps are mostly self-sufficient: bring water, a toilet and enough fuel, plus cash for honesty boxes.</li></ul>
 </section>
 
+<section class="view wrap" id="v-extras">
+ <h2 class="h" style="margin-top:4px">Extras if there’s time</h2>
+ <p class="tip">Optional add-ons: switch an extra night on or off, decide on tours, and find every “If you have time” idea in one place. Tap any item to open that day.</p>
+ <h2 class="h" style="font-size:22px">Add an extra night</h2>
+ <div class="optbox" id="xnight"></div>
+ <h2 class="h" style="font-size:22px">Optional tours</h2>
+ <div class="optbox" id="xtours"></div>
+ <h2 class="h" style="font-size:22px">SUP spots</h2>
+ <p class="tip">Inflatable SUPs don’t need registering in WA and need no safety gear by law, but put the kids in lifejackets and use a leash. Paddle in the morning before the sea breeze, keep 100 m from the dolphins at Monkey Mia, and stay out of boat channels.</p>
+ <div id="xsup"></div>
+ <h2 class="h" style="font-size:22px">If you have time, day by day</h2>
+ <div id="xall"></div>
+</section>
+
 <section class="view wrap" id="v-fuel">
  <h2 class="h" style="margin-top:4px">Diesel stops, day by day</h2>
  <ul class="tip">
@@ -263,7 +277,7 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 const REG=["SA and the Nullarbor","Wheatbelt to Shark Bay","Coral Coast and Ningaloo","Perth and the South West","South coast and home"];
 const TYPES={town:["Town check-in","var(--town)"],paid:["Paid camp or caravan park","var(--paid)"],np:["National park camp","var(--np)"],station:["Station camp","var(--station)"],free:["Free camp","var(--free)"]};
 const THEMES={drive:["Drive day","var(--t-drive)"],swim:["Swim day","var(--t-swim)"],walk:["Walk day","var(--t-walk)"],explore:["Explore day","var(--t-explore)"],wild:["Wildlife day","var(--t-wild)"],easy:["Easy day","var(--t-easy)"]};
-const TAGS={swim:"Swim",walk:"Walk",cave:"Cave",cult:"Culture",see:"See",kids:"Kids"};
+const TAGS={swim:"Swim",sup:"SUP",walk:"Walk",cave:"Cave",cult:"Culture",see:"See",kids:"Kids"};
 /* hi = main highlights, ex = if you have time. Each item is [tag, text]. */
 const BASE=[
 {id:"d1",th:"drive",r:0,t:"Melbourne → Adelaide",km:730,h:"8 hrs",n:"Adelaide",p:[138.6,-34.93],st:"town",sn:"Town check-in",hi:[],ex:[],
@@ -301,16 +315,16 @@ const BASE=[
  f:"Geraldton has all the big brands. Kalbarri has a BP."},
 {id:"d9",th:"walk",r:1,t:"Kalbarri National Park",km:null,h:"short drives",n:"Kalbarri",p:[114.16,-27.71],st:"paid",sn:"Kalbarri caravan park",
  hi:[["kids","Pelican feeding on the foreshore at 8:45 am. Volunteers often let kids help"],["walk","Nature’s Window, the rock-arch photo: 800 m return, 30–45 min"],["see","Kalbarri Skywalk: two platforms hanging out over the gorge"]],
- ex:[["walk","Z Bend Lookout: 1.2 km return, about 1 hr"],["see","Coastal cliffs: Island Rock and the boardwalk to Natural Bridge"],["swim","Blue Holes on a hot afternoon: shallow rock pools in town, an easy first snorkel"],["kids","Big nature playground on the foreshore"]],
+ ex:[["walk","Z Bend Lookout: 1.2 km return, about 1 hr"],["see","Coastal cliffs: Island Rock and the boardwalk to Natural Bridge"],["swim","Blue Holes on a hot afternoon: shallow rock pools in town, an easy first snorkel"],["kids","Big nature playground on the foreshore"],["sup","SUP on the Murchison River by the foreshore: calm, flat water upriver from the mouth. Stay away from the bar at the river mouth"]],
  o:[["Kalbarri town caravan parks","paid","Second night"]]},
 {id:"d10",th:"swim",r:1,t:"Kalbarri → Monkey Mia via Shell Beach",km:380,h:"~4.5 hrs (estimate)",n:"Monkey Mia",p:[113.72,-25.79],st:"paid",sn:"RAC Monkey Mia Dolphin Resort campground (book)",
  hi:[["swim","Shell Beach: a beach of tiny white shells, knee-deep and extra salty, so everyone floats. Allow about an hour"],["see","Hamelin Pool stromatolites boardwalk"]],
- ex:[["see","Eagle Bluff boardwalk (short, 20 km south of Denham): look down on rays, turtles and sometimes dugongs. Bring polarised sunglasses"],["kids","Shark Bay Discovery Centre in Denham: interactive displays and a Lego hunt"]],bk:"Galena Bridge free 24-hr rest area on the Murchison River",
+ ex:[["see","Eagle Bluff boardwalk (short, 20 km south of Denham): look down on rays, turtles and sometimes dugongs. Bring polarised sunglasses"],["kids","Shark Bay Discovery Centre in Denham: interactive displays and a Lego hunt"],["sup","Little Lagoon near Denham: shallow, calm and enclosed"]],bk:"Galena Bridge free 24-hr rest area on the Murchison River",
  o:[["RAC Monkey Mia Dolphin Resort","paid","On the dolphin beach, best for the early feeding"],["Denham caravan parks","paid","Blue Dolphin, Shark Bay and Denham Seaside, about 25 min away"]],
  f:"Fill in Kalbarri (BP). Billabong and Overlander roadhouses on the highway. Denham has fuel."},
 {id:"d11",th:"wild",r:1,t:"Dolphins, then Francois Peron NP",km:null,h:"4WD inside the park",n:"Francois Peron NP",p:[113.55,-25.55],st:"np",sn:"Big Lagoon or Bottle Bay campground (book through Parks WA)",
  must:["Monkey Mia dolphin feeding","dol"],
- hi:[["see","4WD up the peninsula to Cape Peron and the Skipjack Point lookouts (drop tyre pressures). Watch the water below for dugongs, rays, turtles and sharks"]],ex:[["see","Dugong watching from the Monkey Mia jetty after the dolphin feeding"],["see","Optional: a wildlife cruise from Monkey Mia, the most reliable way to see dugongs (guided)"],["swim","Lunch at Big Lagoon, paddle or kayak if it’s warm"]],
+ hi:[["see","4WD up the peninsula to Cape Peron and the Skipjack Point lookouts (drop tyre pressures). Watch the water below for dugongs, rays, turtles and sharks"]],ex:[["see","Dugong watching from the Monkey Mia jetty after the dolphin feeding"],["see","Optional: a wildlife cruise from Monkey Mia, the most reliable way to see dugongs (guided)"],["sup","Lunch at Big Lagoon, then SUP: shallow and sheltered with no motorboats, the best SUP spot of the trip"]],
  o:[["Big Lagoon","np","Best facilities in the park. High-clearance 4WD only, bookings essential"],["Bottle Bay","np","Beach camp at the top of the park"],["Herald Bight","np","Long sheltered beach"],["Gregories / South Gregories","np","Small beach camps"]],
  f:"No fuel in the park, and sand uses extra. Start full from Denham."},
 {id:"d12",th:"explore",r:2,t:"Shark Bay → Red Bluff",km:430,h:"6 hrs",n:"Red Bluff",p:[113.42,-24.02],st:"station",sn:"Quobba Station beachfront camp",
@@ -322,7 +336,7 @@ const BASE=[
  o:[["Warroora 14 Mile and other coastal camps","station","Self-sufficient: bring water and a toilet"],["Minilya Bridge rest area","free","On the highway if the tracks are too slow"]],
  f:"No fuel. Low tyre pressures on sand use more, so carry spare."},
 {id:"d14",th:"swim",r:2,t:"Warroora → Coral Bay",km:null,h:"~1 hr",n:"Coral Bay",p:[113.77,-23.14],st:"paid",sn:"Coral Bay caravan park (book)",
- must:["Manta ray swim","mt"],hi:[["swim","Bills Bay: coral and fish straight off the beach in calm, shallow water"]],ex:[],
+ must:["Manta ray swim","mt"],hi:[["swim","Bills Bay: coral and fish straight off the beach in calm, shallow water"]],ex:[["sup","SUP on Bills Bay early in the morning, before the wind. Stay out of the marked boat channels"]],
  o:[["Coral Bay Peoples Park","paid","Caravan park in the village"],["Ningaloo Coral Bay – Bayview","paid","Caravan park and cabins in the village"]],
  f:"Coral Bay has an Ampol, open 24 hrs. Diesel was about $3.12/L in Oct 2026."},
 {id:"d15",th:"explore",r:2,t:"Coral Bay → Exmouth",km:150,h:"1.5 hrs",n:"Exmouth",p:[114.12,-21.93],st:"town",sn:"Town check-in",
@@ -334,7 +348,7 @@ const BASE=[
  warn:"Children under 6 usually can’t swim with whale sharks. If weather cancels the tour, ask about tomorrow morning."},
 {id:"d17",th:"swim",r:2,t:"Cape Range National Park",km:null,h:"short drives in the park",n:"Cape Range NP",p:[113.84,-22.24],st:"np",sn:"Osprey Bay campground (book the moment it opens)",
  hi:[["swim","Lakeside or Osprey Bay: calm and easy snorkelling for all three"],["cult","Milyering Discovery Centre: local Aboriginal culture and reef displays"],["walk","Yardie Creek short walk (rock wallabies early in the day)"]],
- ex:[["swim","Oyster Stacks at high tide for the 11-year-old with an adult (sharp shells)"],["walk","Mandu Mandu Gorge (~3 km, rocky)"],["see","Mangrove Bay bird hide"]],
+ ex:[["swim","Oyster Stacks at high tide for the 11-year-old with an adult (sharp shells)"],["walk","Mandu Mandu Gorge (~3 km, rocky)"],["see","Mangrove Bay bird hide"],["sup","SUP at Lakeside or Osprey Bay in the morning, inside the reef. Keep away from gaps in the reef where the current pulls out"]],
  o:[["Osprey Bay","np","Small sheltered beach, good with kids"],["Neds","np","Small sheltered beach"],["Mesa","np","Small sheltered beach"],["Tulki Beach","np","Closest camp to Turquoise Bay"],["Kurrajong","np","Past Yardie Creek, only crossable at low tide"]],
  f:"No fuel in the park. Start full from Exmouth; Osprey Bay is about 80 km away."},
 {id:"d18",th:"drive",r:3,t:"Exmouth → Coronation Beach",km:870,h:"9.5 hrs",n:"Coronation Beach",p:[114.57,-28.56],st:"paid",sn:"Coronation Beach camp, north of Geraldton",hi:[],ex:[],
@@ -349,7 +363,7 @@ const BASE=[
  hi:[["kids","Hire bikes (kids’ bikes and trailers available) and meet the quokkas"],["swim","Swim and snorkel the calm bays on the sheltered side"]],ex:[],warn:"Book the ferry ahead. Cars can’t go on the island."},
 {id:"d21",th:"explore",r:3,t:"Perth → Busselton → Yallingup",km:260,h:"3 hrs",n:"Yallingup",p:[115.03,-33.65],st:"paid",sn:"Yallingup or Dunsborough caravan park",
  hi:[["cult","WA Museum Boola Bardip Aboriginal galleries (morning in Perth)"],["kids","Busselton Jetty: 1.8 km long, kids walk free. Ride the little train out and back (about 1 hr)"]],
- ex:[["see","Busselton Underwater Observatory, 8 m down (book ahead, sells out)"],["walk","Kings Park bushland walks"],["see","Bunbury Dolphin Discovery Centre beach zone (free, 8 am–noon; fewer dolphins in the cooler months)"]],
+ ex:[["see","Busselton Underwater Observatory, 8 m down (book ahead, sells out)"],["walk","Kings Park bushland walks"],["see","Bunbury Dolphin Discovery Centre beach zone (free, 8 am–noon; fewer dolphins in the cooler months)"],["sup","Meelup Beach near Dunsborough: calm and sheltered, an easy paddle before setting up camp"]],
  o:[["Yallingup and Dunsborough caravan parks","paid","Several to choose from"]],
  f:"Big brands everywhere from here: Bunbury, Busselton, Dunsborough."},
 {id:"d22",th:"walk",r:3,t:"Margaret River north",km:null,h:"short drives",n:"Contos (Margaret River)",p:[115.0,-34.08],st:"np",sn:"Contos campground, Leeuwin-Naturaliste NP",
@@ -364,7 +378,7 @@ const BASE=[
  f:"Fill in Margaret River or Pemberton."},
 {id:"d24",th:"walk",r:4,t:"Walpole → Albany",km:120,h:"1.5 hrs",n:"Albany",p:[117.88,-35.02],st:"town",sn:"Town check-in",
  hi:[["walk","Valley of the Giants Tree Top Walk: short, easy loop up in the treetops"],["swim","Greens Pool and Elephant Rocks: sheltered and crystal clear, a quick dip if sunny"]],
- ex:[["see","Mandalay Beach shipwreck (morning, near Walpole)"],["see","Torndirrup NP: The Gap and Natural Bridge lookouts"]],
+ ex:[["see","Mandalay Beach shipwreck (morning, near Walpole)"],["see","Torndirrup NP: The Gap and Natural Bridge lookouts"],["sup","Greens Pool on a calm day: sheltered by granite boulders"]],
  o:[["Albany","town","Town check-in"]],f:"All the big brands in Albany."},
 {id:"d25",th:"drive",r:4,t:"Albany → Lucky Bay",km:530,h:"~6 hrs",n:"Lucky Bay",p:[122.23,-33.99],st:"np",sn:"Lucky Bay campground, Cape Le Grand NP (book)",hi:[],
  ex:[["see","Little Beach at Two Peoples Bay, 45 min east of Albany: turquoise water and granite boulders. A Noongar gathering place. Early detour only"],["see","Stokes Inlet"]],bk:"Quagi Beach shire camp ($20 cash, first come)",
@@ -372,7 +386,7 @@ const BASE=[
  f:"Fill in Albany, then Ravensthorpe about halfway, then Esperance. No fuel at Cape Le Grand."},
 {id:"d26",th:"walk",r:4,t:"Cape Le Grand and Esperance",km:60,h:"short drives",n:"Esperance",p:[121.89,-33.86],st:"town",sn:"Town check-in",
  hi:[["see","Lucky Bay with the kangaroos, on the whitest sand in Australia"],["walk","Lucky Bay to Thistle Cove: short coastal walk"],["see","Hellfire Bay: a short drive from Lucky Bay, with white sand, turquoise water and granite headlands. Paddle if it’s sunny, the water is cool in May"]],
- ex:[["walk","Frenchman Peak (3 km, steep): the 11-year-old with a parent"],["kids","Esperance Museum: pieces of Skylab (open 1:30–4:30 pm)"]],
+ ex:[["walk","Frenchman Peak (3 km, steep): the 11-year-old with a parent"],["kids","Esperance Museum: pieces of Skylab (open 1:30–4:30 pm)"],["sup","SUP at Lucky Bay or Hellfire Bay if it isn’t windy"]],
  o:[["Esperance","town","Town check-in"]],f:"Fill up in Esperance tonight. Tomorrow is a long, remote day."},
 {id:"d27",th:"drive",r:4,t:"Esperance → Cocklebiddy",km:640,h:"7 hrs",n:"Cocklebiddy",p:[126.1,-32.04],st:"paid",sn:"Roadhouse campground",hi:[],ex:[],bk:"Newman Rock (informal free camp near Balladonia), or Main Roads 24-hr rest areas",
  o:[["Cocklebiddy roadhouse","paid","Caravan park behind the roadhouse"],["Caiguna roadhouse","paid","83 km earlier"],["Newman Rock","free","Informal free camp about 50 km west of Balladonia, 1 km off the highway"]],
@@ -654,6 +668,17 @@ function renderStays(){const ns=IT.map((x,i)=>[x,i]).filter(([x])=>x.st);const c
  const mx=Math.max(1,...Object.values(cnt));
  $("bars").innerHTML=Object.entries(TYPES).filter(([k])=>cnt[k]).map(([k,[n,c]])=>`<div class="bar"><span>${n}</span><i style="width:${cnt[k]/mx*100}%;background:${c}"></i><b>${cnt[k]}</b></div>`).join("");
  $("staytb").innerHTML=ns.map(([x,i])=>{const [n,c]=TYPES[x.st];const d=dateFor(i+1);return `<tr><td data-l="Night">${i+1}${d?"<br><span class='tip' style='font-size:12px'>"+esc(d)+"</span>":""}</td><td data-l="Place"><b>${esc(x.n)}</b></td><td data-l="Plan"><i class="dot" style="background:${c}"></i> ${esc(x.sn||n)}</td><td data-l="Other options">${(x.o&&x.o.length>1?x.o.slice(1):[]).map(([nm,t,w])=>`<div style="margin-bottom:4px"><i class="dot" style="background:${(TYPES[t]||TYPES.paid)[1]}"></i> ${esc(nm)} <span class="tip" style="font-size:13px">– ${esc(w)}</span></div>`).join("")||(x.bk?`<i class="dot" style="background:var(--free)"></i> ${esc(x.bk)}`:"")}</td></tr>`}).join("")}
+function renderExtras(){
+ $("xnight").innerHTML=tickH("opt-dW","Whyalla giant cuttlefish night on the way home (+1 day)","Snorkel with giant cuttlefish at Stony Point, near Whyalla. Shallow water, boardwalk entry. Hire 5–7 mm wetsuits; the water can be 12°C. Late May is early in the season, so ask the Whyalla Visitor Centre how many have arrived");
+ const ws=idxOf("d16"),pe=idxOf("d11"),bu=idxOf("d21");
+ $("xtours").innerHTML=tickH("want-ws2","Whale shark swim"+(ws>=0?` (Day ${ws+1}, Exmouth)`:""),"About $615 per adult and $565 per child aged 6–16. Under-6s can’t swim. Tick to add it to Bookings")+
+  `<div class="tick"><span>Dugong cruise from Monkey Mia${pe>=0?` (Day ${pe+1})`:""}<br><span class="w">The most reliable way to see dugongs. Guided and paid. Free spots: Eagle Bluff, Skipjack Point and the jetties</span></span></div>`+
+  `<div class="tick"><span>Busselton Jetty Underwater Observatory${bu>=0?` (Day ${bu+1})`:""}<br><span class="w">8 m below the sea. Book ahead, it sells out</span></span></div>`;
+ const rows=(filter)=>IT.map((x,i)=>[(x.ex||[]).concat(filter==="sup"?(x.hi||[]):[]).filter(it=>filter==="all"||it[0]===filter),i,x]).filter(r=>r[0].length);
+ $("xsup").innerHTML=rows("sup").map(([its,i,x])=>its.map(it=>`<button class="row" data-i="${i}" style="grid-template-columns:3.2em minmax(0,1fr)"><span class="n">${i+1}</span><span><span class="t">${esc(x.n)}</span><br><span class="m">${esc(it[1])}</span></span></button>`).join("")).join("")||"<p class='tip'>No SUP spots in the plan.</p>";
+ $("xall").innerHTML=rows("all").map(([its,i,x])=>`<button class="row" data-i="${i}" style="grid-template-columns:3.2em minmax(0,1fr)"><span class="n">${i+1}</span><span><span class="t">${esc(x.t)}</span>${its.map(it=>`<div class="hl"><span class="tg ${it[0]}">${TAGS[it[0]]||"Note"}</span> ${esc(it[1])}</div>`).join("")}</span></button>`).join("");
+}
+$("xsup").addEventListener("click",e=>openDay(e));$("xall").addEventListener("click",e=>openDay(e));
 function renderFuel(){
  $("rangetb").innerHTML=RL.map(([l,k,v,n])=>`<tr><td data-l="Leg"><b>${esc(l)}</b></td><td data-l="Km">${esc(k)}</td><td data-l="Check">${v==="ok"?"✓ Fine":"⚠ Take care"}</td><td data-l="Note">${esc(n)}</td></tr>`).join("");
  $("hourstb").innerHTML=FS.map(([n,b,hr,note,ids])=>{const ds=ids.map(idxOf).filter(i=>i>=0).map(i=>i+1).sort((a,b)=>a-b);return ds.length?`<tr><td data-l="Stop"><b>${esc(n)}</b>${note?`<br><span class="tip" style="font-size:13px">${esc(note)}</span>`:""}</td><td data-l="Brand">${esc(b)}</td><td data-l="Hours">${esc(hr)}</td><td data-l="Days">${ds.join(", ")}</td></tr>`:""}).join("");
@@ -685,13 +710,13 @@ $("packlist").addEventListener("click",e=>{const b=e.target.closest("[data-rm]")
 document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)setS(k,e.target.checked)});
 
 /* ---------- views ---------- */
-const VIEWS=["map","plan","stays","fuel","book","pack"];
+const VIEWS=["map","plan","stays","extras","fuel","book","pack"];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"map";
  VIEWS.forEach(n=>$("v-"+n).classList.toggle("on",n===v));
  document.querySelectorAll(".nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  if(v==="map")requestAnimationFrame(draw)}
 window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});
-function renderAll(){loadIt();renderTop();buildMap();renderDay();renderPlan();renderStays();renderFuel();renderBook();renderPack()}
+function renderAll(){loadIt();renderTop();buildMap();renderDay();renderPlan();renderStays();renderExtras();renderFuel();renderBook();renderPack()}
 const ro=new ResizeObserver(()=>draw());ro.observe($("mapbox"));
 $("cpy").onclick=async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);$("cpymsg").textContent="Copied. Paste it into a message to the other phone."}catch(e){$("imp").value=t;$("imp").select();$("cpymsg").textContent="Couldn’t copy automatically: the text is in the box below, copy it from there."}};
 $("impb").onclick=()=>{try{const o=JSON.parse($("imp").value);if(!o||typeof o!=="object")throw 0;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,o);saveLocal();$("imp").value="";$("impmsg").textContent="Loaded.";renderAll()}catch(e){$("impmsg").textContent="That doesn’t look like a copied plan."}};
