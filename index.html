@@ -208,7 +208,7 @@ th{font-size:13px;color:var(--muted);font-weight:600}
  <p class="tip">Treat 650 km as about 500 km on remote stretches. Keep a quarter of the tank spare for headwinds, a loaded car, sand, and the chance a roadhouse pump is down. On the Nullarbor and the stations, top up whenever you drop below half.</p>
  <table class="stack"><thead><tr><th>Longest gaps</th><th>Km</th><th>Check</th><th>Note</th></tr></thead><tbody id="rangetb"></tbody></table>
  <h2 class="h">Opening hours</h2>
- <p class="tip">From official and recent listings, checked December 2026. Hours change, especially at remote roadhouses, so check the WA FuelWatch app or ring ahead before a long leg. From Caiguna to Border Village the roadhouses use Central Western time, 45 min ahead of Perth.</p>
+ <p class="tip">From official and recent listings, checked 10 December 2026. Where listings disagree, both are shown, so plan on the earlier closing time. Hours change, especially at remote roadhouses, so check the WA FuelWatch app or ring ahead before a long leg. From Caiguna to Border Village the roadhouses use Central Western time, 45 min ahead of Perth.</p>
  <table class="stack"><thead><tr><th>Stop</th><th>Brand</th><th>Hours</th><th>Days</th></tr></thead><tbody id="hourstb"></tbody></table>
  <h2 class="h">Day by day</h2>
  <table class="stack"><thead><tr><th>Day</th><th>Route</th><th>Where to fill up</th></tr></thead><tbody id="fueltb"></tbody></table>
@@ -397,10 +397,10 @@ const FS=[
  ["Streaky Bay","Ampol self-serve, 3 Bay Rd · Shell Roadhouse","Ampol pumps 24/7 self-serve (shop Mon–Fri 7am–6pm, Sat to 1pm, Sun closed)","",["d2","d3"]],
  ["Ceduna","BP (two sites)","24 hrs","Cheapest fill before the Nullarbor",["d3","d28","d29","dW"]],
  ["Penong","Ampol Foodary","5am–10pm","",["d3","d28"]],
- ["Nundroo","Independent roadhouse","Not confirmed","",["d3","d28"]],
+ ["Nundroo","Independent roadhouse","Mon–Sat 7am–9:30pm, Sun 7am–8:30pm","Not 24 hrs: Yalata, 52 km west, is the nearest 24/7 fuel",["d3","d28"]],
  ["Yalata","Unmanned self-serve","24/7, card","",["d3","d28"]],
  ["Nullarbor Roadhouse","Independent","Fuel kiosk 24 hrs (shop Mon–Fri 6am–10pm, Sat to 11pm, Sun 7am–9pm)","",["d3","d4","d28"]],
- ["Border Village","Independent","Not confirmed","Usually dearer than Eucla, 13 km on",["d4","d28"]],
+ ["Border Village","Roadhouse (listed as BP)","24 hrs, 7 days","Usually dearer than Eucla, 13 km on",["d4","d28"]],
  ["Eucla","Roadhouse","6:30am–8pm","Usually cheaper than Border Village",["d4","d28"]],
  ["Mundrabilla","Independent","6am–9pm (shire listing; older listings say 5:30am–midnight)","",["d4","d28"]],
  ["Madura","Shell roadhouse","Shop 6am–8pm; diesel bowsers 24/7 with after-hours card payment","",["d4","d28"]],
@@ -409,14 +409,14 @@ const FS=[
  ["Balladonia","BP","6am–9pm (roadhouse site says 5:30am–9:30pm)","",["d5","d27"]],
  ["Norseman","BP · Ampol","BP 24 hrs · Ampol 5am–10pm","",["d6","d27"]],
  ["Hyden","BP (unmanned)","24 hrs, card","",["d6","d7"]],
- ["Cervantes","Liberty","Not confirmed","Fill in Jurien Bay or Geraldton if it’s shut",["d7","d8"]],
- ["Kalbarri","Ampol (unmanned) · BP","Ampol 24 hrs, card · BP hours not listed","",["d8","d9","d10"]],
+ ["Cervantes","Liberty (Cervantes Service Station)","7am–8pm daily","",["d7","d8"]],
+ ["Kalbarri","Ampol (unmanned) · BP","Ampol 24 hrs, card · BP 6am–6:30pm daily","",["d8","d9","d10"]],
  ["Billabong Roadhouse","Independent","Shop 6am–9pm; fuel 24 hrs","",["d10","d18"]],
  ["Overlander Roadhouse","Ampol","6am–9pm","Shark Bay turn-off",["d10","d18"]],
- ["Denham","Three stations","Not confirmed","",["d10","d11"]],
- ["Wooramel Roadhouse","Independent","Not confirmed","",["d12","d18"]],
+ ["Denham","Ampol self-serve · IGA (Ampol) · Shark Bay Fuel","Ampol self-serve on Monkey Mia Rd 24 hrs · IGA and Shark Bay Fuel 7am–7pm","",["d10","d11"]],
+ ["Wooramel Roadhouse","Independent","About 6:30am–6pm (some listings say 7am)","Closes at 6pm",["d12","d18"]],
  ["Carnarvon","BP · Ampol Foodary","BP 24 hrs · Ampol 5am–midnight","Fill completely and fill jerry cans",["d12","d18"]],
- ["Minilya Bridge Roadhouse","Independent","Not confirmed","",["d18"]],
+ ["Minilya Bridge Roadhouse","Independent","Listings vary: about 6am–7pm, some say to 9pm","Don’t count on night fuel",["d18"]],
  ["Coral Bay","Ampol (independent)","24 hrs","",["d14","d15"]],
  ["Exmouth","Ampol Foodary and others","Ampol from 4:30am, to 9pm on Sundays","",["d15","d16","d17","d18"]],
  ["Ravensthorpe","BP · Shell Roadhouse","BP Mon–Fri 5:30am–6pm (weekends not listed)","About halfway Albany–Esperance",["d25"]]
