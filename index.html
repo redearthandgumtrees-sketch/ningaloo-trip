@@ -483,6 +483,14 @@ function loadIt(){const v=jget("itin",null);const arr=Array.isArray(v)&&v.length
  BASE.filter(x=>x.opt).forEach(o=>{const on=!!S["opt-"+o.id];const i=arr.findIndex(x=>x.id===o.id);
   if(on&&i<0){const a=arr.findIndex(x=>x.id===o.after);arr.splice(a>=0?a+1:Math.max(0,arr.length-1),0,clone(o))}
   if(!on&&i>=0)arr.splice(i,1)});
+ /* merge my later updates into a saved trip: refresh fixed fields, add new items, update changed ones, skip ones the user removed */
+ if(Array.isArray(v)&&v.length){const rm=new Set(jget("rmItems",[]));const pre=t=>String(t).slice(0,15);
+  arr.forEach(d=>{const b=BASE.find(x=>x.id===d.id);if(!b)return;
+   ["f","o","bk","warn","must","opt","after","alt"].forEach(f=>{if(b[f]!==undefined)d[f]=clone(b[f]);else delete d[f]});
+   d.hi=d.hi||[];d.ex=d.ex||[];
+   ["hi","ex"].forEach(k=>(b[k]||[]).forEach(it=>{if(rm.has(b.id+"|"+pre(it[1])))return;
+    const inHi=d.hi.find(x=>pre(x[1])===pre(it[1])),inEx=d.ex.find(x=>pre(x[1])===pre(it[1])),hit=inHi||inEx;
+    if(hit){hit[1]=it[1];hit[0]=it[0]}else d[k].push(clone(it))}))})}
  const b=BASE.find(x=>x.id==="d29"),k=arr.findIndex(x=>x.id==="d29"),onW=arr.some(x=>x.id==="dW");
  if(b&&k>=0){if(onW&&arr[k].t===b.t)Object.assign(arr[k],b.alt);else if(!onW&&arr[k].t===b.alt.t)Object.assign(arr[k],{t:b.t,km:b.km,h:b.h,f:b.f})}
  IT=arr}
@@ -605,13 +613,13 @@ function renderEdit(){
  $("e-st").addEventListener("change",e=>save((a,d)=>{d.st=e.target.value||null}));
  $("e-pin").onclick=()=>startPlacing(x.id);
  $("e-add").addEventListener("submit",e=>{e.preventDefault();const t=$("e-txt").value.trim();if(!t)return;const w=$("e-where").value,tag=$("e-tag").value;save((a,d)=>{(d[w]=d[w]||[]).push([tag,t])})});
- $("daycard").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const [w,k]=b.dataset.del.split(":");save((a,d)=>{d[w].splice(+k,1)})});
+ $("daycard").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const [w,k]=b.dataset.del.split(":");const it=IT[cur][w][+k];if(it&&BASE.some(x=>x.id===IT[cur].id)){const r=jget("rmItems",[]);r.push(IT[cur].id+"|"+String(it[1]).slice(0,15));S.rmItems=JSON.stringify(r);saveLocal();if(DB){try{DB.collection("trip").doc("rmItems").set({v:S.rmItems})}catch(e){}}}save((a,d)=>{d[w].splice(+k,1)})});
  $("e-up").onclick=()=>{save(a=>{const [d]=a.splice(cur,1);a.splice(cur-1,0,d)});cur--;keep()};
  $("e-down").onclick=()=>{save(a=>{const [d]=a.splice(cur,1);a.splice(cur+1,0,d)});cur++;keep()};
  $("e-dup").onclick=()=>{save(a=>{const d=a[cur];a.splice(cur+1,0,{id:uid(),th:"easy",r:d.r,t:"Extra day at "+(d.n==="Home"?"home":d.n),km:0,h:"no driving",n:d.n,p:d.p.slice(),st:d.st,sn:d.sn,hi:[],ex:[],o:d.o,f:""})});cur++;keep()};
  $("e-new").onclick=()=>{const nid=uid();save(a=>{const d=a[cur];a.splice(cur+1,0,{id:nid,th:"explore",r:d.r,t:"New stop",km:null,h:"",n:"New stop",p:[d.p[0]+.4,d.p[1]+.3],st:"paid",sn:"",hi:[],ex:[],f:""})});cur++;keep();startPlacing(nid)};
  $("e-del").onclick=e=>confirmBtn(e.target,()=>{save(a=>{a.splice(cur,1)});if(cur>=IT.length)cur=IT.length-1;keep()});
- $("e-reset").onclick=e=>confirmBtn(e.target,()=>{setS("itin","");cur=0;editing=false;keep()});
+ $("e-reset").onclick=e=>confirmBtn(e.target,()=>{S.rmItems="";setS("itin","");cur=0;editing=false;keep()});
  $("e-done").onclick=()=>{editing=false;stopPlacing();renderDay()}}
 function keep(){try{sessionStorage.setItem("trip-idx",cur)}catch(e){}renderAll()}
 function select(i,pan){stopPlacing();cur=Math.min(IT.length-1,Math.max(0,i));try{sessionStorage.setItem("trip-idx",cur)}catch(e){}
