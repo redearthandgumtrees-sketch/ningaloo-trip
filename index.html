@@ -44,7 +44,8 @@ h1{font-size:clamp(28px,4.5vw,42px);line-height:1.05;margin:0;font-weight:700;te
 .start input{min-height:44px;padding:6px 10px;border:1.5px solid var(--ink);border-radius:10px;background:var(--card);font-size:16px}
 .count{font-family:"Barlow Semi Condensed";font-weight:700;font-size:20px}
 .nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;gap:4px;overflow-x:auto}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:0 4px}
+@media(max-width:600px){.nav a{padding:8px 10px;min-height:40px;font-size:16px}}
 .nav a{flex:none;padding:12px 14px;min-height:44px;text-decoration:none;color:var(--muted);font-family:"Barlow Semi Condensed";font-weight:600;font-size:17px;border-bottom:3px solid transparent}
 .nav a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
 .view{display:none;padding:18px 0 48px}.view.on{display:block}
@@ -71,7 +72,7 @@ h2.h{font-size:26px;margin:28px 0 8px}
  </div>
 </div></header>
 <nav class="nav" aria-label="Sections"><div class="wrap">
- <a href="#map">Map and days</a><a href="#plan">Day by day</a><a href="#stays">Where we sleep</a><a href="#extras">Extras</a><a href="#fuel">Diesel</a><a href="#book">Bookings</a><a href="#pack">Checklist</a>
+ <a href="#map">Map</a><a href="#plan">Day by day</a><a href="#extras">Extras</a><a href="#stays">Where we sleep</a><a href="#fuel">Diesel</a><a href="#book">Bookings</a><a href="#pack">Checklist</a>
 </div></nav>
 
 <style>
