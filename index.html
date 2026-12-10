@@ -204,6 +204,13 @@ th{font-size:13px;color:var(--muted);font-weight:600}
   <li>Fill up at the cheaper ends: Ceduna, Eucla (cheaper than Border Village) and Norseman. Plan as if one roadhouse might be out of fuel.</li>
   <li>Carry a full jerry can for Peron, the stations and Cape Range, since sand driving uses more fuel. Check live WA prices on FuelWatch.</li>
  </ul>
+ <h2 class="h">Your 650 km range</h2>
+ <p class="tip">Treat 650 km as about 500 km on remote stretches. Keep a quarter of the tank spare for headwinds, a loaded car, sand, and the chance a roadhouse pump is down. On the Nullarbor and the stations, top up whenever you drop below half.</p>
+ <table class="stack"><thead><tr><th>Longest gaps</th><th>Km</th><th>Check</th><th>Note</th></tr></thead><tbody id="rangetb"></tbody></table>
+ <h2 class="h">Opening hours</h2>
+ <p class="tip">From official and recent listings, checked December 2026. Hours change, especially at remote roadhouses, so check the WA FuelWatch app or ring ahead before a long leg. From Caiguna to Border Village the roadhouses use Central Western time, 45 min ahead of Perth.</p>
+ <table class="stack"><thead><tr><th>Stop</th><th>Brand</th><th>Hours</th><th>Days</th></tr></thead><tbody id="hourstb"></tbody></table>
+ <h2 class="h">Day by day</h2>
  <table class="stack"><thead><tr><th>Day</th><th>Route</th><th>Where to fill up</th></tr></thead><tbody id="fueltb"></tbody></table>
 </section>
 
@@ -270,7 +277,7 @@ const BASE=[
  ex:[["see","Cape Bauer loop early, before leaving Streaky Bay: the Whistling Rocks and Blowholes boardwalk, best at high tide"],["see","Ceduna oysters and Lake MacDonnell pink lake"],["kids","Pick up a Nullarbor Links golf scorecard in Ceduna and play a hole at each roadhouse"]],
  warn:"No camping along the Bunda Cliffs: it’s banned in the Wilderness Protection Area because the cliff edge keeps collapsing. Use the three official lookouts only.",
  o:[["Nullarbor Roadhouse campground","paid","Showers, fuel, meals"],["Koonalda Homestead (Nullarbor WPA)","np","The only bush camp in the park. Book online with SA Parks, and check first: access was restricted after storm damage"]],
- f:"Fill in Ceduna (BP), much cheaper than the Nullarbor. Then Penong and Nundroo, then 142 km to the Nullarbor Roadhouse (24-hr diesel)."},
+ f:"Fill in Ceduna (BP, 24 hrs), much cheaper than the Nullarbor. Then Penong, Nundroo and Yalata (24/7 self-serve), then about 92 km to the Nullarbor Roadhouse (24-hr diesel)."},
 {id:"d4",th:"drive",r:0,t:"Nullarbor Roadhouse → Eyre Bird Observatory",km:490,h:"6.5 hrs",n:"Eyre Bird Observatory",p:[126.3,-32.25],st:"paid",sn:"Observatory camp (book ahead and check it’s open)",
  hi:[["see","Bunda Cliffs lookouts"],["see","Eucla telegraph station ruins half-buried in the dunes"]],ex:[["see","Walk on to the old Eucla jetty"]],
  warn:"WA quarantine at Border Village: no fresh fruit, veg or honey. Clocks change at the border. The last ~50 km from Cocklebiddy is 4WD sand down the escarpment.",bk:"Cocklebiddy roadhouse campground",
@@ -279,7 +286,7 @@ const BASE=[
 {id:"d5",th:"drive",r:0,t:"Eyre Bird Observatory → Fraser Range",km:400,h:"6 hrs",n:"Fraser Range Station",p:[122.8,-32.04],st:"station",sn:"Fraser Range Station camp",
  hi:[["see","Caiguna Blowhole and the 90 Mile Straight, the longest straight road in Australia"]],ex:[["walk","Dawn bird walk around the Observatory"],["kids","Balladonia: the Skylab space station crashed near here in 1979"]],bk:"Newman Rock free rest area",
  o:[["Fraser Range Station","station","Station camp with facilities"],["Balladonia caravan park","paid","At the BP roadhouse"],["Newman Rock rest area","free","If you don’t reach Fraser Range"]],
- f:"Cocklebiddy → Caiguna is 83 km, then 164 km to Balladonia (BP). Fill at Balladonia."},
+ f:"Cocklebiddy → Caiguna is about 65 km, then 164 km to Balladonia (BP). Fill at Balladonia."},
 {id:"d6",th:"walk",r:1,t:"Fraser Range → Hyden",km:400,h:"4.5 hrs via Norseman",n:"Wave Rock (Hyden)",p:[118.9,-32.44],st:"paid",sn:"Wave Rock caravan park",
  hi:[["walk","Wave Rock walk over the top of the rock to Hippo’s Yawn, about 1 hr and fine for kids"]],ex:[],
  o:[["Wave Rock caravan park","paid","Right beside the rock"]],
@@ -369,7 +376,7 @@ const BASE=[
  o:[["Esperance","town","Town check-in"]],f:"Fill up in Esperance tonight. Tomorrow is a long, remote day."},
 {id:"d27",th:"drive",r:4,t:"Esperance → Cocklebiddy",km:640,h:"7 hrs",n:"Cocklebiddy",p:[126.1,-32.04],st:"paid",sn:"Roadhouse campground",hi:[],ex:[],bk:"Newman Rock (informal free camp near Balladonia), or Main Roads 24-hr rest areas",
  o:[["Cocklebiddy roadhouse","paid","Caravan park behind the roadhouse"],["Caiguna roadhouse","paid","83 km earlier"],["Newman Rock","free","Informal free camp about 50 km west of Balladonia, 1 km off the highway"]],
- f:"Norseman (BP or Ampol), then 190 km to Balladonia (BP), 164 km to Caiguna, 83 km to Cocklebiddy."},
+ f:"Norseman (BP or Ampol), then 190 km to Balladonia (BP), 164 km to Caiguna, about 65 km to Cocklebiddy. Caiguna may close at 6 pm."},
 {id:"d28",th:"drive",r:4,t:"Cocklebiddy → Ceduna",km:740,h:"8 hrs",n:"Ceduna",p:[133.68,-32.13],st:"paid",sn:"Ceduna caravan park",
  hi:[["cult","Head of Bight, on Yalata Aboriginal land: southern right whales start arriving late May to June"]],ex:[["swim","Optional next stop: a Whyalla night to snorkel with giant cuttlefish. Switch it on in the Day by day tab"]],warn:"SA quarantine at Ceduna: eat up fruit and veg first. Clocks change again.",bk:"Nullarbor Roadhouse or Eucla, if you’re tired",
  o:[["Ceduna caravan parks","paid","In town"],["Eucla caravan park","paid","Earlier in the day if you’re tired"],["Nullarbor Roadhouse campground","paid","Earlier in the day if you’re tired"]],
@@ -384,6 +391,46 @@ const BASE=[
  hi:[],ex:[["see","Another catch-up with our friend in Port Augusta on the way"]],f:"Ceduna (BP), then Port Augusta (big brands).",
  alt:{t:"Whyalla → Adelaide",km:385,h:"4.5 hrs",f:"Whyalla, then Port Augusta (big brands)."}},
 {id:"d30",th:"drive",r:4,t:"Adelaide → Melbourne",km:730,h:"8 hrs",n:"Home",p:[144.96,-37.81],st:null,sn:"Home",hi:[],ex:[],f:"Easy: BP, Shell and Ampol all the way."}
+];
+const FS=[
+ ["Kimba","Shell (Kimba Motel Roadhouse) and MRO","24 hrs","",["d2","d29","dW"]],
+ ["Streaky Bay","Ampol self-serve, 3 Bay Rd · Shell Roadhouse","Ampol pumps 24/7 self-serve (shop Mon–Fri 7am–6pm, Sat to 1pm, Sun closed)","",["d2","d3"]],
+ ["Ceduna","BP (two sites)","24 hrs","Cheapest fill before the Nullarbor",["d3","d28","d29","dW"]],
+ ["Penong","Ampol Foodary","5am–10pm","",["d3","d28"]],
+ ["Nundroo","Independent roadhouse","Not confirmed","",["d3","d28"]],
+ ["Yalata","Unmanned self-serve","24/7, card","",["d3","d28"]],
+ ["Nullarbor Roadhouse","Independent","Fuel kiosk 24 hrs (shop Mon–Fri 6am–10pm, Sat to 11pm, Sun 7am–9pm)","",["d3","d4","d28"]],
+ ["Border Village","Independent","Not confirmed","Usually dearer than Eucla, 13 km on",["d4","d28"]],
+ ["Eucla","Roadhouse","6:30am–8pm","Usually cheaper than Border Village",["d4","d28"]],
+ ["Mundrabilla","Independent","6am–9pm (shire listing; older listings say 5:30am–midnight)","",["d4","d28"]],
+ ["Madura","Shell roadhouse","Shop 6am–8pm; diesel bowsers 24/7 with after-hours card payment","",["d4","d28"]],
+ ["Cocklebiddy","BP","6am–7pm (shire) or 6am–8pm (BP)","Last fuel before the Eyre Bird Observatory sand track",["d4","d5","d27"]],
+ ["Caiguna","BP","BP lists 6am–6pm; the shire says 24 hrs. Plan on 6pm","",["d5","d27"]],
+ ["Balladonia","BP","6am–9pm (roadhouse site says 5:30am–9:30pm)","",["d5","d27"]],
+ ["Norseman","BP · Ampol","BP 24 hrs · Ampol 5am–10pm","",["d6","d27"]],
+ ["Hyden","BP (unmanned)","24 hrs, card","",["d6","d7"]],
+ ["Cervantes","Liberty","Not confirmed","Fill in Jurien Bay or Geraldton if it’s shut",["d7","d8"]],
+ ["Kalbarri","Ampol (unmanned) · BP","Ampol 24 hrs, card · BP hours not listed","",["d8","d9","d10"]],
+ ["Billabong Roadhouse","Independent","Shop 6am–9pm; fuel 24 hrs","",["d10","d18"]],
+ ["Overlander Roadhouse","Ampol","6am–9pm","Shark Bay turn-off",["d10","d18"]],
+ ["Denham","Three stations","Not confirmed","",["d10","d11"]],
+ ["Wooramel Roadhouse","Independent","Not confirmed","",["d12","d18"]],
+ ["Carnarvon","BP · Ampol Foodary","BP 24 hrs · Ampol 5am–midnight","Fill completely and fill jerry cans",["d12","d18"]],
+ ["Minilya Bridge Roadhouse","Independent","Not confirmed","",["d18"]],
+ ["Coral Bay","Ampol (independent)","24 hrs","",["d14","d15"]],
+ ["Exmouth","Ampol Foodary and others","Ampol from 4:30am, to 9pm on Sundays","",["d15","d16","d17","d18"]],
+ ["Ravensthorpe","BP · Shell Roadhouse","BP Mon–Fri 5:30am–6pm (weekends not listed)","About halfway Albany–Esperance",["d25"]]
+];
+const RL=[
+ ["Nullarbor Roadhouse → Border Village",184,"ok",""],
+ ["Caiguna → Balladonia",164,"ok",""],
+ ["Balladonia → Norseman",190,"ok",""],
+ ["Norseman → Hyden (back roads)",300,"ok","Few services, so fill in Norseman"],
+ ["Carnarvon → Coral Bay via Quobba, Gnaraloo and Warroora tracks","~350–400 (estimate)","care","Sand and low tyre pressures can use 30–50% more. Fill in Carnarvon and carry a 20 L jerry can"],
+ ["Exmouth → Carnarvon",370,"ok","Minilya Bridge Roadhouse is on the way"],
+ ["Carnarvon → Geraldton",480,"care","Close to your safe range. Top up at Wooramel, Overlander or Billabong"],
+ ["Albany → Esperance",480,"care","Top up in Ravensthorpe"],
+ ["Esperance → Norseman",200,"ok",""]
 ];
 const WP=[["Port Augusta",137.76,-32.49],["Rottnest Island",115.52,-32.0]];
 const BOOK=[
@@ -535,7 +582,7 @@ function renderDay(){
  <div style="margin-top:6px"><b>${x.st?"Night "+n+": ":""}${esc(x.n)}</b>${x.st&&x.sn?" – "+esc(x.sn):""}</div>
  ${x.bk?`<div class="dmeta">Free backup: ${esc(x.bk)}</div>`:""}
  ${x.o&&x.o.length>1?`<details class="opts"><summary>${x.o.length} places to stay here</summary><ul>${x.o.map(([nm,t,w])=>`<li><i class="dot" style="background:${(TYPES[t]||TYPES.paid)[1]}"></i> <b>${esc(nm)}</b> – ${esc(w)}</li>`).join("")}</ul></details>`:""}</div>
- ${x.f?`<div class="sec fuel"><h3>Diesel</h3><div>${esc(x.f)}</div></div>`:""}
+ ${x.f||FS.some(s=>s[4].includes(x.id))?`<div class="sec fuel"><h3>Diesel</h3><div>${esc(x.f||"")}</div>${FS.filter(s=>s[4].includes(x.id)).length?`<ul class="items" style="margin-top:6px">${FS.filter(s=>s[4].includes(x.id)).map(s=>`<li><span class="txt"><b>${esc(s[0])}</b> (${esc(s[1])}): ${esc(s[2])}</span></li>`).join("")}</ul>`:""}</div>`:""}
  <div class="pn"><button class="btn" id="pv" ${cur===0?"disabled":""}>← Day ${cur||""}</button><button class="btn solid" id="edb">Edit this day</button><button class="btn" id="nx" ${cur===IT.length-1?"disabled":""}>Day ${cur<IT.length-1?n+1:""} →</button></div>`;
  $("pv").onclick=()=>select(cur-1,true);$("nx").onclick=()=>select(cur+1,true);$("edb").onclick=()=>{editing=true;renderDay()}}
 function renderEdit(){
@@ -599,7 +646,10 @@ function renderStays(){const ns=IT.map((x,i)=>[x,i]).filter(([x])=>x.st);const c
  const mx=Math.max(1,...Object.values(cnt));
  $("bars").innerHTML=Object.entries(TYPES).filter(([k])=>cnt[k]).map(([k,[n,c]])=>`<div class="bar"><span>${n}</span><i style="width:${cnt[k]/mx*100}%;background:${c}"></i><b>${cnt[k]}</b></div>`).join("");
  $("staytb").innerHTML=ns.map(([x,i])=>{const [n,c]=TYPES[x.st];const d=dateFor(i+1);return `<tr><td data-l="Night">${i+1}${d?"<br><span class='tip' style='font-size:12px'>"+esc(d)+"</span>":""}</td><td data-l="Place"><b>${esc(x.n)}</b></td><td data-l="Plan"><i class="dot" style="background:${c}"></i> ${esc(x.sn||n)}</td><td data-l="Other options">${(x.o&&x.o.length>1?x.o.slice(1):[]).map(([nm,t,w])=>`<div style="margin-bottom:4px"><i class="dot" style="background:${(TYPES[t]||TYPES.paid)[1]}"></i> ${esc(nm)} <span class="tip" style="font-size:13px">– ${esc(w)}</span></div>`).join("")||(x.bk?`<i class="dot" style="background:var(--free)"></i> ${esc(x.bk)}`:"")}</td></tr>`}).join("")}
-function renderFuel(){$("fueltb").innerHTML=IT.map((x,i)=>x.f?`<tr><td data-l="Day">${i+1}</td><td data-l="Route"><b>${esc(x.t)}</b>${x.km?`<br><span class="tip" style="font-size:13px">~${esc(x.km)} km</span>`:""}</td><td data-l="Fill up">${esc(x.f)}</td></tr>`:"").join("")}
+function renderFuel(){
+ $("rangetb").innerHTML=RL.map(([l,k,v,n])=>`<tr><td data-l="Leg"><b>${esc(l)}</b></td><td data-l="Km">${esc(k)}</td><td data-l="Check">${v==="ok"?"✓ Fine":"⚠ Take care"}</td><td data-l="Note">${esc(n)}</td></tr>`).join("");
+ $("hourstb").innerHTML=FS.map(([n,b,hr,note,ids])=>{const ds=ids.map(idxOf).filter(i=>i>=0).map(i=>i+1).sort((a,b)=>a-b);return ds.length?`<tr><td data-l="Stop"><b>${esc(n)}</b>${note?`<br><span class="tip" style="font-size:13px">${esc(note)}</span>`:""}</td><td data-l="Brand">${esc(b)}</td><td data-l="Hours">${esc(hr)}</td><td data-l="Days">${ds.join(", ")}</td></tr>`:""}).join("");
+$("fueltb").innerHTML=IT.map((x,i)=>x.f?`<tr><td data-l="Day">${i+1}</td><td data-l="Route"><b>${esc(x.t)}</b>${x.km?`<br><span class="tip" style="font-size:13px">~${esc(x.km)} km</span>`:""}</td><td data-l="Fill up">${esc(x.f)}</td></tr>`:"").join("")}
 
 /* ---------- bookings + checklist ---------- */
 function tickH(id,label,why,del){const on=!!S[id];return `<div class="tick${on?" done":""}"><label><input type="checkbox" data-k="${id}" ${on?"checked":""}><span><span class="l">${esc(label)}</span>${why?`<br><span class="w">${esc(why)}</span>`:""}</span></label>${del?`<button class="x" data-rm="${del}" aria-label="Remove ${esc(label)}">×</button>`:""}</div>`}
