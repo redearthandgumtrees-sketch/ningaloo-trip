@@ -416,11 +416,11 @@ const BASE=[
 {id:"d16",th:"easy",r:2,t:"Whale sharks, or an easy beach day",km:0,h:"no driving",n:"Exmouth",p:[114.12,-21.93],st:"town",sn:"Town check-in",
  must:["Whale shark swim (maybe)","ws2"],hi:[["swim","Turquoise Bay: swim and snorkel in the calm bay area, not the drift"]],ex:[],
  warn:"Children under 6 usually can’t swim with whale sharks. If weather cancels the tour, ask about tomorrow morning."},
-{id:"d17",th:"swim",r:2,t:"Cape Range National Park",km:null,h:"short drives in the park",n:"Cape Range NP",p:[113.84,-22.24],st:"np",sn:"Osprey Bay campground (book the moment it opens)",warn:"Cape Range camps reopened after Cyclone Narelle (March 2026), except Boat Harbour and One K. Ningaloo Coast camps are released in monthly blocks, six months ahead, on the first Tuesday of the month at 10am Perth time, so May 2027 is already open: book now. The northern lagoon lost a lot of coral in the 2025 marine heatwave, so expect fewer corals than older photos show; the fish, turtles and rays are still there",
+{id:"d17",th:"swim",r:2,t:"Cape Range National Park (day trip from Exmouth)",km:180,h:"about 1 hr each way, plus short drives in the park",n:"Exmouth",p:[114.12,-21.93],st:"town",sn:"Exmouth, same stay as the last 2 nights",warn:"Day trip, so leave early: Turquoise Bay and Lakeside are about an hour’s drive from town, Yardie Creek a bit further. Pack lunch, water, snorkels and shade, as there are no shops in the park. Park entry fee applies (covered by the WA Holiday Pass). The northern lagoon lost a lot of coral in the 2025 marine heatwave, so expect fewer corals than older photos show; the fish, turtles and rays are still there",
  hi:[["swim","Lakeside or Osprey Bay: calm and easy snorkelling for all three"],["cult","Milyering Discovery Centre: local Aboriginal culture and reef displays"],["walk","Yardie Creek short walk (rock wallabies early in the day)"]],
  ex:[["swim","Oyster Stacks at high tide for the 11-year-old with an adult (sharp shells)"],["walk","Mandu Mandu Gorge (~3 km, rocky)"],["see","Mangrove Bay bird hide"],["sup","SUP at Lakeside or Osprey Bay in the morning, inside the reef. Keep away from gaps in the reef where the current pulls out"]],
- o:[["Osprey Bay","np","Small sheltered beach, good with kids"],["Neds","np","Small sheltered beach"],["Mesa","np","Small sheltered beach"],["Tulki Beach","np","Closest camp to Turquoise Bay"],["Kurrajong","np","Past Yardie Creek, only crossable at low tide"]],
- f:"No fuel in the park. Start full from Exmouth; Osprey Bay is about 80 km away."},
+ o:[["Your Exmouth stay","town","One booking for 3 nights: check in on Day 15, check out on the morning of Day 18"]],
+ f:"No fuel in the park. Start full from Exmouth (about 180 km round trip with the park drives)."},
 {id:"d18",th:"drive",r:3,t:"Exmouth → Coronation Beach",km:870,h:"9.5 hrs",n:"Coronation Beach",p:[114.57,-28.56],st:"paid",sn:"Coronation Beach camp, north of Geraldton",hi:[],ex:[],
  warn:"Longest day of the trip. Split it at Carnarvon if you need to.",bk:"Barradale or Minilya Bridge rest areas, or Galena Bridge",
  o:[["Coronation Beach","paid","Low-cost shire beach camp 30 km north of Geraldton, sealed road. Basic: pit toilets, BBQ, cold shower"],["Coro Park","paid","Newer private campground on a farm at the end of Coronation Beach Road"],["Carnarvon caravan parks","paid","If you split the day"],["Minilya Bridge Roadhouse","paid","Powered caravan park"],["Barradale, Minilya River or Galena Bridge","free","Free Main Roads rest areas, 24-hr limit. Popular, so arrive early"]],
@@ -538,8 +538,7 @@ const BOOK=[
  ["bk-peron","Francois Peron camp: Big Lagoon or Bottle Bay",["d11"],"Parks and Wildlife WA"],
  ["bk-warr","Warroora coastal camp (not 14 Mile, closed)",["d13"],"Park Stay WA, Ningaloo release: first Tuesday of the month, 10am Perth time"],
  ["bk-coral","Coral Bay caravan park",["d14"],""],
- ["bk-exm","Exmouth accommodation",["d15","d16"],""],
- ["bk-cape","Cape Range NP: Osprey Bay",["d17"],"Park Stay WA. May 2027 is already open"],
+ ["bk-exm","Exmouth accommodation, 3 nights",["d15","d16","d17"],"Check in Day 15, check out the morning of Day 18. Popular in May: book now"],
  ["bk-frem","Fremantle accommodation",["d19","d20"],""],
  ["bk-rott","Rottnest ferry and bike hire",["d20"],"Day trip"],
  ["bk-bus","Busselton Jetty train or Underwater Observatory",["d21"],"Bookings essential"],
@@ -561,7 +560,7 @@ const PACK=[
  ["Small things",["Pool noodles or kickboards for the 5-year-old to rest on while snorkelling","Kids’ wetsuits or rash vests, and reef shoes for everyone","Boogie boards for the Lancelin dunes","Reef-safe sunscreen (none in the water at the Monkey Mia dolphin beach)","Cash for station camps and honesty boxes","Prescription medication for 5+ weeks","First aid kit with a snake bandage","A good torch for Murrawijinie Caves","Download offline maps, WikiCamps and this itinerary","Pick up a Nullarbor Links golf scorecard in Ceduna"]]
 ];
 const BOOKT=[
-"NOW: Cape Range (Osprey Bay) and a Warroora coastal camp on Park Stay WA. Ningaloo Coast camps are released six months ahead on the first Tuesday of each month at 10am Perth time, so May 2027 is already open and the best sites go fast",
+"NOW: your Exmouth stay (3 nights) and a Warroora coastal camp on Park Stay WA. Ningaloo Coast camps are released six months ahead on the first Tuesday of each month at 10am Perth time, so May 2027 is already open and the best sites go fast",
 "NOW: other Park Stay WA camps open 180 days before arrival, so all of May is open now: Big Lagoon (Francois Peron), Contos, Crystal Springs, Lucky Bay. Make a Park Stay WA account first",
 "NOW: the manta ray swim in Coral Bay (and the whale shark swim, if you decide to). Book as early as you can for your exact dates",
 "NOW: popular parks with limited space: Coral Bay caravan park, RAC Monkey Mia, Exmouth caravan park, Perlubie Beach camp",
@@ -594,7 +593,7 @@ const jget=(k,def)=>{try{const v=S[k];return v?JSON.parse(v):def}catch(e){return
 
 /* ---------- itinerary (editable copy of BASE) ---------- */
 let IT=BASE;
-const OLDT={d1:"Melbourne → Adelaide",d2:"Adelaide → Streaky Bay"};
+const OLDT={d1:"Melbourne → Adelaide",d2:"Adelaide → Streaky Bay",d17:"Cape Range National Park"};
 const OLDSN={d2:["Perlubie Beach camp (book; $30 a night, bring a toilet) or a Streaky Bay caravan park"],d4:["Observatory camp (book ahead and check it’s open)"],d13:["Coastal camp such as 14 Mile (4WD, self-sufficient)"]};
 function loadIt(){const v=jget("itin",null);const arr=Array.isArray(v)&&v.length?v:clone(BASE.filter(x=>!x.opt));
  BASE.filter(x=>x.opt).forEach(o=>{const on=!!S["opt-"+o.id];const i=arr.findIndex(x=>x.id===o.id);
