@@ -225,6 +225,16 @@ th{font-size:13px;color:var(--muted);font-weight:600}
  <h2 class="h">Opening hours</h2>
  <p class="tip">From official and recent listings, checked 10 December 2026. Where listings disagree, both are shown, so plan on the earlier closing time. Hours change, especially at remote roadhouses, so check the WA FuelWatch app or ring ahead before a long leg. From Caiguna to Border Village the roadhouses use Central Western time, 45 min ahead of Perth.</p>
  <table class="stack"><thead><tr><th>Stop</th><th>Brand</th><th>Hours</th><th>Days</th></tr></thead><tbody id="hourstb"></tbody></table>
+ <h2 class="h">Tyre pressures (Ford Everest Sport)</h2>
+ <ul class="tip">
+  <li><b>Road pressure:</b> use the sticker in the driver’s door opening, and on this trip use its <b>full-load</b> figure (car packed for 30 days). Check when the tyres are <b>cold</b>, first thing in the morning. They rise a few psi once warm, which is normal, so don’t let air out of hot tyres.</li>
+  <li><b>Your 20-inch wheels:</b> the Sport’s low-profile road tyres have short sidewalls, so they’re easier to cut on sharp rocks and can come off the rim if run too low. Start sand at 20 psi and only go to 16–18 if you get stuck. Never go lower, and never turn sharply at low pressure. If you’re buying tyres before the trip, all-terrain tyres are worth asking about.</li>
+  <li><b>Speed rule of thumb:</b> about 26–30 psi, up to about 80 km/h on gravel. About 20 psi, up to about 40 km/h. Below 20, walking pace only. The lower the pressure, the slower you go.</li>
+  <li><b>On sand:</b> 4H (4L for soft or steep bits), and choose <b>Sand</b> mode on the terrain dial. Keep moving smoothly, don’t spin the wheels, and stay in existing tracks.</li>
+  <li><b>Pump back up before the bitumen,</b> every time. Low tyres on a sealed road are a real danger. The Everest’s tyre warning light will come on when you let air out. That’s expected; it goes off once you’re back at road pressure (see the owner’s manual if it needs resetting).</li>
+  <li>Gear (already in the Checklist): 12V compressor, deflator, pressure gauge, recovery tracks, snatch strap. Check the spare’s pressure too.</li>
+ </ul>
+ <table class="stack"><thead><tr><th>Where</th><th>Surface</th><th>Pressure</th><th>Days</th></tr></thead><tbody id="tyretb"></tbody></table>
  <h2 class="h">Day by day</h2>
  <table class="stack"><thead><tr><th>Day</th><th>Route</th><th>Where to fill up</th></tr></thead><tbody id="fueltb"></tbody></table>
 </section>
@@ -435,6 +445,19 @@ const FS=[
  ["Coral Bay","Ampol (independent)","24 hrs","",["d14","d15"]],
  ["Exmouth","Ampol Foodary and others","Ampol from 4:30am, to 9pm on Sundays","",["d15","d16","d17","d18"]],
  ["Ravensthorpe","BP · Shell Roadhouse","BP Mon–Fri 5:30am–6pm (weekends not listed)","About halfway Albany–Esperance",["d25"]]
+];
+const TP=[
+["All sealed highways, including the Nullarbor","Bitumen","Door-sticker full-load pressure","Check cold every morning on the long highway days, and look over the tyres for cuts at each fuel stop.",["*"]],
+["Murrawijinie Caves track","About 10 km of rough limestone gravel","Road pressure, or drop to about 30 psi. Go slow","Sharp limestone cuts low tyres, so don’t go lower than this. Back to road pressure before the highway.",["d3"]],
+["Eyre Bird Observatory track","Gravel, then the last 9 km is soft sand over dunes","About 28–30 psi on the gravel, then 20 psi at the start of the sand","20 psi is what’s recommended, partly to protect the track. Coming out next morning, pump back up when you reach the gravel, then to road pressure before the highway.",["d4","d5"]],
+["Stockyard Gully (optional detour)","Soft sand track","20 psi","Pump back up before the Brand Hwy.",["d8"]],
+["Francois Peron NP","Deep, soft single-lane sand","20 psi or less","Tyre pressure station (air) at the start of the 4WD track (near Peron Homestead). Let down there going in, and pump back up there on the way out next morning. Claypans are slippery if wet: stay on the track.",["d11","d12"]],
+["Blowholes → Red Bluff","Gravel, often corrugated, sandy patches","About 26–28 psi","Bitumen ends at the Blowholes: let down there. Slow down for corrugations and dips.",["d12"]],
+["Red Bluff → Warroora station tracks","Corrugated gravel, then soft sand into the coastal camps","26–28 psi on the gravel, 18–20 psi for the sand into 14 Mile","No services out here. Set pressures for the softest part of the camp track before you start.",["d13"]],
+["Warroora → Coral Bay","Sand out of camp, then gravel to the highway","20 psi on the sand, 26–28 psi on the gravel","Pump back up to road pressure at the bitumen with your own compressor before driving on to Coral Bay. There’s no air at the turn-off.",["d14"]],
+["Lancelin sand dunes (only if you drive on them)","Soft dune sand","16–20 psi","Only in the signed off-road area. Not needed if you just park and sandboard. Pump back up before the highway.",["d19"]],
+["Boranup Drive","About 14 km of smooth forest gravel","Road pressure is fine. Just go slow","",["d23"]],
+["Hilltop Rd (Giant Tingle Tree)","Short one-way gravel road","Road pressure is fine. Just go slow","",["d24"]]
 ];
 const RL=[
  ["Nullarbor Roadhouse → Border Village",184,"ok",""],
@@ -681,6 +704,7 @@ function renderExtras(){
 }
 $("xsup").addEventListener("click",e=>openDay(e));$("xall").addEventListener("click",e=>openDay(e));
 function renderFuel(){
+ $("tyretb").innerHTML=TP.map(([w,su,ps,note,ids])=>{let d;if(ids[0]==="*")d="Every day";else{const ds=ids.map(idxOf).filter(i=>i>=0).map(i=>i+1).sort((a,b)=>a-b);if(!ds.length)return "";d=ds.join(", ")}return `<tr><td data-l="Where"><b>${esc(w)}</b>${note?`<br><span class="tip" style="font-size:13px">${esc(note)}</span>`:""}</td><td data-l="Surface">${esc(su)}</td><td data-l="Pressure"><b>${esc(ps)}</b></td><td data-l="Days">${d}</td></tr>`}).join("");
  $("rangetb").innerHTML=RL.map(([l,k,v,n])=>`<tr><td data-l="Leg"><b>${esc(l)}</b></td><td data-l="Km">${esc(k)}</td><td data-l="Check">${v==="ok"?"✓ Fine":"⚠ Take care"}</td><td data-l="Note">${esc(n)}</td></tr>`).join("");
  $("hourstb").innerHTML=FS.map(([n,b,hr,note,ids])=>{const ds=ids.map(idxOf).filter(i=>i>=0).map(i=>i+1).sort((a,b)=>a-b);return ds.length?`<tr><td data-l="Stop"><b>${esc(n)}</b>${note?`<br><span class="tip" style="font-size:13px">${esc(note)}</span>`:""}</td><td data-l="Brand">${esc(b)}</td><td data-l="Hours">${esc(hr)}</td><td data-l="Days">${ds.join(", ")}</td></tr>`:""}).join("");
 $("fueltb").innerHTML=IT.map((x,i)=>x.f?`<tr><td data-l="Day">${i+1}</td><td data-l="Route"><b>${esc(x.t)}</b>${x.km?`<br><span class="tip" style="font-size:13px">~${esc(x.km)} km</span>`:""}</td><td data-l="Fill up">${esc(x.f)}</td></tr>`:"").join("")}
