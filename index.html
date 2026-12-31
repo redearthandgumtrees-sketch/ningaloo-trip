@@ -72,7 +72,7 @@ h2.h{font-size:26px;margin:28px 0 8px}
  </div>
 </div></header>
 <nav class="nav" aria-label="Sections"><div class="wrap">
- <a href="#map">Map</a><a href="#plan">Day by day</a><a href="#extras">Extras</a><a href="#glance">All stays</a><a href="#stays">Where we sleep</a><a href="#fuel">Diesel</a><a href="#tyres">Tyre PSI</a><a href="#book">Bookings</a><a href="#pack">Checklist</a>
+ <a href="#map">Map</a><a href="#plan">Day by day</a><a href="#extras">Extras</a><a href="#acts">Activities</a><a href="#glance">All stays</a><a href="#stays">Where we sleep</a><a href="#fuel">Diesel</a><a href="#tyres">Tyre PSI</a><a href="#book">Bookings</a><a href="#pack">Checklist</a>
 </div></nav>
 
 <style>
@@ -196,8 +196,28 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 .bk.ok{background:light-dark(#e2f1df,#1f3a1c);border-color:var(--np)}
 .bk.todo{background:light-dark(#fdeccf,#3d2a10);border-color:var(--paid)}
 .glsum{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 12px;font-weight:600}
-@media print{.nav,header .start,#glprint{display:none!important}.view{display:none!important}#v-glance{display:block!important}}
+@media print{.nav,header .start,#glprint,#acprint,#acfil{display:none!important}.view{display:none!important}.view.on{display:block!important}}
 </style>
+<style>
+.ac td{vertical-align:top}
+.ac .when{font-weight:600;white-space:nowrap}
+.ac .nn{color:var(--muted);font-size:14px}
+.ac ul{margin:0;padding-left:18px}
+.ac li{margin:1px 0}
+.ac .tag{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;margin-right:4px}
+.ac .must{font-weight:700}
+.ac tr.drv td{background:light-dark(#f6f1ea,#221b13)}
+.thm{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;color:#fff;white-space:nowrap}
+@media print{#v-acts.on{display:block!important}}
+</style>
+<section class="view wrap" id="v-acts">
+ <h2 class="h" style="margin-top:4px">What we’re doing each day</h2>
+ <p class="tip" id="acnote"></p>
+ <div class="filters" id="acfil" role="group" aria-label="Show days"><button data-t="all" aria-pressed="true">All days</button><button data-t="act" aria-pressed="false">Activity days only</button><button data-t="drive" aria-pressed="false">Drive days only</button></div>
+ <table class="stack ac"><thead><tr><th>Day</th><th>Route</th><th>What we’re doing</th><th>Sleep</th></tr></thead><tbody id="actb"></tbody></table>
+ <p class="tip">Shows each day’s main plans. Extras and “if you have time” ideas are in Day by day and Extras. Updates when you move, add or remove days. <button class="btn" id="acprint" type="button">Print or save as PDF</button></p>
+</section>
+
 <section class="view wrap" id="v-glance">
  <h2 class="h" style="margin-top:4px">All stays at a glance</h2>
  <p class="tip" id="glnote"></p>
@@ -774,6 +794,26 @@ function renderStays(){const ns=IT.map((x,i)=>[x,i]).filter(([x])=>x.st);const c
  const mx=Math.max(1,...Object.values(cnt));
  $("bars").innerHTML=Object.entries(TYPES).filter(([k])=>cnt[k]).map(([k,[n,c]])=>`<div class="bar"><span>${n}</span><i style="width:${cnt[k]/mx*100}%;background:${c}"></i><b>${cnt[k]}</b></div>`).join("");
  $("staytb").innerHTML=ns.map(([x,i])=>{const [n,c]=TYPES[x.st];const d=dateFor(i+1);return `<tr><td data-l="Night">${i+1}${d?"<br><span class='tip' style='font-size:12px'>"+esc(d)+"</span>":""}</td><td data-l="Place"><b>${esc(x.n)}</b></td><td data-l="Plan"><i class="dot" style="background:${c}"></i> ${esc(x.sn||n)}</td><td data-l="Other options">${(x.o&&x.o.length>1?x.o.slice(1):[]).map(([nm,t,w])=>`<div style="margin-bottom:4px"><i class="dot" style="background:${(TYPES[t]||TYPES.paid)[1]}"></i> ${esc(nm)} <span class="tip" style="font-size:13px">– ${esc(w)}</span></div>`).join("")||(x.bk?`<i class="dot" style="background:var(--free)"></i> ${esc(x.bk)}`:"")}</td></tr>`}).join("")}
+let acF="all";
+function renderActs(){
+ const short=t=>{t=String(t);const m=t.search(/: |\. |; | \(|, about /);let r=m>0?t.slice(0,m):t;if(r.length>70)r=r.slice(0,67).replace(/\s+\S*$/,"")+"…";return r};
+ let drives=0,acts=0;
+ const rows=IT.map((x,i)=>{const [tn,tc]=THEMES[x.th]||["",""];const isDrive=x.th==="drive";if(isDrive)drives++;else acts++;
+  if(acF==="act"&&isDrive||acF==="drive"&&!isDrive)return "";
+  const d=dateFor(i+1);const km=x.km?`${x.km} km`:"";const h=x.h||"";
+  const items=[];if(x.must)items.push(`<li class="must">★ ${esc(x.must[0])}</li>`);
+  (x.hi||[]).forEach(([k,t])=>items.push(`<li><span class="tag">${esc(TAGS[k]||k)}</span>${esc(short(t))}</li>`));
+  const body=items.length?`<ul>${items.join("")}</ul>`:(isDrive?`<span class="nn">Just driving: rest stops, roadhouse meals and car games</span>`:`<span class="nn">Free time</span>`);
+  const [sn,sc]=TYPES[x.st]||["",""];
+  return `<tr class="${isDrive?"drv":""}"><td data-l="Day"><div class="when">Day ${i+1}</div><div class="nn">${esc(d)}</div><span class="thm" style="background:${tc}">${esc(tn)}</span></td>
+   <td data-l="Route"><b>${esc(x.t)}</b><div class="nn">${esc([km,h].filter(Boolean).join(" · "))}</div></td>
+   <td data-l="What we’re doing">${body}</td>
+   <td data-l="Sleep">${x.st?`<i class="dot" style="background:${sc}"></i> ${esc(x.n||"")}`:`<span class="nn">Home</span>`}</td></tr>`}).join("");
+ $("actb").innerHTML=rows;
+ $("acnote").textContent=`${IT.length} days: ${acts} activity days and ${drives} drive days.${S.start?"":" Pick your leaving date at the top to see dates."}`;
+ document.querySelectorAll("#acfil button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.t===acF)))}
+$("acfil").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;acF=b.dataset.t;renderActs()});
+$("acprint").addEventListener("click",()=>window.print());
 function renderGlance(){
  const fmt=n=>{if(!S.start)return "";const [y,m,dd]=S.start.split("-").map(Number);if(!y)return "";return new Date(y,m-1,dd+n-1).toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short"})};
  const rows=[];IT.forEach((x,i)=>{if(!x.st)return;const key=(x.n||"");const last=rows[rows.length-1];
@@ -895,13 +935,13 @@ $("packlist").addEventListener("click",e=>{const b=e.target.closest("[data-rm]")
 document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)setS(k,e.target.checked)});
 
 /* ---------- views ---------- */
-const VIEWS=["map","plan","glance","stays","extras","fuel","tyres","book","pack"];
+const VIEWS=["map","plan","acts","glance","stays","extras","fuel","tyres","book","pack"];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"map";
  VIEWS.forEach(n=>$("v-"+n).classList.toggle("on",n===v));
  document.querySelectorAll(".nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  if(v==="map")requestAnimationFrame(draw)}
 window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});
-function renderAll(){loadIt();renderTop();buildMap();renderDay();renderPlan();renderStays();renderGlance();renderExtras();renderFuel();renderTyres();renderBook();renderPack()}
+function renderAll(){loadIt();renderTop();buildMap();renderDay();renderPlan();renderStays();renderActs();renderGlance();renderExtras();renderFuel();renderTyres();renderBook();renderPack()}
 const ro=new ResizeObserver(()=>draw());ro.observe($("mapbox"));
 $("cpy").onclick=async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);$("cpymsg").textContent="Copied. Paste it into a message to the other phone."}catch(e){$("imp").value=t;$("imp").select();$("cpymsg").textContent="Couldn’t copy automatically: the text is in the box below, copy it from there."}};
 $("impb").onclick=()=>{try{const o=JSON.parse($("imp").value);if(!o||typeof o!=="object")throw 0;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,o);saveLocal();$("imp").value="";$("impmsg").textContent="Loaded.";renderAll()}catch(e){$("impmsg").textContent="That doesn’t look like a copied plan."}};
