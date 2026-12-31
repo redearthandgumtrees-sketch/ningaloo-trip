@@ -346,12 +346,15 @@ const THEMES={drive:["Drive day","var(--t-drive)"],swim:["Swim day","var(--t-swi
 const TAGS={swim:"Swim",sup:"SUP",walk:"Walk",cave:"Cave",cult:"Culture",see:"See",kids:"Kids"};
 /* hi = main highlights, ex = if you have time. Each item is [tag, text]. */
 const BASE=[
-{id:"d1",th:"drive",r:0,t:"Melbourne → Adelaide",km:730,h:"8 hrs",n:"Adelaide",p:[138.6,-34.93],st:"town",sn:"Town check-in",hi:[],ex:[],
- f:"Easy: BP, Shell and Ampol all along the Western Highway (Ballarat, Horsham, Bordertown)."},
-{id:"d2",th:"drive",r:0,t:"Adelaide → Streaky Bay",km:740,h:"8 hrs",n:"Streaky Bay",p:[134.21,-32.8],st:"paid",sn:"Perlubie Beach camp (book online, limited sites, bring a toilet) or a Streaky Bay caravan park",
- hi:[["see","Lunch with our friend in Port Augusta"]],ex:[["kids","The Big Galah at Kimba, right on the highway"]],bk:"Pildappa Park campground near Minnipa (private, from $20; no camping at the rock itself since 2024)",
+{id:"d1",th:"drive",r:0,t:"Melbourne → Port Augusta (leave 1am)",km:1034,h:"~11.5 hrs driving, plus stops",n:"Port Augusta",p:[137.77,-32.49],st:"paid",sn:"Port Augusta caravan park (or a motel if you’re too tired for the tent)",
+ hi:[["see","Catch up with our friend in Port Augusta this afternoon or over dinner"]],ex:[["walk","Australian Arid Lands Botanic Garden, just north of town: free entry, short flat walks and a café. A good leg stretch after the long drive"]],
+ warn:"Overnight drive: swap drivers every 2 hours, stop for a power nap if anyone feels drowsy, and slow right down at dawn, when kangaroos are most active on country roads. Let the kids sleep in pyjamas and do breakfast at a roadhouse.",
+ o:[["Port Augusta caravan parks","paid","Several in town; book ahead so you can arrive, set up early and rest"],["Port Augusta motels","town","Easier on night one after driving through the night: no tent to put up"]],
+ f:"Fill before leaving home. All-night fuel along the Western Highway (Ballarat, Horsham, Bordertown) and around Adelaide; Port Augusta has all the big brands."},
+{id:"d2",th:"drive",r:0,t:"Port Augusta → Streaky Bay",km:391,h:"~4.5 hrs, via Kimba and Wudinna",n:"Streaky Bay",p:[134.21,-32.8],st:"paid",sn:"Perlubie Beach camp (book online, limited sites, bring a toilet) or a Streaky Bay caravan park",
+ hi:[["kids","The Big Galah at Kimba, right on the highway"]],ex:[["see","Shorter day now, so time for the Streaky Bay foreshore and jetty in the afternoon, or the Cape Bauer loop at sunset"]],bk:"Pildappa Park campground near Minnipa (private, from $20; no camping at the rock itself since 2024)",
  o:[["Perlubie Beach camp","paid","Beachfront sites, about 15 min north of town. Book online through Eyre Peninsula camping (limited sites, they book out). Check the fee when booking. Bring your own toilet; high tides can affect access"],["Perlubie Park","paid","Private campground near Perlubie Beach, family-friendly"],["Discovery Parks Streaky Bay Foreshore","paid","Caravan park in town with full facilities"],["Streaky Bay Islands Caravan Park","paid","Just out of town"],["Streaky Bay RV site, Alec Baldock Drive","paid","$20 honesty box, self-contained rigs only"],["Tractor Beach or Speeds Point (Westall Way)","paid","Council bush camps, $15 honesty box, no facilities"]],
- f:"Fill in Port Augusta (all the big brands). Streaky Bay has a Mobil."},
+ f:"Fill in Port Augusta before leaving (all the big brands). Kimba and Wudinna on the way; Streaky Bay has a Mobil."},
 {id:"d3",th:"explore",r:0,t:"Streaky Bay → Nullarbor Roadhouse",km:400,h:"4.5 hrs",n:"Nullarbor Roadhouse",p:[130.9,-31.45],st:"paid",sn:"Roadhouse campground",
  hi:[["cult","Ceduna Aboriginal Arts and Culture Centre"],["kids","Penong Windmill Museum: free, right on the highway in town. A field of about 20 restored windmills, including the Comet, Australia's biggest, which once pumped water for steam trains. A 15-min leg stretch; let the kids find the biggest and oldest. Toilets and fuel in town"],["cave","Murrawijinie Caves: free, a rough but signposted track about 10 km north of the roadhouse. Ochre hand stencils just inside the furthest cave, so bring a torch"]],
  ex:[["see","Cape Bauer loop early, before leaving Streaky Bay: the Whistling Rocks and Blowholes boardwalk, best at high tide"],["see","Ceduna oysters and Lake MacDonnell pink lake"],["kids","Pick up a Nullarbor Links golf scorecard in Ceduna and play a hole at each roadhouse"]],
@@ -527,7 +530,7 @@ const RL=[
  ["Albany → Esperance",480,"care","Top up in Ravensthorpe"],
  ["Esperance → Norseman",200,"ok",""]
 ];
-const WP=[["Port Augusta",137.76,-32.49],["Rottnest Island",115.52,-32.0]];
+const WP=[["Rottnest Island",115.52,-32.0]];
 const BOOK=[
  ["bk-perl","Perlubie Beach camp (Eyre Peninsula camping online)",["d2"],"Limited sites"],
  ["bk-eyre","Eyre Bird Observatory room, meals included",["d4"],"Phone 08 9039 3450 or eyre@birdlife.org.au"],
@@ -546,11 +549,12 @@ const BOOK=[
  ["bk-lucky","Lucky Bay campground",["d25"],""],
  ["bk-esp","Esperance accommodation",["d26"],""],
  ["bk-why","Whyalla caravan park and wetsuit hire",["dW"],"Only if you add the cuttlefish night"],
- ["bk-adl","Adelaide accommodation, out and back",["d1","d29"],""],
+ ["bk-pta","Port Augusta stay, first night",["d1"],"Book ahead so you can rest straight away after the overnight drive"],
+ ["bk-adl","Adelaide accommodation, on the way home",["d29"],""],
  ["bk-pass","WA national park Holiday Pass",[],"Covers park entry fees (not the separate Monkey Mia fee)"]
 ];
 const MUST=[["mt","Manta ray swim","d14","The main tour. Full-day manta tours cost about $200–$260 per adult. Some operators take kids from age 4, but snorkellers must be able to swim on their own. If the 5-year-old can’t go in, one of you stays ashore with them and you take turns."],["ws2","Whale shark swim (maybe)","d16","Expensive: one operator charges $615 per adult and $565 per child (6–16). Under-6s can’t swim but can ride along as an observer for about $50. With one parent ashore with the 5-year-old, that’s about $1,750 for 1 adult and 2 kids. If you skip it, that day becomes an easy beach day."]];
-const DROPPED=["Cut Steep Point, Hopetoun, the Port Augusta night and the Pemberton night to fit 30 days.","Added a Rottnest day in Perth: 2 nights in Fremantle.","Dropped the guided tours. The manta swim stays, the whale shark swim is a maybe, and free Monkey Mia dolphin feeding is added.","Each day has one main focus and 2–3 highlights, with extras under “If you have time”, so there’s room to set up and pack the tent without rushing.","Swapped long hikes for short walks the 5-year-old can manage, and cut swims down to the best, calmest spots.","Added for the kids: Kalbarri pelican feeding, the Carnarvon space museum, the Busselton Jetty train, Lancelin dunes, Esperance Museum’s Skylab and the Big Galah."];
+const DROPPED=["Cut Steep Point, Hopetoun and the Pemberton night to fit 30 days. Night one is now Port Augusta, driving straight through from a 1am start.","Added a Rottnest day in Perth: 2 nights in Fremantle.","Dropped the guided tours. The manta swim stays, the whale shark swim is a maybe, and free Monkey Mia dolphin feeding is added.","Each day has one main focus and 2–3 highlights, with extras under “If you have time”, so there’s room to set up and pack the tent without rushing.","Swapped long hikes for short walks the 5-year-old can manage, and cut swims down to the best, calmest spots.","Added for the kids: Kalbarri pelican feeding, the Carnarvon space museum, the Busselton Jetty train, Lancelin dunes, Esperance Museum’s Skylab and the Big Galah."];
 const PACK=[
  ["Vehicle and safety",["Full service before leaving","Two spare tyres if possible, plus a tyre repair kit","PLB or satellite messenger","UHF radio (truckies use channel 40)","Roadside assist that covers remote areas","Insurance covers beach and sand driving (Peron, Wedge Island)","Water: about 7 litres per person per day, plus extra for remote camps","Recovery gear: tracks, snatch strap, compressor, tyre deflator, pressure gauge","Portable toilet for station camps"]],
  ["Rules and paperwork",["WA national park Holiday Pass","Book national park camps, the manta tour and the Eyre Bird Observatory","Eat up fruit and veg before Border Village (WA) and Ceduna (SA)","Check Ningaloo sanctuary zones and WA fishing licence rules if fishing","Check fire bans and firewood rules for each park"]],
@@ -578,6 +582,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 /* ---------- state: shared via db when available, else this browser ---------- */
 const KEY="ningaloo30-v1";let S={},DB=null;
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+if(!S.start)S.start="2027-05-01";
 if(S["want-mt"]===undefined)S["want-mt"]=true;if(S["want-ws2"]===undefined)S["want-ws2"]=false;
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function setSync(t){["sync1","sync2"].forEach(i=>{const e=$(i);if(e)e.textContent=t})}
@@ -589,6 +594,7 @@ const jget=(k,def)=>{try{const v=S[k];return v?JSON.parse(v):def}catch(e){return
 
 /* ---------- itinerary (editable copy of BASE) ---------- */
 let IT=BASE;
+const OLDT={d1:"Melbourne → Adelaide",d2:"Adelaide → Streaky Bay"};
 const OLDSN={d2:["Perlubie Beach camp (book; $30 a night, bring a toilet) or a Streaky Bay caravan park"],d4:["Observatory camp (book ahead and check it’s open)"],d13:["Coastal camp such as 14 Mile (4WD, self-sufficient)"]};
 function loadIt(){const v=jget("itin",null);const arr=Array.isArray(v)&&v.length?v:clone(BASE.filter(x=>!x.opt));
  BASE.filter(x=>x.opt).forEach(o=>{const on=!!S["opt-"+o.id];const i=arr.findIndex(x=>x.id===o.id);
@@ -599,6 +605,7 @@ function loadIt(){const v=jget("itin",null);const arr=Array.isArray(v)&&v.length
   arr.forEach(d=>{const b=BASE.find(x=>x.id===d.id);if(!b)return;
    ["f","o","bk","warn","must","opt","after","alt"].forEach(f=>{if(b[f]!==undefined)d[f]=clone(b[f]);else delete d[f]});
    if((OLDSN[d.id]||[]).includes(d.sn))d.sn=b.sn;
+   if(OLDT[d.id]===d.t)["t","km","h","n","p","st","sn","th"].forEach(f=>{if(b[f]!==undefined)d[f]=clone(b[f])});
    d.hi=d.hi||[];d.ex=d.ex||[];
    ["hi","ex"].forEach(k=>(b[k]||[]).forEach(it=>{if(rm.has(b.id+"|"+pre(it[1])))return;
     const inHi=d.hi.find(x=>pre(x[1])===pre(it[1])),inEx=d.ex.find(x=>pre(x[1])===pre(it[1])),hit=inHi||inEx;
