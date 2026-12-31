@@ -213,6 +213,7 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 <section class="view wrap" id="v-acts">
  <h2 class="h" style="margin-top:4px">What we’re doing each day</h2>
  <p class="tip" id="acnote"></p>
+ <div class="psiset"><label for="leave">We usually leave at<input class="field" type="time" id="leave" step="900"></label><span class="tip" style="margin:0 0 6px">Arrival times are estimates: driving time plus short breaks and lunch, with clock changes on the Nullarbor. Add time for stops along the way.</span></div>
  <div class="filters" id="acfil" role="group" aria-label="Show days"><button data-t="all" aria-pressed="true">All days</button><button data-t="act" aria-pressed="false">Activity days only</button><button data-t="drive" aria-pressed="false">Drive days only</button></div>
  <table class="stack ac"><thead><tr><th>Day</th><th>Route</th><th>What we’re doing</th><th>Sleep</th></tr></thead><tbody id="actb"></tbody></table>
  <p class="tip">Shows each day’s main plans. Extras and “if you have time” ideas are in Day by day and Extras. Updates when you move, add or remove days. <button class="btn" id="acprint" type="button">Print or save as PDF</button></p>
@@ -723,7 +724,7 @@ function renderDay(){
  else if(x.must){const [nm,k]=x.must;const want=S["want-"+k]!==false;const done=!!S["bk-"+k];mustH=`<div class="must"><b>${want?"Must-do":"Not decided / skipped"}: ${esc(nm)}</b><div style="font-size:15px">${want?(done?"Booked ✓":"Not booked yet. See Bookings."):"Switch it on in Bookings if you decide to go."}</div></div>`}
  const camp=x.st&&x.st!=="town";const longCamp=camp&&(+x.km||0)>=450;
  const ty=x.st?TYPES[x.st]:null;const hi=x.hi||[],ex=x.ex||[];
- $("daycard").innerHTML=`<div class="dhead"><div class="dnum">${n}</div><div><h2>${esc(x.t)}</h2><div class="dmeta">${dt?esc(dt)+" · ":""}${x.km?"~"+esc(x.km)+" km, ":""}${esc(x.h||"")} · ${REG[x.r]||""}</div><span class="th" style="background:${th[1]}">${th[0]}</span></div></div>
+ $("daycard").innerHTML=`<div class="dhead"><div class="dnum">${n}</div><div><h2>${esc(x.t)}</h2><div class="dmeta">${dt?esc(dt)+" · ":""}${x.km?"~"+esc(x.km)+" km, ":""}${esc(x.h||"")} · ${REG[x.r]||""}${arrTxt(x)?`<br><b>${esc(arrTxt(x))}</b>`:""}</div><span class="th" style="background:${th[1]}">${th[0]}</span></div></div>
  ${x.opt?`<div class="warn calm">Optional day. Switch it off in the Day by day tab.</div>`:""}${mustH}${x.warn?`<div class="warn">${esc(x.warn)}</div>`:""}${longCamp?`<div class="warn calm">Long drive and a tent to set up tonight. Skip the extras if you’re running late.</div>`:""}
  ${hi.length?`<div class="sec"><h3>Highlights</h3>${itemList(hi,"hi",false)}</div>`:(x.must?"":`<div class="sec tip">Mostly driving today. Take breaks and stop early.</div>`)}
  ${ex.length?`<details class="sec more"><summary>If you have time (${ex.length})</summary>${itemList(ex,"ex",false)}</details>`:""}
@@ -784,7 +785,7 @@ function renderPlan(){
   if(x.r!==lastR){h+=`<h2 class="reg">${REG[x.r]||""}</h2>`;lastR=x.r}
   const th=THEMES[x.th]||THEMES.explore,ty=x.st?TYPES[x.st]:null,dt=dateFor(i+1);
   const hl=(x.hi||[]).map(it=>it[1].split(/[:.(]/)[0]).slice(0,3).join(" · ");
-  h+=`<button class="row" data-i="${i}"><span class="n">${i+1}</span><span><span class="t">${esc(x.t)}</span><br><span class="m">${dt?esc(dt)+" · ":""}${x.km?"~"+esc(x.km)+" km, ":""}${esc(x.h||"")}</span><br><span class="th" style="background:${th[1]}">${th[0]}</span>${roadTags(x)}${hl?`<div class="hl">${esc(hl)}</div>`:""}<div class="rdbox"><b>Roads and tyre PSI</b>${tySteps(x)}</div></span><span class="s">${ty?`<i class="dot" style="background:${ty[1]}"></i> `:""}${esc(x.n)}</span></button>`});
+  h+=`<button class="row" data-i="${i}"><span class="n">${i+1}</span><span><span class="t">${esc(x.t)}</span><br><span class="m">${dt?esc(dt)+" · ":""}${x.km?"~"+esc(x.km)+" km, ":""}${esc(x.h||"")}${arrTxt(x,1)?" · "+esc(arrTxt(x,1)):""}</span><br><span class="th" style="background:${th[1]}">${th[0]}</span>${roadTags(x)}${hl?`<div class="hl">${esc(hl)}</div>`:""}<div class="rdbox"><b>Roads and tyre PSI</b>${tySteps(x)}</div></span><span class="s">${ty?`<i class="dot" style="background:${ty[1]}"></i> `:""}${esc(x.n)}</span></button>`});
  $("plan").innerHTML=h||"<p class='tip'>No days match.</p>"}
 const openDay=e=>{const b=e.target.closest("[data-i]");if(!b)return;editing=false;select(+b.dataset.i,true);location.hash="map"};
 $("plan").addEventListener("click",openDay);$("rhythm").addEventListener("click",openDay);
@@ -795,6 +796,17 @@ function renderStays(){const ns=IT.map((x,i)=>[x,i]).filter(([x])=>x.st);const c
  const mx=Math.max(1,...Object.values(cnt));
  $("bars").innerHTML=Object.entries(TYPES).filter(([k])=>cnt[k]).map(([k,[n,c]])=>`<div class="bar"><span>${n}</span><i style="width:${cnt[k]/mx*100}%;background:${c}"></i><b>${cnt[k]}</b></div>`).join("");
  $("staytb").innerHTML=ns.map(([x,i])=>{const [n,c]=TYPES[x.st];const d=dateFor(i+1);return `<tr><td data-l="Night">${i+1}${d?"<br><span class='tip' style='font-size:12px'>"+esc(d)+"</span>":""}</td><td data-l="Place"><b>${esc(x.n)}</b></td><td data-l="Plan"><i class="dot" style="background:${c}"></i> ${esc(x.sn||n)}</td><td data-l="Other options">${(x.o&&x.o.length>1?x.o.slice(1):[]).map(([nm,t,w])=>`<div style="margin-bottom:4px"><i class="dot" style="background:${(TYPES[t]||TYPES.paid)[1]}"></i> ${esc(nm)} <span class="tip" style="font-size:13px">– ${esc(w)}</span></div>`).join("")||(x.bk?`<i class="dot" style="background:var(--free)"></i> ${esc(x.bk)}`:"")}</td></tr>`}).join("")}
+/* estimated arrival: driving hours + breaks (15 min per 2 hrs, 30 min lunch on 4+ hr days), plus clock changes */
+const DH={d1:[15.5,"01:00",-30,"SA time"],d3:[4.5,"11:00"],d4:[6.5,null,-45,"Nullarbor time"],d5:[6,null,-45,"WA time"],d6:[4.5],d7:[5.5],d8:[5],d10:[4.5],d11:[1.5,"11:30"],d12:[6],d13:[5],d14:[1],d15:[1.5],d18:[9.5],d19:[6],d21:[3],d23:[4],d24:[1.5],d25:[6],d27:[7,null,45,"Nullarbor time"],d28:[8,null,45,"SA time"],dW:[5],d29:[8.5],d30:[8,null,30,"Vic time"]};
+const fmtT=m=>{m=((Math.round(m/15)*15)%1440+1440)%1440;const h=Math.floor(m/60),mm=m%60;return `${h%12||12}${mm?":"+String(mm).padStart(2,"0"):""}${h<12?"am":"pm"}`};
+function arrInfo(x){const b=BASE.find(o=>o.id===x.id);let dh,lv,tz=0,zn="";
+ if(x.id==="d17")return {trip:1};
+ if(DH[x.id]&&b&&(x.h===b.h||(b.alt&&x.h===b.alt.h))){[dh,lv,tz,zn]=DH[x.id];if(b.alt&&x.h===b.alt.h)dh=parseFloat(b.alt.h.match(/[\d.]+/))||dh;tz=tz||0}
+ else{if(/no driving|short drive|ferry/i.test(x.h||""))return null;const m=String(x.h||"").match(/(\d+(?:\.\d+)?)\s*hr/);if(!m)return null;dh=+m[1]}
+ if(!dh)return null;const L=(lv||S.leave||"08:30").split(":").map(Number);const st=L[0]*60+(L[1]||0);
+ const brk=Math.floor(dh/2)*15+(dh>=4?30:0);const arr=st+dh*60+brk+tz;
+ return {leave:fmtT(st),arrive:fmtT(arr),zone:zn,late:arr>=18*60}}
+function arrTxt(x,short){const a=arrInfo(x);if(!a)return "";if(a.trip)return short?"Day trip":"Day trip from Exmouth";return short?`arrive ~${a.arrive}${a.zone?" "+a.zone:""}`:`Leave ${a.leave}, arrive about ${a.arrive}${a.zone?" ("+a.zone+")":""}`}
 let acF="all";
 function renderActs(){
  const short=t=>{t=String(t);const m=t.search(/: |\. |; | \(|, about /);let r=m>0?t.slice(0,m):t;if(r.length>70)r=r.slice(0,67).replace(/\s+\S*$/,"")+"…";return r};
@@ -807,14 +819,16 @@ function renderActs(){
   const body=items.length?`<ul>${items.join("")}</ul>`:(isDrive?`<span class="nn">Just driving: rest stops, roadhouse meals and car games</span>`:`<span class="nn">Free time</span>`);
   const [sn,sc]=TYPES[x.st]||["",""];
   return `<tr class="${isDrive?"drv":""}"><td data-l="Day"><div class="when">Day ${i+1}</div><div class="nn">${esc(d)}</div><span class="thm" style="background:${tc}">${esc(tn)}</span></td>
-   <td data-l="Route"><b>${esc(x.t)}</b><div class="nn">${esc([km,h].filter(Boolean).join(" · "))}</div></td>
+   <td data-l="Route"><b>${esc(x.t)}</b><div class="nn">${esc([km,h].filter(Boolean).join(" · "))}</div>${arrTxt(x)?`<div class="nn"><b>${esc(arrTxt(x))}</b></div>`:""}</td>
    <td data-l="What we’re doing">${body}</td>
    <td data-l="Sleep">${x.st?`<i class="dot" style="background:${sc}"></i> ${esc(x.n||"")}`:`<span class="nn">Home</span>`}</td></tr>`}).join("");
  $("actb").innerHTML=rows;
+ if(document.activeElement!==$("leave"))$("leave").value=S.leave||"08:30";
  $("acnote").textContent=`${IT.length} days: ${acts} activity days and ${drives} drive days.${S.start?"":" Pick your leaving date at the top to see dates."}`;
  document.querySelectorAll("#acfil button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.t===acF)))}
 $("acfil").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;acF=b.dataset.t;renderActs()});
 $("acprint").addEventListener("click",()=>window.print());
+$("leave").addEventListener("change",e=>{if(e.target.value)setS("leave",e.target.value)});
 function renderGlance(){
  const fmt=n=>{if(!S.start)return "";const [y,m,dd]=S.start.split("-").map(Number);if(!y)return "";return new Date(y,m-1,dd+n-1).toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short"})};
  const rows=[];IT.forEach((x,i)=>{if(!x.st)return;const key=(x.n||"");const last=rows[rows.length-1];
@@ -828,7 +842,7 @@ function renderGlance(){
   const bks=bookFor(r.ids);let st;
   if(bks.length){const done=bks.every(([k])=>S[k]);if(done){booked++;st=`<span class="bk ok">✓ Booked</span>`}else{todo++;st=`<span class="bk todo">To book</span>`}st+=`<div class="nn">${bks.map(b=>esc(b[1])).join("; ")}</div>`}
   else st=`<span class="bk">${x.st==="free"?"Free, no booking":x.st==="station"?"Usually walk-in":"Book or walk in"}</span>`;
-  return `<tr><td data-l="Dates"><div class="when">${when}</div><div class="nn">${sub}</div></td><td data-l="Town / area"><b>${esc(x.n||"")}</b></td><td data-l="Where we stay"><i class="dot" style="background:${c}"></i> ${esc(x.sn||tn)}${x.sn&&x.sn!==tn?`<div class="nn">${esc(tn)}</div>`:""}</td><td data-l="Booking">${st}</td></tr>`}).join("");
+  return `<tr><td data-l="Dates"><div class="when">${when}</div><div class="nn">${sub}</div>${arrTxt(IT[r.start],1)?`<div class="nn"><b>${esc(arrTxt(IT[r.start],1))}</b></div>`:""}</td><td data-l="Town / area"><b>${esc(x.n||"")}</b></td><td data-l="Where we stay"><i class="dot" style="background:${c}"></i> ${esc(x.sn||tn)}${x.sn&&x.sn!==tn?`<div class="nn">${esc(tn)}</div>`:""}</td><td data-l="Booking">${st}</td></tr>`}).join("");
  const nn=IT.filter(x=>x.st).length;
  $("glnote").textContent=S.start?`Leaving ${fmt(1)}, home ${fmt(IT.length)}. Dates are check-in → check-out.`:"Pick your leaving date at the top of the page to see real dates here.";
  $("glsum").innerHTML=`<span>${nn} nights</span><span>${rows.length} different stops</span><span>${booked} booked</span><span>${todo} still to book</span>`}
