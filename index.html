@@ -72,7 +72,7 @@ h2.h{font-size:26px;margin:28px 0 8px}
  </div>
 </div></header>
 <nav class="nav" aria-label="Sections"><div class="wrap">
- <a href="#map">Map</a><a href="#plan">Day by day</a><a href="#extras">Extras</a><a href="#stays">Where we sleep</a><a href="#fuel">Diesel</a><a href="#book">Bookings</a><a href="#pack">Checklist</a>
+ <a href="#map">Map</a><a href="#plan">Day by day</a><a href="#extras">Extras</a><a href="#stays">Where we sleep</a><a href="#fuel">Diesel</a><a href="#tyres">Tyre PSI</a><a href="#book">Bookings</a><a href="#pack">Checklist</a>
 </div></nav>
 
 <style>
@@ -170,7 +170,7 @@ h2.h{font-size:26px;margin:28px 0 8px}
 </style>
 <section class="view wrap" id="v-plan">
  <h2 class="h" style="margin-top:4px">The rhythm of the trip</h2>
- <p class="tip">One main focus per day, with swim, walk and explore days spread out between the driving. Tap a square to open that day.</p>
+ <p class="tip">One main focus per day, with swim, walk and explore days spread out between the driving. Tap a square to open that day. Each day below also shows the type of road and the PSI to set, in driving order. Set your highway PSI in the Tyre PSI tab.</p>
  <div class="optbox" id="optbox"></div>
  <div class="rhythm" id="rhythm"></div>
  <div class="rlegend" id="rlegend"></div>
@@ -225,7 +225,42 @@ th{font-size:13px;color:var(--muted);font-weight:600}
  <h2 class="h">Opening hours</h2>
  <p class="tip">From official and recent listings, checked 10 December 2026. Where listings disagree, both are shown, so plan on the earlier closing time. Hours change, especially at remote roadhouses, so check the WA FuelWatch app or ring ahead before a long leg. From Caiguna to Border Village the roadhouses use Central Western time, 45 min ahead of Perth.</p>
  <table class="stack"><thead><tr><th>Stop</th><th>Brand</th><th>Hours</th><th>Days</th></tr></thead><tbody id="hourstb"></tbody></table>
- <h2 class="h">Tyre pressures (Ford Everest Sport)</h2>
+ <h2 class="h">Day by day</h2>
+ <table class="stack"><thead><tr><th>Day</th><th>Route</th><th>Where to fill up</th></tr></thead><tbody id="fueltb"></tbody></table>
+</section>
+
+<style>
+.psigrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:8px 0 16px}
+.psic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.psic h3{font-size:18px;margin:0;display:flex;align-items:center;gap:8px}
+.psic .big{font-family:"Barlow Semi Condensed";font-weight:700;font-size:38px;line-height:1.1;margin-top:4px}
+.psic .big small{font-size:18px}
+.psic .spd{font-weight:600;font-size:15px}
+.psic p{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.psiset{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:10px 0 6px}
+.psiset label{font-weight:600;font-size:15px;display:grid;gap:4px}
+.psiset .field{width:8em}
+.steps{list-style:none;margin:6px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:10px;padding:5px 0;font-size:15px;align-items:start}
+.steps b{font-family:"Barlow Semi Condensed";font-size:17px;line-height:1.35}
+.steps b .dot{margin-right:6px}
+.steps .rt{font-weight:600}
+.rdbox{margin-top:8px;padding:8px 12px;border-radius:10px;background:light-dark(#f6efe3,#2b2219);max-width:640px}
+.rdbox>b{font-size:14px;color:var(--muted)}
+.tyday{border-top:1px solid var(--line);padding:12px 4px}
+.tyday h3{font-size:18px;margin:0}
+</style>
+<section class="view wrap" id="v-tyres">
+ <h2 class="h" style="margin-top:4px">What PSI, and when</h2>
+ <p class="tip">For the 2021 Everest Sport on 265/50R20 tyres, loaded for camping. Off-road numbers are starting points for all four tyres.</p>
+ <div class="psiset"><label for="psi-f">Highway PSI, front<input class="field" type="number" inputmode="numeric" min="28" max="50" id="psi-f"></label><label for="psi-r">Highway PSI, rear<input class="field" type="number" inputmode="numeric" min="28" max="50" id="psi-r"></label></div>
+ <p class="tip">35 is only a placeholder. Type in the full-load numbers from the sticker in the driver’s door opening, and the whole page updates.</p>
+ <div class="psigrid" id="psicards"></div>
+ <div class="warn" style="max-width:900px"><b>Always pump up before going back to highway speed.</b> Soft tyres at speed overheat and can blow out. If you can’t pump up yet, drive slowly to the nearest air.</div>
+ <h2 class="h">Day by day</h2>
+ <div class="filters" id="tyfil" role="group" aria-label="Show tyre days"><button data-t="all" aria-pressed="true">Whole trip</button><button data-t="chg" aria-pressed="false">Only days we change PSI</button></div>
+ <div id="tydays"></div>
+ <h2 class="h">Track details and Everest tips</h2>
  <ul class="tip">
   <li><b>Road pressure:</b> use the sticker in the driver’s door opening, and on this trip use its <b>full-load</b> figure (car packed for 30 days). Check when the tyres are <b>cold</b>, first thing in the morning. They rise a few psi once warm, which is normal, so don’t let air out of hot tyres.</li>
   <li><b>Your 20-inch wheels:</b> the Sport’s low-profile road tyres have short sidewalls, so they’re easier to cut on sharp rocks and can come off the rim if run too low. Start sand at 20 psi and only go to 16–18 if you get stuck. Never go lower, and never turn sharply at low pressure. If you’re buying tyres before the trip, all-terrain tyres are worth asking about.</li>
@@ -235,8 +270,8 @@ th{font-size:13px;color:var(--muted);font-weight:600}
   <li>Gear (already in the Checklist): 12V compressor, deflator, pressure gauge, recovery tracks, snatch strap. Check the spare’s pressure too.</li>
  </ul>
  <table class="stack"><thead><tr><th>Where</th><th>Surface</th><th>Pressure</th><th>Days</th></tr></thead><tbody id="tyretb"></tbody></table>
- <h2 class="h">Day by day</h2>
- <table class="stack"><thead><tr><th>Day</th><th>Route</th><th>Where to fill up</th></tr></thead><tbody id="fueltb"></tbody></table>
+ <h2 class="h">Good habits</h2>
+ <ul class="tip"><li>For a short, smooth bit of gravel, leave the pressure alone and slow down.</li><li>If you pump up while the tyres are warm, check them again the next morning.</li><li>Look for cuts and stones in the tread after every gravel or sand day.</li></ul>
 </section>
 
 <style>
@@ -451,12 +486,13 @@ const TP=[
 ["All sealed highways, including the Nullarbor","Bitumen","Door-sticker full-load pressure","Check cold every morning on the long highway days, and look over the tyres for cuts at each fuel stop.",["*"]],
 ["Murrawijinie Caves track","About 10 km of rough limestone gravel","Road pressure, or drop to about 30 psi. Go slow","Sharp limestone cuts low tyres, so don’t go lower than this. Back to road pressure before the highway.",["d3"]],
 ["Eyre Bird Observatory track","Gravel, then the last 9 km is soft sand over dunes","About 28–30 psi on the gravel, then 20 psi at the start of the sand","20 psi is what’s recommended, partly to protect the track. Coming out next morning, pump back up when you reach the gravel, then to road pressure before the highway.",["d4","d5"]],
+["Norseman → Hyden","Long unsealed back road, about 300 km","28–30 psi, or 26–28 psi if it’s badly corrugated","Ask in Norseman about the road before you leave, especially after rain. Pump back up at Hyden.",["d6"]],
 ["Stockyard Gully (optional detour)","Soft sand track","20 psi","Pump back up before the Brand Hwy.",["d8"]],
 ["Francois Peron NP","Deep, soft single-lane sand","20 psi or less","Tyre pressure station (air) at the start of the 4WD track (near Peron Homestead). Let down there going in, and pump back up there on the way out next morning. Claypans are slippery if wet: stay on the track.",["d11","d12"]],
 ["Blowholes → Red Bluff","Gravel, often corrugated, sandy patches","About 26–28 psi","Bitumen ends at the Blowholes: let down there. Slow down for corrugations and dips.",["d12"]],
 ["Red Bluff → Warroora station tracks","Corrugated gravel, then soft sand into the coastal camps","26–28 psi on the gravel, 18–20 psi for the sand into the coastal camps","No services out here. Set pressures for the softest part of the camp track before you start.",["d13"]],
 ["Warroora → Coral Bay","Sand out of camp, then gravel to the highway","20 psi on the sand, 26–28 psi on the gravel","Pump back up to road pressure at the bitumen with your own compressor before driving on to Coral Bay. There’s no air at the turn-off.",["d14"]],
-["Lancelin sand dunes (only if you drive on them)","Soft dune sand","16–20 psi","Only in the signed off-road area. Not needed if you just park and sandboard. Pump back up before the highway.",["d19"]],
+["Lancelin sand dunes (only if you drive on them)","Soft dune sand","20 psi","Only in the signed off-road area. Not needed if you just park and sandboard. Pump back up before the highway.",["d19"]],
 ["Boranup Drive","About 14 km of smooth forest gravel","Road pressure is fine. Just go slow","",["d23"]],
 ["Hilltop Rd (Giant Tingle Tree)","Short one-way gravel road","Road pressure is fine. Just go slow","",["d24"]]
 ];
@@ -648,7 +684,7 @@ function renderDay(){
  ${x.o&&x.o.length>1?`<details class="opts"><summary>${x.o.length} places to stay here</summary><ul>${x.o.map(([nm,t,w])=>`<li><i class="dot" style="background:${(TYPES[t]||TYPES.paid)[1]}"></i> <b>${esc(nm)}</b> – ${esc(w)}</li>`).join("")}</ul></details>`:""}</div>
  ${x.f||FS.some(s=>s[4].includes(x.id))?`<div class="sec fuel"><h3>Diesel</h3><div>${esc(x.f||"")}</div>${FS.filter(s=>s[4].includes(x.id)).length?`<ul class="items" style="margin-top:6px">${FS.filter(s=>s[4].includes(x.id)).map(s=>`<li><span class="txt"><b>${esc(s[0])}</b> (${esc(s[1])}): ${esc(s[2])}</span></li>`).join("")}</ul>`:""}</div>`:""}
  <div class="pn"><button class="btn" id="pv" ${cur===0?"disabled":""}>← Day ${cur||""}</button><button class="btn solid" id="edb">Edit this day</button><button class="btn" id="nx" ${cur===IT.length-1?"disabled":""}>Day ${cur<IT.length-1?n+1:""} →</button></div>`;
- $("pv").onclick=()=>select(cur-1,true);$("nx").onclick=()=>select(cur+1,true);$("edb").onclick=()=>{editing=true;renderDay()}}
+ $("daycard").querySelector(".pn").insertAdjacentHTML("beforebegin",`<div class="sec fuel"><h3>Tyre PSI</h3>${tySteps(x)}</div>`);$("pv").onclick=()=>select(cur-1,true);$("nx").onclick=()=>select(cur+1,true);$("edb").onclick=()=>{editing=true;renderDay()}}
 function renderEdit(){
  const x=IT[cur],n=cur+1;
  const opt=(o,v)=>Object.entries(o).map(([k,[l]])=>`<option value="${k}" ${k===v?"selected":""}>${l}</option>`).join("");
@@ -699,7 +735,7 @@ function renderPlan(){
   if(x.r!==lastR){h+=`<h2 class="reg">${REG[x.r]||""}</h2>`;lastR=x.r}
   const th=THEMES[x.th]||THEMES.explore,ty=x.st?TYPES[x.st]:null,dt=dateFor(i+1);
   const hl=(x.hi||[]).map(it=>it[1].split(/[:.(]/)[0]).slice(0,3).join(" · ");
-  h+=`<button class="row" data-i="${i}"><span class="n">${i+1}</span><span><span class="t">${esc(x.t)}</span><br><span class="m">${dt?esc(dt)+" · ":""}${x.km?"~"+esc(x.km)+" km, ":""}${esc(x.h||"")}</span><br><span class="th" style="background:${th[1]}">${th[0]}</span>${hl?`<div class="hl">${esc(hl)}</div>`:""}</span><span class="s">${ty?`<i class="dot" style="background:${ty[1]}"></i> `:""}${esc(x.n)}</span></button>`});
+  h+=`<button class="row" data-i="${i}"><span class="n">${i+1}</span><span><span class="t">${esc(x.t)}</span><br><span class="m">${dt?esc(dt)+" · ":""}${x.km?"~"+esc(x.km)+" km, ":""}${esc(x.h||"")}</span><br><span class="th" style="background:${th[1]}">${th[0]}</span>${hl?`<div class="hl">${esc(hl)}</div>`:""}<div class="rdbox"><b>Roads and tyre PSI</b>${tySteps(x)}</div></span><span class="s">${ty?`<i class="dot" style="background:${ty[1]}"></i> `:""}${esc(x.n)}</span></button>`});
  $("plan").innerHTML=h||"<p class='tip'>No days match.</p>"}
 const openDay=e=>{const b=e.target.closest("[data-i]");if(!b)return;editing=false;select(+b.dataset.i,true);location.hash="map"};
 $("plan").addEventListener("click",openDay);$("rhythm").addEventListener("click",openDay);
@@ -726,6 +762,61 @@ function renderFuel(){
  $("rangetb").innerHTML=RL.map(([l,k,v,n])=>`<tr><td data-l="Leg"><b>${esc(l)}</b></td><td data-l="Km">${esc(k)}</td><td data-l="Check">${v==="ok"?"✓ Fine":"⚠ Take care"}</td><td data-l="Note">${esc(n)}</td></tr>`).join("");
  $("hourstb").innerHTML=FS.map(([n,b,hr,note,ids])=>{const ds=ids.map(idxOf).filter(i=>i>=0).map(i=>i+1).sort((a,b)=>a-b);return ds.length?`<tr><td data-l="Stop"><b>${esc(n)}</b>${note?`<br><span class="tip" style="font-size:13px">${esc(note)}</span>`:""}</td><td data-l="Brand">${esc(b)}</td><td data-l="Hours">${esc(hr)}</td><td data-l="Days">${ds.join(", ")}</td></tr>`:""}).join("");
 $("fueltb").innerHTML=IT.map((x,i)=>x.f?`<tr><td data-l="Day">${i+1}</td><td data-l="Route"><b>${esc(x.t)}</b>${x.km?`<br><span class="tip" style="font-size:13px">~${esc(x.km)} km</span>`:""}</td><td data-l="Fill up">${esc(x.f)}</td></tr>`:"").join("")}
+
+/* ---------- tyres ---------- */
+const TY={
+ d1:[["hwy","All highway. Set it cold before you leave home"]],
+ d2:[["hwy","All highway"],["sand","Only if your Perlubie Beach site is on soft sand"]],
+ d3:[["hwy","All highway"],["slow","Murrawijinie Caves track, about 10 km. Go slowly, or drop to about 30 but no lower: sharp limestone cuts soft tyres","Rough limestone track"]],
+ d4:[["hwy","Eyre Highway to the Observatory turn-off"],["gravel","Unsealed access road to the top of the scarp"],["sand","Let down before the scarp. The last 9–10 km is soft sand, 4WD only"],["keep","Stay low overnight"]],
+ d5:[["sand","Drive out of the Observatory and back up the scarp"],["gravel","Pump up a little for the gravel"],["up","Pump up before you join the Eyre Highway"]],
+ d6:[["hwy","To Norseman. Ask there about the road to Hyden"],["gravel","Norseman to Hyden, a long unsealed stretch"],["rough","If it’s badly corrugated"],["up","Pump up at Hyden"]],
+ d7:[["hwy","All highway"],["slow","Pinnacles loop: short and unsealed"]],
+ d8:[["hwy","All highway"],["sand","Only if you do the Stockyard Gully cave detour. Pump up before the Brand Highway"]],
+ d9:[["hwy","Kalbarri lookouts, no change needed"]],
+ d10:[["hwy","All highway"],["slow","Any short unsealed roads to the beaches and lookouts"]],
+ d11:[["hwy","Monkey Mia to Peron Homestead"],["sand","Let down at the tyre station where the 4WD track starts. Parks WA says 20 PSI or less"],["keep","Stay low overnight"]],
+ d12:[["sand","Drive out of Francois Peron"],["up","Pump up at the tyre station near the homestead"],["rough","Let down at the Blowholes for the road north to Red Bluff"],["keep","Stay low overnight"]],
+ d13:[["rough","Station tracks north from Red Bluff"],["sand","Let down more for the soft sand into the coastal camp"],["keep","Stay low overnight"]],
+ d14:[["sand","Out of the coastal camp"],["rough","Gravel to the highway"],["up","Pump up at the bitumen with your own compressor, then on to Coral Bay"]],
+ d15:[["hwy","All highway"],["slow","Take it slowly on the Charles Knife Canyon road","Steep lookout road"]],
+ d16:[["hwy","A good day to check all four tyres and the spare","Little or no driving"]],
+ d17:[["hwy","Main road through Cape Range"],["slow","Go slowly into the camps and beaches","Short access roads"]],
+ d18:[["hwy","Longest day of the trip. Check cold before you leave"]],
+ d19:[["hwy","All highway"],["sand","Only if you drive on the Lancelin dunes. Pump up afterwards"]],
+ d20:[["hwy","The car stays on the mainland","No driving"]],
+ d21:[["hwy","All highway"]],
+ d22:[["hwy","Mostly sealed"],["slow","Any unsealed road into Contos campground"]],
+ d23:[["hwy","Mostly sealed"],["slow","Boranup Drive through the forest"]],
+ d24:[["hwy","Mostly sealed"],["slow","Hilltop Rd to the Giant Tingle Tree"]],
+ d25:[["hwy","All highway to Lucky Bay"]],
+ d26:[["hwy","Esperance and the Great Ocean Drive"],["sand","Only if you drive on the beach at Lucky Bay. Pump up afterwards"]],
+ d27:[["hwy","All highway. Check cold before you leave Esperance"]],
+ d28:[["hwy","All highway"]],
+ dW:[["hwy","All highway to Whyalla"]],
+ d29:[["hwy","All highway"]],
+ d30:[["hwy","All highway home"]]
+};
+const psiV=k=>{const v=+S[k];return v>=28&&v<=50?v:35};
+const psiH=()=>{const f=psiV("psi-f"),r=psiV("psi-r");return f===r?String(f):f+"/"+r};
+const TS={hwy:()=>[psiH(),"var(--t-swim)"],up:()=>["Up to "+psiH(),"var(--t-swim)"],slow:()=>[psiH()+", slow","var(--t-swim)"],gravel:()=>["28–30","var(--t-easy)"],rough:()=>["26–28","var(--t-explore)"],sand:()=>["20","var(--ret)"],keep:()=>["No change","var(--muted)"]};
+const ROAD={hwy:"Sealed road",gravel:"Gravel",rough:"Corrugated gravel",sand:"Soft sand",up:"Back to bitumen",slow:"Short unsealed road",keep:"Overnight"};
+function tySteps(x){const st=TY[x.id]||[["hwy","Highway pressure, unless you leave the bitumen"]];return `<ul class="steps">${st.map(([k,t,rt])=>{const [v,c]=TS[k]();return `<li><b><i class="dot" style="background:${c}"></i>${v}</b><span><span class="rt">${esc(rt||ROAD[k])}:</span> ${esc(t)}</span></li>`}).join("")}</ul>`}
+let tyf="all";
+function renderTyres(){
+ ["psi-f","psi-r"].forEach(k=>{if(document.activeElement!==$(k))$(k).value=psiV(k)});
+ const split=psiV("psi-f")!==psiV("psi-r");
+ $("psicards").innerHTML=[
+  ["Highway",psiH(),"PSI"+(split?" front/rear":""),"Speed limit","Most of the trip. Set it cold in the morning.","var(--t-swim)"],
+  ["Good gravel","28–30","PSI","Up to 80 km/h","For a long stretch. For a few km, leave it and slow down.","var(--t-easy)"],
+  ["Corrugated or rough","26–28","PSI","40–60 km/h","Park and station tracks. Stay near 30 if there are sharp rocks or the car is very heavy.","var(--t-explore)"],
+  ["Beach and soft sand","20","PSI","Under 40 km/h","Let down before you drive onto the sand. Go to 18 if the car is struggling, and slow right down.","var(--ret)"],
+  ["Bogged in sand","16–18","PSI","Walking pace","Stop, don’t spin the wheels. Let down, dig out, use the boards, then go back to 20.","var(--ret)"]
+ ].map(([n,v,u,s,w,c])=>`<div class="psic"><h3><i class="dot" style="background:${c}"></i>${n}</h3><div class="big">${v} <small>${u}</small></div><div class="spd">${s}</div><p>${w}</p></div>`).join("");
+ const chg=x=>(TY[x.id]||[]).some(s=>["gravel","rough","sand"].includes(s[0]));
+ $("tydays").innerHTML=IT.map((x,i)=>tyf==="chg"&&!chg(x)?"":`<div class="tyday"><h3>Day ${i+1}: ${esc(x.t)}</h3>${dateFor(i+1)?`<div class="dmeta" style="margin:0">${esc(dateFor(i+1))}</div>`:""}${tySteps(x)}</div>`).join("")}
+["psi-f","psi-r"].forEach(k=>$(k).addEventListener("change",e=>{const v=+e.target.value;if(v>=28&&v<=50)setS(k,v);else e.target.value=psiV(k)}));
+$("tyfil").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tyf=b.dataset.t;$("tyfil").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderTyres()});
 
 /* ---------- bookings + checklist ---------- */
 function tickH(id,label,why,del){const on=!!S[id];return `<div class="tick${on?" done":""}"><label><input type="checkbox" data-k="${id}" ${on?"checked":""}><span><span class="l">${esc(label)}</span>${why?`<br><span class="w">${esc(why)}</span>`:""}</span></label>${del?`<button class="x" data-rm="${del}" aria-label="Remove ${esc(label)}">×</button>`:""}</div>`}
@@ -755,13 +846,13 @@ $("packlist").addEventListener("click",e=>{const b=e.target.closest("[data-rm]")
 document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)setS(k,e.target.checked)});
 
 /* ---------- views ---------- */
-const VIEWS=["map","plan","stays","extras","fuel","book","pack"];
+const VIEWS=["map","plan","stays","extras","fuel","tyres","book","pack"];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"map";
  VIEWS.forEach(n=>$("v-"+n).classList.toggle("on",n===v));
  document.querySelectorAll(".nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  if(v==="map")requestAnimationFrame(draw)}
 window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});
-function renderAll(){loadIt();renderTop();buildMap();renderDay();renderPlan();renderStays();renderExtras();renderFuel();renderBook();renderPack()}
+function renderAll(){loadIt();renderTop();buildMap();renderDay();renderPlan();renderStays();renderExtras();renderFuel();renderTyres();renderBook();renderPack()}
 const ro=new ResizeObserver(()=>draw());ro.observe($("mapbox"));
 $("cpy").onclick=async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);$("cpymsg").textContent="Copied. Paste it into a message to the other phone."}catch(e){$("imp").value=t;$("imp").select();$("cpymsg").textContent="Couldn’t copy automatically: the text is in the box below, copy it from there."}};
 $("impb").onclick=()=>{try{const o=JSON.parse($("imp").value);if(!o||typeof o!=="object")throw 0;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,o);saveLocal();$("imp").value="";$("impmsg").textContent="Loaded.";renderAll()}catch(e){$("impmsg").textContent="That doesn’t look like a copied plan."}};
