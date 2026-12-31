@@ -346,18 +346,14 @@ const THEMES={drive:["Drive day","var(--t-drive)"],swim:["Swim day","var(--t-swi
 const TAGS={swim:"Swim",sup:"SUP",walk:"Walk",cave:"Cave",cult:"Culture",see:"See",kids:"Kids"};
 /* hi = main highlights, ex = if you have time. Each item is [tag, text]. */
 const BASE=[
-{id:"d1",th:"drive",r:0,t:"Melbourne → Port Augusta (leave 1am)",km:1034,h:"~11.5 hrs driving, plus stops",n:"Port Augusta",p:[137.77,-32.49],st:"paid",sn:"Port Augusta caravan park (or a motel if you’re too tired for the tent)",
- hi:[["see","Catch up with our friend in Port Augusta this afternoon or over dinner"]],ex:[["walk","Australian Arid Lands Botanic Garden, just north of town: free entry, short flat walks and a café. A good leg stretch after the long drive"]],
- warn:"Overnight drive: swap drivers every 2 hours, stop for a power nap if anyone feels drowsy, and slow right down at dawn, when kangaroos are most active on country roads. Let the kids sleep in pyjamas and do breakfast at a roadhouse.",
- o:[["Port Augusta caravan parks","paid","Several in town; book ahead so you can arrive, set up early and rest"],["Port Augusta motels","town","Easier on night one after driving through the night: no tent to put up"]],
- f:"Fill before leaving home. All-night fuel along the Western Highway (Ballarat, Horsham, Bordertown) and around Adelaide; Port Augusta has all the big brands."},
-{id:"d2",th:"drive",r:0,t:"Port Augusta → Streaky Bay",km:391,h:"~4.5 hrs, via Kimba and Wudinna",n:"Streaky Bay",p:[134.21,-32.8],st:"paid",sn:"Perlubie Beach camp (book online, limited sites, bring a toilet) or a Streaky Bay caravan park",
- hi:[["kids","The Big Galah at Kimba, right on the highway"]],ex:[["see","Shorter day now, so time for the Streaky Bay foreshore and jetty in the afternoon, or the Cape Bauer loop at sunset"]],bk:"Pildappa Park campground near Minnipa (private, from $20; no camping at the rock itself since 2024)",
- o:[["Perlubie Beach camp","paid","Beachfront sites, about 15 min north of town. Book online through Eyre Peninsula camping (limited sites, they book out). Check the fee when booking. Bring your own toilet; high tides can affect access"],["Perlubie Park","paid","Private campground near Perlubie Beach, family-friendly"],["Discovery Parks Streaky Bay Foreshore","paid","Caravan park in town with full facilities"],["Streaky Bay Islands Caravan Park","paid","Just out of town"],["Streaky Bay RV site, Alec Baldock Drive","paid","$20 honesty box, self-contained rigs only"],["Tractor Beach or Speeds Point (Westall Way)","paid","Council bush camps, $15 honesty box, no facilities"]],
- f:"Fill in Port Augusta before leaving (all the big brands). Kimba and Wudinna on the way; Streaky Bay has a Mobil."},
-{id:"d3",th:"explore",r:0,t:"Streaky Bay → Nullarbor Roadhouse",km:400,h:"4.5 hrs",n:"Nullarbor Roadhouse",p:[130.9,-31.45],st:"paid",sn:"Roadhouse campground",
+{id:"d1",th:"drive",r:0,t:"Melbourne → Streaky Bay (leave 1am)",km:1425,h:"~15.5 hrs driving; rest along the way",n:"Streaky Bay",p:[134.21,-32.8],st:"free",sn:"Roadside rest area or a low-cost camp at Streaky Bay (no booking)",
+ hi:[["see","Catch up with our friend in Port Augusta on the way through"],["kids","The Big Galah at Kimba, right on the highway"]],ex:[["walk","Australian Arid Lands Botanic Garden, just north of Port Augusta: free entry, short flat walks and a café. A good leg stretch"],["see","If you arrive in daylight: Streaky Bay foreshore, jetty and the Doctors Beach playground"]],
+ warn:"Very long day: about 1,034 km to Port Augusta, then 391 km to Streaky Bay. Swap drivers every 2 hours, take proper nap stops, and slow right down at dawn and dusk when kangaroos are about. If you’re tired, stop at a rest area for the night and finish in the morning: there’s no booking to miss.",
+ o:[["Tractor Beach or Speeds Point (Westall Way)","paid","Council bush camps near Smooth Pool, $15 honesty box, no facilities. No booking"],["Streaky Bay RV site, Alec Baldock Drive","paid","$20 honesty box, self-contained rigs only"],["Highway rest areas","free","Plenty along the Eyre Highway between Port Augusta and Streaky Bay if you need to stop earlier"],["Discovery Parks Streaky Bay Foreshore","paid","If you want hot showers after the drive (book or ring ahead)"],["Perlubie Beach camp","paid","Beachfront, book online if you want a guaranteed site"]],
+ f:"Fill before leaving home. All-night fuel along the Western Highway (Ballarat, Horsham, Bordertown) and around Adelaide. Port Augusta has all the big brands; Kimba (Shell, 24 hrs) and Wudinna on the way; Streaky Bay Ampol self-serve is 24/7."},
+{id:"d3",th:"explore",r:0,t:"Streaky Bay → Nullarbor Roadhouse",km:400,h:"4.5 hrs (leave Streaky by late morning)",n:"Nullarbor Roadhouse",p:[130.9,-31.45],st:"paid",sn:"Roadhouse campground (first booked check-in)",
  hi:[["cult","Ceduna Aboriginal Arts and Culture Centre"],["kids","Penong Windmill Museum: free, right on the highway in town. A field of about 20 restored windmills, including the Comet, Australia's biggest, which once pumped water for steam trains. A 15-min leg stretch; let the kids find the biggest and oldest. Toilets and fuel in town"],["cave","Murrawijinie Caves: free, a rough but signposted track about 10 km north of the roadhouse. Ochre hand stencils just inside the furthest cave, so bring a torch"]],
- ex:[["see","Cape Bauer loop early, before leaving Streaky Bay: the Whistling Rocks and Blowholes boardwalk, best at high tide"],["see","Ceduna oysters and Lake MacDonnell pink lake"],["kids","Pick up a Nullarbor Links golf scorecard in Ceduna and play a hole at each roadhouse"]],
+ ex:[["see","Cape Bauer loop early, before leaving Streaky Bay: the Whistling Rocks and Blowholes boardwalk, best at high tide. Or a swim at Smooth Pool on the Westall Way loop. Aim to leave by about 11am"],["see","Ceduna oysters and Lake MacDonnell pink lake"],["kids","Pick up a Nullarbor Links golf scorecard in Ceduna and play a hole at each roadhouse"]],
  warn:"No camping along the Bunda Cliffs: it’s banned in the Wilderness Protection Area because the cliff edge keeps collapsing. Use the three official lookouts only.",
  o:[["Nullarbor Roadhouse campground","paid","Showers, fuel, meals"],["Koonalda Homestead (Nullarbor WPA)","np","The only bush camp in the park. Book online with SA Parks, and check first: access was restricted after storm damage"]],
  f:"Fill in Ceduna (BP, 24 hrs), much cheaper than the Nullarbor. Then Penong, Nundroo and Yalata (24/7 self-serve), then about 92 km to the Nullarbor Roadhouse (24-hr diesel)."},
@@ -409,6 +405,11 @@ const BASE=[
  must:["Manta ray swim","mt"],hi:[["swim","Bills Bay: coral and fish straight off the beach in calm, shallow water"]],ex:[["see","Maybe: baby shark nursery at Skeleton Bay. Walk about 15–20 min north along the beach from the main Coral Bay beach. Baby blacktip reef sharks swim in the shallows right by the shore, best at high tide. Main season is about Sep–Mar (some say to May), so late May you might see a few or none. Free; worth a try at high tide. Watch from the shore or knee-deep, and don’t chase or touch them. Sturdy shoes, the walk is flat but rocky in parts"],["sup","SUP on Bills Bay early in the morning, before the wind. Stay out of the marked boat channels"]],
  o:[["Coral Bay Peoples Park","paid","Caravan park in the village"],["Ningaloo Coral Bay – Bayview","paid","Caravan park and cabins in the village"]],
  f:"Coral Bay has an Ampol, open 24 hrs. Diesel was about $3.12/L in Oct 2026."},
+{id:"d14b",th:"easy",r:2,t:"Coral Bay: manta backup and beach day",km:0,h:"no driving",n:"Coral Bay",p:[113.77,-23.14],st:"paid",sn:"Coral Bay caravan park (same booking, 2nd night)",
+ hi:[["swim","If yesterday’s manta tour was cancelled for wind, go today. If you already swam with them, it’s a free beach day"],["swim","Bills Bay: crystal-clear, calm water with coral and fish straight off the sand, the best easy snorkel for the 5-year-old. Watch for glass-bottom boats moving in the bay"],["swim","Purdy Point, about 500 m south of Bills Bay: safe swimming beach with great coral bommies"]],
+ ex:[["swim","Ayres Rock, a giant coral bommie about 400 m off Bills Bay, for confident snorkellers (an adult with the 11-year-old)"],["walk","Coral Bay Walk Way, about 2 km along the coast to Paradise Beach and its rock pools. Don’t drift-snorkel at Paradise with the kids: there’s a current"],["kids","Glass-bottom boat, so everyone sees the reef"]],
+ o:[["Same Coral Bay stay","paid","One booking for 2 nights"]],
+ f:"No driving. Coral Bay Ampol is open 24 hrs."},
 {id:"d15",th:"explore",r:2,t:"Coral Bay → Exmouth",km:150,h:"1.5 hrs",n:"Exmouth",p:[114.12,-21.93],st:"town",sn:"Town check-in",
  hi:[["see","Drive up to the Charles Knife Canyon lookouts. This road was closed after Cyclone Narelle (March 2026): check Parks WA alerts before you go, and if it’s still shut, do the Vlamingh Head lookout instead"],["see","Sunset at Vlamingh Head Lighthouse"]],ex:[],
  o:[["Exmouth caravan and holiday parks","paid","RAC Exmouth Cape Holiday Park, Ningaloo Caravan and Holiday Resort, Lighthouse Caravan Park. Exmouth was hit hard by Cyclone Narelle in 2026; parks have been reopening, so check yours is fully open when you book"],["Bullara Station Stay","station","Between Coral Bay and Exmouth, a family favourite. Seasonal (roughly April to October); was closed after the 2026 cyclone, so confirm when booking"]],
@@ -477,8 +478,8 @@ const BASE=[
 {id:"d30",th:"drive",r:4,t:"Adelaide → Melbourne",km:730,h:"8 hrs",n:"Home",p:[144.96,-37.81],st:null,sn:"Home",hi:[],ex:[],f:"Easy: BP, Shell and Ampol all the way."}
 ];
 const FS=[
- ["Kimba","Shell (Kimba Motel Roadhouse) and MRO","24 hrs","",["d2","d29","dW"]],
- ["Streaky Bay","Ampol self-serve, 3 Bay Rd · Shell Roadhouse","Ampol pumps 24/7 self-serve (shop Mon–Fri 7am–6pm, Sat to 1pm, Sun closed)","",["d2","d3"]],
+ ["Kimba","Shell (Kimba Motel Roadhouse) and MRO","24 hrs","",["d1","d29","dW"]],
+ ["Streaky Bay","Ampol self-serve, 3 Bay Rd · Shell Roadhouse","Ampol pumps 24/7 self-serve (shop Mon–Fri 7am–6pm, Sat to 1pm, Sun closed)","",["d1","d3"]],
  ["Ceduna","BP (two sites)","24 hrs","Cheapest fill before the Nullarbor",["d3","d28","d29","dW"]],
  ["Penong","Ampol Foodary","5am–10pm","",["d3","d28"]],
  ["Nundroo","Independent roadhouse","Mon–Sat 7am–9:30pm, Sun 7am–8:30pm","Not 24 hrs: Yalata, 52 km west, is the nearest 24/7 fuel",["d3","d28"]],
@@ -532,12 +533,11 @@ const RL=[
 ];
 const WP=[["Rottnest Island",115.52,-32.0]];
 const BOOK=[
- ["bk-perl","Perlubie Beach camp (Eyre Peninsula camping online)",["d2"],"Limited sites"],
  ["bk-eyre","Eyre Bird Observatory room, meals included",["d4"],"Phone 08 9039 3450 or eyre@birdlife.org.au"],
  ["bk-mm","Monkey Mia resort campground",["d10"],""],
  ["bk-peron","Francois Peron camp: Big Lagoon or Bottle Bay",["d11"],"Parks and Wildlife WA"],
  ["bk-warr","Warroora coastal camp (not 14 Mile, closed)",["d13"],"Park Stay WA, Ningaloo release: first Tuesday of the month, 10am Perth time"],
- ["bk-coral","Coral Bay caravan park",["d14"],""],
+ ["bk-coral","Coral Bay caravan park, 2 nights",["d14","d14b"],"The second night is your manta backup day"],
  ["bk-exm","Exmouth accommodation, 3 nights",["d15","d16","d17"],"Check in Day 15, check out the morning of Day 18. Popular in May: book now"],
  ["bk-frem","Fremantle accommodation",["d19","d20"],""],
  ["bk-rott","Rottnest ferry and bike hire",["d20"],"Day trip"],
@@ -548,12 +548,11 @@ const BOOK=[
  ["bk-lucky","Lucky Bay campground",["d25"],""],
  ["bk-esp","Esperance accommodation",["d26"],""],
  ["bk-why","Whyalla caravan park and wetsuit hire",["dW"],"Only if you add the cuttlefish night"],
- ["bk-pta","Port Augusta stay, first night",["d1"],"Book ahead so you can rest straight away after the overnight drive"],
  ["bk-adl","Adelaide accommodation, on the way home",["d29"],""],
  ["bk-pass","WA national park Holiday Pass",[],"Covers park entry fees (not the separate Monkey Mia fee)"]
 ];
 const MUST=[["mt","Manta ray swim","d14","The main tour. Full-day manta tours cost about $200–$260 per adult. Some operators take kids from age 4, but snorkellers must be able to swim on their own. If the 5-year-old can’t go in, one of you stays ashore with them and you take turns."],["ws2","Whale shark swim (maybe)","d16","Expensive: one operator charges $615 per adult and $565 per child (6–16). Under-6s can’t swim but can ride along as an observer for about $50. With one parent ashore with the 5-year-old, that’s about $1,750 for 1 adult and 2 kids. If you skip it, that day becomes an easy beach day."]];
-const DROPPED=["Cut Steep Point, Hopetoun and the Pemberton night to fit 30 days. Night one is now Port Augusta, driving straight through from a 1am start.","Added a Rottnest day in Perth: 2 nights in Fremantle.","Dropped the guided tours. The manta swim stays, the whale shark swim is a maybe, and free Monkey Mia dolphin feeding is added.","Each day has one main focus and 2–3 highlights, with extras under “If you have time”, so there’s room to set up and pack the tent without rushing.","Swapped long hikes for short walks the 5-year-old can manage, and cut swims down to the best, calmest spots.","Added for the kids: Kalbarri pelican feeding, the Carnarvon space museum, the Busselton Jetty train, Lancelin dunes, Esperance Museum’s Skylab and the Big Galah."];
+const DROPPED=["Cut Steep Point, Hopetoun and the Pemberton night to fit 30 days. Night one is now Streaky Bay, resting along the road from a 1am start, so the first booked check-in is the Nullarbor Roadhouse. The spare day became a second night in Coral Bay as a manta backup.","Added a Rottnest day in Perth: 2 nights in Fremantle.","Dropped the guided tours. The manta swim stays, the whale shark swim is a maybe, and free Monkey Mia dolphin feeding is added.","Each day has one main focus and 2–3 highlights, with extras under “If you have time”, so there’s room to set up and pack the tent without rushing.","Swapped long hikes for short walks the 5-year-old can manage, and cut swims down to the best, calmest spots.","Added for the kids: Kalbarri pelican feeding, the Carnarvon space museum, the Busselton Jetty train, Lancelin dunes, Esperance Museum’s Skylab and the Big Galah."];
 const PACK=[
  ["Vehicle and safety",["Full service before leaving","Two spare tyres if possible, plus a tyre repair kit","PLB or satellite messenger","UHF radio (truckies use channel 40)","Roadside assist that covers remote areas","Insurance covers beach and sand driving (Peron, Wedge Island)","Water: about 7 litres per person per day, plus extra for remote camps","Recovery gear: tracks, snatch strap, compressor, tyre deflator, pressure gauge","Portable toilet for station camps"]],
  ["Rules and paperwork",["WA national park Holiday Pass","Book national park camps, the manta tour and the Eyre Bird Observatory","Eat up fruit and veg before Border Village (WA) and Ceduna (SA)","Check Ningaloo sanctuary zones and WA fishing licence rules if fishing","Check fire bans and firewood rules for each park"]],
@@ -563,7 +562,7 @@ const BOOKT=[
 "NOW: your Exmouth stay (3 nights) and a Warroora coastal camp on Park Stay WA. Ningaloo Coast camps are released six months ahead on the first Tuesday of each month at 10am Perth time, so May 2027 is already open and the best sites go fast",
 "NOW: other Park Stay WA camps open 180 days before arrival, so all of May is open now: Big Lagoon (Francois Peron), Contos, Crystal Springs, Lucky Bay. Make a Park Stay WA account first",
 "NOW: the manta ray swim in Coral Bay (and the whale shark swim, if you decide to). Book as early as you can for your exact dates",
-"NOW: popular parks with limited space: Coral Bay caravan park, RAC Monkey Mia, Exmouth caravan park, Perlubie Beach camp",
+"NOW: popular parks with limited space: Coral Bay caravan park (2 nights), RAC Monkey Mia, Exmouth (3 nights)",
 "January: Eyre Bird Observatory room (call or email the caretakers), Fremantle stay and Rottnest ferry and bikes, Adelaide stays both ways",
 "February: Albany, Esperance, Yallingup/Dunsborough and Wave Rock, Cervantes and Kalbarri caravan parks; buy the WA national park Holiday Pass",
 "March: Busselton Jetty train/observatory tickets; Whyalla park and wetsuits if adding the cuttlefish night",
@@ -593,18 +592,21 @@ const jget=(k,def)=>{try{const v=S[k];return v?JSON.parse(v):def}catch(e){return
 
 /* ---------- itinerary (editable copy of BASE) ---------- */
 let IT=BASE;
-const OLDT={d1:"Melbourne → Adelaide",d2:"Adelaide → Streaky Bay",d17:"Cape Range National Park"};
+const OLDT={d1:["Melbourne → Adelaide","Melbourne → Port Augusta (leave 1am)"],d2:"Adelaide → Streaky Bay",d17:"Cape Range National Park"};
 const OLDSN={d2:["Perlubie Beach camp (book; $30 a night, bring a toilet) or a Streaky Bay caravan park"],d4:["Observatory camp (book ahead and check it’s open)"],d13:["Coastal camp such as 14 Mile (4WD, self-sufficient)"]};
 function loadIt(){const v=jget("itin",null);const arr=Array.isArray(v)&&v.length?v:clone(BASE.filter(x=>!x.opt));
  BASE.filter(x=>x.opt).forEach(o=>{const on=!!S["opt-"+o.id];const i=arr.findIndex(x=>x.id===o.id);
   if(on&&i<0){const a=arr.findIndex(x=>x.id===o.after);arr.splice(a>=0?a+1:Math.max(0,arr.length-1),0,clone(o))}
   if(!on&&i>=0)arr.splice(i,1)});
+ if(Array.isArray(v)&&!BASE.some(x=>x.id==="d2")){const i2=arr.findIndex(x=>x.id==="d2");
+  if(i2>=0&&["Adelaide → Streaky Bay","Port Augusta → Streaky Bay"].includes(arr[i2].t)){arr.splice(i2,1);
+   if(!arr.some(x=>x.id==="d14b")){const i=arr.findIndex(x=>x.id==="d14");const nb=BASE.find(x=>x.id==="d14b");if(i>=0&&nb)arr.splice(i+1,0,clone(nb))}}}
  /* merge my later updates into a saved trip: refresh fixed fields, add new items, update changed ones, skip ones the user removed */
  if(Array.isArray(v)&&v.length){const rm=new Set(jget("rmItems",[]));const pre=t=>String(t).slice(0,15);
   arr.forEach(d=>{const b=BASE.find(x=>x.id===d.id);if(!b)return;
    ["f","o","bk","warn","must","opt","after","alt"].forEach(f=>{if(b[f]!==undefined)d[f]=clone(b[f]);else delete d[f]});
    if((OLDSN[d.id]||[]).includes(d.sn))d.sn=b.sn;
-   if(OLDT[d.id]===d.t)["t","km","h","n","p","st","sn","th"].forEach(f=>{if(b[f]!==undefined)d[f]=clone(b[f])});
+   if([].concat(OLDT[d.id]||[]).includes(d.t))["t","km","h","n","p","st","sn","th"].forEach(f=>{if(b[f]!==undefined)d[f]=clone(b[f])});
    d.hi=d.hi||[];d.ex=d.ex||[];
    ["hi","ex"].forEach(k=>(b[k]||[]).forEach(it=>{if(rm.has(b.id+"|"+pre(it[1])))return;
     const inHi=d.hi.find(x=>pre(x[1])===pre(it[1])),inEx=d.ex.find(x=>pre(x[1])===pre(it[1])),hit=inHi||inEx;
@@ -822,6 +824,7 @@ const TY={
  d11:[["hwy","Monkey Mia to Peron Homestead"],["sand","Let down at the tyre station where the 4WD track starts. Parks WA says 20 PSI or less"],["keep","Stay low overnight"]],
  d12:[["sand","Drive out of Francois Peron"],["up","Pump up at the tyre station near the homestead"],["rough","Let down at the Blowholes for the road north to Red Bluff"],["keep","Stay low overnight"]],
  d13:[["rough","Station tracks north from Red Bluff"],["sand","Let down more for the soft sand into the coastal camp"],["keep","Stay low overnight"]],
+ d14b:[["keep","No driving today"]],
  d14:[["sand","Out of the coastal camp"],["rough","Gravel to the highway"],["up","Pump up at the bitumen with your own compressor, then on to Coral Bay"]],
  d15:[["hwy","All highway"],["slow","Take it slowly on the Charles Knife Canyon road","Steep lookout road"]],
  d16:[["hwy","A good day to check all four tyres and the spare","Little or no driving"]],
