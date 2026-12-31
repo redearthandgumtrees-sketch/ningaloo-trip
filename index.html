@@ -72,7 +72,7 @@ h2.h{font-size:26px;margin:28px 0 8px}
  </div>
 </div></header>
 <nav class="nav" aria-label="Sections"><div class="wrap">
- <a href="#map">Map</a><a href="#plan">Day by day</a><a href="#extras">Extras</a><a href="#stays">Where we sleep</a><a href="#fuel">Diesel</a><a href="#tyres">Tyre PSI</a><a href="#book">Bookings</a><a href="#pack">Checklist</a>
+ <a href="#map">Map</a><a href="#plan">Day by day</a><a href="#extras">Extras</a><a href="#glance">All stays</a><a href="#stays">Where we sleep</a><a href="#fuel">Diesel</a><a href="#tyres">Tyre PSI</a><a href="#book">Bookings</a><a href="#pack">Checklist</a>
 </div></nav>
 
 <style>
@@ -188,6 +188,24 @@ th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)
 th{font-size:13px;color:var(--muted);font-weight:600}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--muted);font-size:12px}.stack td:empty{display:none}}
 </style>
+<style>
+.gl td,.gl th{vertical-align:top}
+.gl .when{font-weight:600;white-space:nowrap}
+.gl .nn{color:var(--muted);font-size:14px}
+.bk{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.bk.ok{background:light-dark(#e2f1df,#1f3a1c);border-color:var(--np)}
+.bk.todo{background:light-dark(#fdeccf,#3d2a10);border-color:var(--paid)}
+.glsum{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 12px;font-weight:600}
+@media print{.nav,header .start,#glprint{display:none!important}.view{display:none!important}#v-glance{display:block!important}}
+</style>
+<section class="view wrap" id="v-glance">
+ <h2 class="h" style="margin-top:4px">All stays at a glance</h2>
+ <p class="tip" id="glnote"></p>
+ <div class="glsum" id="glsum"></div>
+ <table class="stack gl"><thead><tr><th>Dates</th><th>Town / area</th><th>Where we stay</th><th>Booking</th></tr></thead><tbody id="gltb"></tbody></table>
+ <p class="tip">Nights in the same place are joined into one row. It updates when you move, add or remove days, and the Booking column follows your ticks in the Bookings tab. <button class="btn" id="glprint" type="button">Print or save as PDF</button></p>
+</section>
+
 <section class="view wrap" id="v-stays">
  <h2 class="h" style="margin-top:4px" id="stayh">Where we sleep</h2>
  <p class="tip">Check-ins are in the bigger towns for showers, laundry and restocking. Everywhere else is a caravan park, national park or station camp, with free camps as backups. Setting up and packing the tent takes time, so on camp nights aim to arrive by 3:30–4 pm. Roos, emus and cattle are out from dusk. These aren’t every option, so check WikiCamps for more.</p>
@@ -245,6 +263,8 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 .steps b{font-family:"Barlow Semi Condensed";font-size:17px;line-height:1.35}
 .steps b .dot{margin-right:6px}
 .steps .rt{font-weight:600}
+.rtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rtags .chip{font-size:14px;border-color:var(--line);background:var(--card);color:var(--ink)}
 .rdbox{margin-top:8px;padding:8px 12px;border-radius:10px;background:light-dark(#f6efe3,#2b2219);max-width:640px}
 .rdbox>b{font-size:14px;color:var(--muted)}
 .tyday{border-top:1px solid var(--line);padding:12px 4px}
@@ -735,7 +755,7 @@ function renderPlan(){
   if(x.r!==lastR){h+=`<h2 class="reg">${REG[x.r]||""}</h2>`;lastR=x.r}
   const th=THEMES[x.th]||THEMES.explore,ty=x.st?TYPES[x.st]:null,dt=dateFor(i+1);
   const hl=(x.hi||[]).map(it=>it[1].split(/[:.(]/)[0]).slice(0,3).join(" · ");
-  h+=`<button class="row" data-i="${i}"><span class="n">${i+1}</span><span><span class="t">${esc(x.t)}</span><br><span class="m">${dt?esc(dt)+" · ":""}${x.km?"~"+esc(x.km)+" km, ":""}${esc(x.h||"")}</span><br><span class="th" style="background:${th[1]}">${th[0]}</span>${hl?`<div class="hl">${esc(hl)}</div>`:""}<div class="rdbox"><b>Roads and tyre PSI</b>${tySteps(x)}</div></span><span class="s">${ty?`<i class="dot" style="background:${ty[1]}"></i> `:""}${esc(x.n)}</span></button>`});
+  h+=`<button class="row" data-i="${i}"><span class="n">${i+1}</span><span><span class="t">${esc(x.t)}</span><br><span class="m">${dt?esc(dt)+" · ":""}${x.km?"~"+esc(x.km)+" km, ":""}${esc(x.h||"")}</span><br><span class="th" style="background:${th[1]}">${th[0]}</span>${roadTags(x)}${hl?`<div class="hl">${esc(hl)}</div>`:""}<div class="rdbox"><b>Roads and tyre PSI</b>${tySteps(x)}</div></span><span class="s">${ty?`<i class="dot" style="background:${ty[1]}"></i> `:""}${esc(x.n)}</span></button>`});
  $("plan").innerHTML=h||"<p class='tip'>No days match.</p>"}
 const openDay=e=>{const b=e.target.closest("[data-i]");if(!b)return;editing=false;select(+b.dataset.i,true);location.hash="map"};
 $("plan").addEventListener("click",openDay);$("rhythm").addEventListener("click",openDay);
@@ -746,6 +766,24 @@ function renderStays(){const ns=IT.map((x,i)=>[x,i]).filter(([x])=>x.st);const c
  const mx=Math.max(1,...Object.values(cnt));
  $("bars").innerHTML=Object.entries(TYPES).filter(([k])=>cnt[k]).map(([k,[n,c]])=>`<div class="bar"><span>${n}</span><i style="width:${cnt[k]/mx*100}%;background:${c}"></i><b>${cnt[k]}</b></div>`).join("");
  $("staytb").innerHTML=ns.map(([x,i])=>{const [n,c]=TYPES[x.st];const d=dateFor(i+1);return `<tr><td data-l="Night">${i+1}${d?"<br><span class='tip' style='font-size:12px'>"+esc(d)+"</span>":""}</td><td data-l="Place"><b>${esc(x.n)}</b></td><td data-l="Plan"><i class="dot" style="background:${c}"></i> ${esc(x.sn||n)}</td><td data-l="Other options">${(x.o&&x.o.length>1?x.o.slice(1):[]).map(([nm,t,w])=>`<div style="margin-bottom:4px"><i class="dot" style="background:${(TYPES[t]||TYPES.paid)[1]}"></i> ${esc(nm)} <span class="tip" style="font-size:13px">– ${esc(w)}</span></div>`).join("")||(x.bk?`<i class="dot" style="background:var(--free)"></i> ${esc(x.bk)}`:"")}</td></tr>`}).join("")}
+function renderGlance(){
+ const fmt=n=>{if(!S.start)return "";const [y,m,dd]=S.start.split("-").map(Number);if(!y)return "";return new Date(y,m-1,dd+n-1).toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short"})};
+ const rows=[];IT.forEach((x,i)=>{if(!x.st)return;const key=(x.n||"");const last=rows[rows.length-1];
+  if(last&&last.key===key&&last.end===i-1){last.end=i;last.ids.push(x.id)}else rows.push({key,x,start:i,end:i,ids:[x.id]})});
+ const NOTSTAY=["bk-rott","bk-bus","bk-pass"];const bookFor=ids=>BOOK.filter(([k,l,bi])=>!NOTSTAY.includes(k)&&bi.some(id=>ids.includes(id)));
+ let booked=0,todo=0;
+ $("gltb").innerHTML=rows.map(r=>{const x=r.x,[tn,c]=TYPES[x.st]||["",""],nights=r.end-r.start+1;
+  const a=fmt(r.start+1),b=fmt(r.end+2);
+  const when=a?`${esc(a)} → ${esc(b)}`:`Night${nights>1?"s":""} ${r.start+1}${nights>1?"–"+(r.end+1):""}`;
+  const sub=a?`Night${nights>1?"s":""} ${r.start+1}${nights>1?"–"+(r.end+1):""} · ${nights} night${nights>1?"s":""}`:`${nights} night${nights>1?"s":""}`;
+  const bks=bookFor(r.ids);let st;
+  if(bks.length){const done=bks.every(([k])=>S[k]);if(done){booked++;st=`<span class="bk ok">✓ Booked</span>`}else{todo++;st=`<span class="bk todo">To book</span>`}st+=`<div class="nn">${bks.map(b=>esc(b[1])).join("; ")}</div>`}
+  else st=`<span class="bk">${x.st==="free"?"Free, no booking":x.st==="station"?"Usually walk-in":"Book or walk in"}</span>`;
+  return `<tr><td data-l="Dates"><div class="when">${when}</div><div class="nn">${sub}</div></td><td data-l="Town / area"><b>${esc(x.n||"")}</b></td><td data-l="Where we stay"><i class="dot" style="background:${c}"></i> ${esc(x.sn||tn)}${x.sn&&x.sn!==tn?`<div class="nn">${esc(tn)}</div>`:""}</td><td data-l="Booking">${st}</td></tr>`}).join("");
+ const nn=IT.filter(x=>x.st).length;
+ $("glnote").textContent=S.start?`Leaving ${fmt(1)}, home ${fmt(IT.length)}. Dates are check-in → check-out.`:"Pick your leaving date at the top of the page to see real dates here.";
+ $("glsum").innerHTML=`<span>${nn} nights</span><span>${rows.length} different stops</span><span>${booked} booked</span><span>${todo} still to book</span>`}
+$("glprint").addEventListener("click",()=>window.print());
 function renderExtras(){
  $("xnight").innerHTML=tickH("opt-dW","Whyalla giant cuttlefish night on the way home (+1 day)","Snorkel with giant cuttlefish at Stony Point, near Whyalla. Shallow water, boardwalk entry. Hire 5–7 mm wetsuits; the water can be 12°C. Late May is early in the season, so ask the Whyalla Visitor Centre how many have arrived");
  const ws=idxOf("d16"),pe=idxOf("d11"),bu=idxOf("d21");
@@ -800,7 +838,9 @@ const TY={
 const psiV=k=>{const v=+S[k];return v>=28&&v<=50?v:35};
 const psiH=()=>{const f=psiV("psi-f"),r=psiV("psi-r");return f===r?String(f):f+"/"+r};
 const TS={hwy:()=>[psiH(),"var(--t-swim)"],up:()=>["Up to "+psiH(),"var(--t-swim)"],slow:()=>[psiH()+", slow","var(--t-swim)"],gravel:()=>["28–30","var(--t-easy)"],rough:()=>["26–28","var(--t-explore)"],sand:()=>["20","var(--ret)"],keep:()=>["No change","var(--muted)"]};
-const ROAD={hwy:"Sealed road",gravel:"Gravel",rough:"Corrugated gravel",sand:"Soft sand",up:"Back to bitumen",slow:"Short unsealed road",keep:"Overnight"};
+const TERR={hwy:["Highway","var(--t-swim)"],up:["Highway","var(--t-swim)"],gravel:["Gravel","var(--t-easy)"],rough:["Corrugated gravel","var(--t-explore)"],slow:["Short gravel","var(--t-easy)"],sand:["Sand","var(--ret)"]};
+function roadTags(x){const seen=[];(TY[x.id]||[]).forEach(([k,t,rt])=>{if(!TERR[k]||(k==="slow"&&rt&&!/limestone/i.test(rt)))return;let [n,c]=TERR[k];if(k==="hwy"&&rt){n=rt;c="var(--muted)"}if(/^Only if/.test(t))n+=" (optional)";if(!seen.some(s=>s[0]===n))seen.push([n,c])});return seen.length?`<div class="rtags">${seen.map(([n,c])=>`<span class="chip"><i class="dot" style="background:${c}"></i>${esc(n)}</span>`).join("")}</div>`:""}
+const ROAD={hwy:"Highway",gravel:"Gravel",rough:"Corrugated gravel",sand:"Soft sand",up:"Back to bitumen",slow:"Short unsealed road",keep:"Overnight"};
 function tySteps(x){const st=TY[x.id]||[["hwy","Highway pressure, unless you leave the bitumen"]];return `<ul class="steps">${st.map(([k,t,rt])=>{const [v,c]=TS[k]();return `<li><b><i class="dot" style="background:${c}"></i>${v}</b><span><span class="rt">${esc(rt||ROAD[k])}:</span> ${esc(t)}</span></li>`}).join("")}</ul>`}
 let tyf="all";
 function renderTyres(){
@@ -846,13 +886,13 @@ $("packlist").addEventListener("click",e=>{const b=e.target.closest("[data-rm]")
 document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)setS(k,e.target.checked)});
 
 /* ---------- views ---------- */
-const VIEWS=["map","plan","stays","extras","fuel","tyres","book","pack"];
+const VIEWS=["map","plan","glance","stays","extras","fuel","tyres","book","pack"];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"map";
  VIEWS.forEach(n=>$("v-"+n).classList.toggle("on",n===v));
  document.querySelectorAll(".nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  if(v==="map")requestAnimationFrame(draw)}
 window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});
-function renderAll(){loadIt();renderTop();buildMap();renderDay();renderPlan();renderStays();renderExtras();renderFuel();renderTyres();renderBook();renderPack()}
+function renderAll(){loadIt();renderTop();buildMap();renderDay();renderPlan();renderStays();renderGlance();renderExtras();renderFuel();renderTyres();renderBook();renderPack()}
 const ro=new ResizeObserver(()=>draw());ro.observe($("mapbox"));
 $("cpy").onclick=async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);$("cpymsg").textContent="Copied. Paste it into a message to the other phone."}catch(e){$("imp").value=t;$("imp").select();$("cpymsg").textContent="Couldn’t copy automatically: the text is in the box below, copy it from there."}};
 $("impb").onclick=()=>{try{const o=JSON.parse($("imp").value);if(!o||typeof o!=="object")throw 0;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,o);saveLocal();$("imp").value="";$("impmsg").textContent="Loaded.";renderAll()}catch(e){$("impmsg").textContent="That doesn’t look like a copied plan."}};
